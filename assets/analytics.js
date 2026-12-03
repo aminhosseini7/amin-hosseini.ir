@@ -25,8 +25,9 @@
     const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+ID;script.id='ah-google-analytics';document.head.append(script);
   }
   function clearCookies(){
-    const names=document.cookie.split(';').map(x=>x.split('=')[0].trim()).filter(x=>/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(x));
-    for(const name of names){for(const domain of ['',location.hostname,'.'+location.hostname,'amin-hosseini.ir','.amin-hosseini.ir']){document.cookie=name+'=; Max-Age=0; Path=/'+(domain?'; Domain='+domain:'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');}}
+    let raw;try{raw=document.cookie;}catch(_){return;}
+    const names=raw.split(';').map(x=>x.split('=')[0].trim()).filter(x=>/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(x));
+    for(const name of names){for(const domain of ['',location.hostname,'.'+location.hostname,'amin-hosseini.ir','.amin-hosseini.ir']){try{document.cookie=name+'=; Max-Age=0; Path=/'+(domain?'; Domain='+domain:'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');}catch(_){}}}
   }
   function stop(){window['ga-disable-'+ID]=true;clearCookies();if(active)location.reload();}
   const css=document.createElement('style');css.textContent=`

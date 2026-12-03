@@ -1,3 +1,14 @@
+# Public academic site. Search access is separate from training.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
 User-agent: *
 Allow: /
+
 Sitemap: https://amin-hosseini.ir/sitemap.xml

@@ -1,0 +1,172 @@
+{
+  "profile": {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://amin-hosseini.ir/#person",
+    "name": "Amin Hosseini",
+    "alternateName": "امین حسینی",
+    "url": "https://amin-hosseini.ir/",
+    "image": "https://amin-hosseini.ir/assets/portrait.webp",
+    "jobTitle": "Industrial Engineer and Researcher",
+    "alumniOf": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Isfahan"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Shiraz University of Technology"
+      }
+    ],
+    "sameAs": [
+      "https://scholar.google.com/citations?user=_Oo2D6oAAAAJ&hl=en",
+      "https://orcid.org/0009-0006-7547-6611",
+      "https://www.researchgate.net/profile/Amin-Hosseini-19",
+      "https://www.linkedin.com/in/amin-hosseini1997",
+      "https://github.com/aminhosseini7"
+    ],
+    "knowsAbout": [
+      "Supply chain network design",
+      "Operations research",
+      "Mathematical optimization",
+      "Renewable fuels supply chains",
+      "Industrial data analysis"
+    ]
+  },
+  "publication_records": [
+    {
+      "title": "Energy-Aware Dual-Channel agricultural supply chain network design under uncertainty",
+      "url": "https://amin-hosseini.ir/Research/",
+      "authors_as_listed": "Amin Hosseini · Alireza Goli",
+      "venue_as_listed": "Computers & Industrial Engineering, 207, 111294",
+      "status_as_listed": "2025 Published · Journal article",
+      "type": "journal",
+      "links": [
+        {
+          "label": "Research details →",
+          "url": "https://amin-hosseini.ir/Research/"
+        },
+        {
+          "label": "Publisher / record ↗",
+          "url": "https://doi.org/10.1016/j.cie.2025.111294"
+        },
+        {
+          "label": "Author manuscript PDF ↓",
+          "url": "https://amin-hosseini.ir/Research/accepted-manuscript.pdf"
+        }
+      ],
+      "doi": "10.1016/j.cie.2025.111294"
+    },
+    {
+      "title": "Coordinating Supply Chains in Competitive Environments through Wholesale Price Contracts under Uncertainty",
+      "url": "https://amin-hosseini.ir/publications/wholesale-contracts/",
+      "authors_as_listed": "Amin Hosseini · Maryam Ghalkhanbaz",
+      "venue_as_listed": "International Journal of Applied Optimization Studies, 8(1), 77–89",
+      "status_as_listed": "2025 Published · Journal article",
+      "type": "journal",
+      "links": [
+        {
+          "label": "Research details →",
+          "url": "https://amin-hosseini.ir/publications/wholesale-contracts/"
+        },
+        {
+          "label": "Publisher / record ↗",
+          "url": "https://ijaos.com/index.php/home/article/view/72"
+        }
+      ]
+    },
+    {
+      "title": "Agricultural supply chain planning considering the role of Industry 4.0: Technology assessment approach",
+      "url": "https://amin-hosseini.ir/publications/industry-4/",
+      "authors_as_listed": "Amin Hosseini · Sourena Rahmani · Mohammad Amin Khedri · Alireza Goli",
+      "venue_as_listed": "Supply Chain Management: Strategic Implementation in Manufacturing, Chapter 8 · CRC Press",
+      "status_as_listed": "2024 Published · Book chapter",
+      "type": "chapter",
+      "links": [
+        {
+          "label": "Research details →",
+          "url": "https://amin-hosseini.ir/publications/industry-4/"
+        },
+        {
+          "label": "Publisher / record ↗",
+          "url": "https://doi.org/10.1201/9781003509561-8"
+        }
+      ],
+      "doi": "10.1201/9781003509561-8"
+    },
+    {
+      "title": "Designing a flexible supply chain network in the pharmaceutical industry with different delivery modes",
+      "url": "https://amin-hosseini.ir/publications/pharmaceutical/",
+      "authors_as_listed": "Alireza Goli · Sourena Rahmani · Mohammad Amin Khedri · Amin Hosseini",
+      "venue_as_listed": "Industrial Innovations: Requirements and Strategies, 1(1), 52–73",
+      "status_as_listed": "2023 Published · Journal article",
+      "type": "journal",
+      "links": [
+        {
+          "label": "Research details →",
+          "url": "https://amin-hosseini.ir/publications/pharmaceutical/"
+        },
+        {
+          "label": "Publisher / record ↗",
+          "url": "https://doi.org/10.52547/JII.1.1.52"
+        }
+      ],
+      "bibliographic_note": "Indexed issue year 2023; PDF masthead states 2022. Verify against original record.",
+      "doi": "10.52547/JII.1.1.52"
+    },
+    {
+      "title": "Design of an Energy-Aware Dual-Channel Agricultural Supply Chain Network Considering Facility Flexibility under Uncertainty",
+      "url": "https://amin-hosseini.ir/publications/thesis/",
+      "authors_as_listed": "Amin Hosseini · Supervisor: Alireza Goli",
+      "venue_as_listed": "M.Sc. thesis · University of Isfahan",
+      "status_as_listed": "2024 Completed · Master’s thesis",
+      "type": "thesis",
+      "links": [
+        {
+          "label": "Research details →",
+          "url": "https://amin-hosseini.ir/publications/thesis/"
+        }
+      ]
+    },
+    {
+      "title": "Sustainable Closed-Loop Supply Chain Network Design Based on Industry 4.0 and Intelligent Transportation Systems",
+      "url": "https://amin-hosseini.ir/publications/closed-loop/",
+      "authors_as_listed": "",
+      "venue_as_listed": "8th International Conference on Logistics and Supply Chain · English title translated from Persian",
+      "status_as_listed": "— Conference contribution · Details pending",
+      "type": "conference",
+      "links": [
+        {
+          "label": "Research details →",
+          "url": "https://amin-hosseini.ir/publications/closed-loop/"
+        },
+        {
+          "label": "Publisher / record ↗",
+          "url": "https://civilica.com/doc/1650852"
+        }
+      ],
+      "bibliographic_note": "English title translated; full authors and date not confirmed."
+    }
+  ],
+  "notes": [
+    {
+      "title": "Energy-aware agricultural supply chain design: interpreting cost–energy trade-offs",
+      "url": "https://amin-hosseini.ir/insights/energy-cost-tradeoffs/",
+      "related_source": "https://amin-hosseini.ir/Research/",
+      "doi": "10.1016/j.cie.2025.111294"
+    },
+    {
+      "title": "Scenario-based robust optimization and hybrid solution methods",
+      "url": "https://amin-hosseini.ir/insights/robust-network-optimization/",
+      "related_source": "https://amin-hosseini.ir/Research/",
+      "doi": "10.1016/j.cie.2025.111294"
+    },
+    {
+      "title": "Industry 4.0 technology assessment in agricultural supply chains",
+      "url": "https://amin-hosseini.ir/insights/industry-4-agriculture/",
+      "related_source": "https://amin-hosseini.ir/publications/industry-4/",
+      "doi": "10.1201/9781003509561-8"
+    }
+  ],
+  "scope": "Public bibliographic and explanatory material only; no unpublished manuscripts, source code, industrial data, or citation counts. Publication dates and notes follow the linked records."
+}
