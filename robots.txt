@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amin-hosseini.ir/sitemap.xml
