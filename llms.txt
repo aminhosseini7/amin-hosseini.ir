@@ -2,21 +2,22 @@
 
 > Public research profile in sustainable supply chain network design, operations research, mathematical optimization and renewable fuels.
 
-Amin Hosseini holds an MSc in Industrial Engineering (University of Isfahan, 2024). Renewable fuels network design is a future research direction, not a completed body of work. Cite the original publications and their DOI or official records.
+Amin Hosseini holds an MSc in Industrial Engineering (University of Isfahan, 2024). Design and optimization of renewable energy supply chain networks, including renewable fuels, is a future research direction, not a completed body of work. Cite the original publications and their DOI or official records.
 
 ## Research identity
 - [About](https://amin-hosseini.ir/about/): Academic background and biography.
 - [Research agenda](https://amin-hosseini.ir/research-interests/): Prior work and future directions.
 - [Publications](https://amin-hosseini.ir/publications/): Bibliographic records.
-- [ORCID](https://orcid.org/0009-0006-7547-6611): Researcher identifier.
 
 ## Publications
 - [Energy-Aware Dual-Channel agricultural supply chain network design under uncertainty](https://amin-hosseini.ir/Research/): 2025 Published · Journal article; Computers & Industrial Engineering, 207, 111294.
-- [Coordinating Supply Chains in Competitive Environments through Wholesale Price Contracts under Uncertainty](https://amin-hosseini.ir/publications/wholesale-contracts/): 2025 Published · Journal article; International Journal of Applied Optimization Studies, 8(1), 77–89.
 - [Agricultural supply chain planning considering the role of Industry 4.0: Technology assessment approach](https://amin-hosseini.ir/publications/industry-4/): 2024 Published · Book chapter; Supply Chain Management: Strategic Implementation in Manufacturing, Chapter 8 · CRC Press.
 - [Designing a flexible supply chain network in the pharmaceutical industry with different delivery modes](https://amin-hosseini.ir/publications/pharmaceutical/): 2023 Published · Journal article; Industrial Innovations: Requirements and Strategies, 1(1), 52–73.
 - [Design of an Energy-Aware Dual-Channel Agricultural Supply Chain Network Considering Facility Flexibility under Uncertainty](https://amin-hosseini.ir/publications/thesis/): 2024 Completed · Master’s thesis; M.Sc. thesis · University of Isfahan.
-- [Sustainable Closed-Loop Supply Chain Network Design Based on Industry 4.0 and Intelligent Transportation Systems](https://amin-hosseini.ir/publications/closed-loop/): — Conference contribution · Details pending; 8th International Conference on Logistics and Supply Chain · English title translated from Persian.
+
+- [SSRN preprint record (2026)](https://doi.org/10.2139/ssrn.6219283): Electric car-sharing pricing and charging coordination.
+- [SSRN preprint record (2025)](https://doi.org/10.2139/ssrn.5765965): Dynamic pricing and charging strategies. Relationship between preprint versions unconfirmed.
+- [Coordinating Supply Chains in Competitive Environments through Wholesale Price Contracts under Uncertainty](https://amin-hosseini.ir/publications/wholesale-contracts/): 2025 Published · Journal article; International Journal of Applied Optimization Studies, 8(1), 77–89.
 
 ## Research explainers
 - [Energy-aware agricultural supply chain design: interpreting cost–energy trade-offs](https://amin-hosseini.ir/insights/energy-cost-tradeoffs/): How can an integrated food and biofuel network balance energy use and cost? A worked interpretation of published optimization results.
@@ -27,3 +28,6 @@ Amin Hosseini holds an MSc in Industrial Engineering (University of Isfahan, 202
 - [Machine-readable metadata](https://amin-hosseini.ir/research-index.json): Public records.
 - [Author accepted manuscript](https://amin-hosseini.ir/Research/accepted-manuscript.pdf): Cite DOI 10.1016/j.cie.2025.111294.
 - [Sitemap](https://amin-hosseini.ir/sitemap.xml): All public HTML pages.
+
+## Applied experience
+- [Industrial experience](https://amin-hosseini.ir/experience/): Production engineering, up to 38% warehouse capacity increase (author-reported), project control, costing, Power BI and PET/PP feasibility.

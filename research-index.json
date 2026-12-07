@@ -20,16 +20,16 @@
     ],
     "sameAs": [
       "https://scholar.google.com/citations?user=_Oo2D6oAAAAJ&hl=en",
-      "https://orcid.org/0009-0006-7547-6611",
-      "https://www.researchgate.net/profile/Amin-Hosseini-19",
-      "https://www.linkedin.com/in/amin-hosseini1997",
-      "https://github.com/aminhosseini7"
+      "https://www.linkedin.com/in/amin-hosseini1997"
     ],
     "knowsAbout": [
       "Supply chain network design",
       "Operations research",
       "Mathematical optimization",
-      "Renewable fuels supply chains",
+      "Renewable energy supply chain networks",
+      "Renewable fuels",
+      "Industrial engineering",
+      "Power BI",
       "Industrial data analysis"
     ]
   },
@@ -56,24 +56,6 @@
         }
       ],
       "doi": "10.1016/j.cie.2025.111294"
-    },
-    {
-      "title": "Coordinating Supply Chains in Competitive Environments through Wholesale Price Contracts under Uncertainty",
-      "url": "https://amin-hosseini.ir/publications/wholesale-contracts/",
-      "authors_as_listed": "Amin Hosseini · Maryam Ghalkhanbaz",
-      "venue_as_listed": "International Journal of Applied Optimization Studies, 8(1), 77–89",
-      "status_as_listed": "2025 Published · Journal article",
-      "type": "journal",
-      "links": [
-        {
-          "label": "Research details →",
-          "url": "https://amin-hosseini.ir/publications/wholesale-contracts/"
-        },
-        {
-          "label": "Publisher / record ↗",
-          "url": "https://ijaos.com/index.php/home/article/view/72"
-        }
-      ]
     },
     {
       "title": "Agricultural supply chain planning considering the role of Industry 4.0: Technology assessment approach",
@@ -129,23 +111,40 @@
       ]
     },
     {
-      "title": "Sustainable Closed-Loop Supply Chain Network Design Based on Industry 4.0 and Intelligent Transportation Systems",
-      "url": "https://amin-hosseini.ir/publications/closed-loop/",
-      "authors_as_listed": "",
-      "venue_as_listed": "8th International Conference on Logistics and Supply Chain · English title translated from Persian",
-      "status_as_listed": "— Conference contribution · Details pending",
-      "type": "conference",
+      "title": "Congestion-Aware Dynamic Pricing with Endogenous Price-Elastic Demand and Hybrid Charging Coordination for Electric Car-Sharing Systems",
+      "url": "https://doi.org/10.2139/ssrn.6219283",
+      "authors_as_listed": "Amir Vejdan Haghighi · Hamid Shahbandarzadeh · Mohammad Rahiminia · Amin Hosseini",
+      "status_as_listed": "2026 Preprint record · SSRN",
+      "type": "preprint",
+      "doi": "10.2139/ssrn.6219283",
+      "bibliographic_note": "Relationship between the two SSRN records not confirmed."
+    },
+    {
+      "title": "Electric Carsharing System with Dynamic Pricing considering Fixed and Mobile Charging Strategies",
+      "url": "https://doi.org/10.2139/ssrn.5765965",
+      "authors_as_listed": "Amir Vejdan Haghighi · Hamid Shahbandarzadeh · Mohammad Rahiminia · Amin Hosseini",
+      "status_as_listed": "2025 Preprint record · SSRN",
+      "type": "preprint",
+      "doi": "10.2139/ssrn.5765965",
+      "bibliographic_note": "Relationship between the two SSRN records not confirmed."
+    },
+    {
+      "title": "Coordinating Supply Chains in Competitive Environments through Wholesale Price Contracts under Uncertainty",
+      "url": "https://amin-hosseini.ir/publications/wholesale-contracts/",
+      "authors_as_listed": "Amin Hosseini · Maryam Ghalkhanbaz",
+      "venue_as_listed": "International Journal of Applied Optimization Studies, 8(1), 77–89",
+      "status_as_listed": "2025 Published · Journal article",
+      "type": "journal",
       "links": [
         {
           "label": "Research details →",
-          "url": "https://amin-hosseini.ir/publications/closed-loop/"
+          "url": "https://amin-hosseini.ir/publications/wholesale-contracts/"
         },
         {
           "label": "Publisher / record ↗",
-          "url": "https://civilica.com/doc/1650852"
+          "url": "https://ijaos.com/index.php/home/article/view/72"
         }
-      ],
-      "bibliographic_note": "English title translated; full authors and date not confirmed."
+      ]
     }
   ],
   "notes": [
@@ -168,5 +167,18 @@
       "doi": "10.1201/9781003509561-8"
     }
   ],
-  "scope": "Public bibliographic and explanatory material only; no unpublished manuscripts, source code, industrial data, or citation counts. Publication dates and notes follow the linked records."
+  "scope": "Public bibliographic and explanatory material only; no unpublished manuscripts, source code, industrial data, or citation counts. Publication dates and notes follow the linked records.",
+  "research_direction": "Design and optimization of renewable energy supply chain networks, including renewable fuels (future research direction).",
+  "industrial_experience": {
+    "warehouse_capacity_increase": "Up to 38%, author-reported industrial achievement",
+    "areas": [
+      "Production analysis",
+      "Facility layout",
+      "Project control",
+      "Continuous-process product costing",
+      "Power BI",
+      "PET and PP feasibility study"
+    ]
+  },
+  "academic_service": "19 peer reviews recorded in ORCID as reported by the researcher."
 }
