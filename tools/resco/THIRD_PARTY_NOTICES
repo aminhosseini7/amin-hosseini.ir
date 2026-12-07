@@ -1,0 +1,19 @@
+RESCO Studio 1.0.0
+
+Runtime dependency: highs@1.16.0 (lovasoa/highs-js), MIT.
+Native solver: HiGHS 1.16.0, revision f3f113d, MIT.
+
+Unmodified npm build/highs.mjs and build/highs.wasm are vendored under src/vendor.
+The package license, native license and upstream notices are adjacent to the
+bundled solver in src/vendor. SHA-256 digests appear in benchmarks/payload.json.
+The npm archive matches registry SHA-512 integrity:
+Xo6becljpv6y1lYKwAOtqv6YDtCKxXWk/84Ik5dnol2BBqNv3T4wShd93a9Tv6vdMoY9Pn8y4zJ5yj3idRrY4g==
+
+Wrapper: https://github.com/lovasoa/highs-js
+Native solver: https://github.com/ERGO-Code/HiGHS
+Registry release: https://www.npmjs.com/package/highs/v/1.16.0
+
+Source verification optionally uses SciPy (BSD-3-Clause) and Playwright
+(Apache-2.0). They are development tools and are excluded from the runtime
+release. The browser app uses native JavaScript, WebAssembly, Web Workers,
+IndexedDB and Compression Streams.
