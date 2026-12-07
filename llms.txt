@@ -14,9 +14,6 @@ Amin Hosseini holds an MSc in Industrial Engineering (University of Isfahan, 202
 - [Agricultural supply chain planning considering the role of Industry 4.0: Technology assessment approach](https://amin-hosseini.ir/publications/industry-4/): 2024 Published · Book chapter; Supply Chain Management: Strategic Implementation in Manufacturing, Chapter 8 · CRC Press.
 - [Designing a flexible supply chain network in the pharmaceutical industry with different delivery modes](https://amin-hosseini.ir/publications/pharmaceutical/): 2023 Published · Journal article; Industrial Innovations: Requirements and Strategies, 1(1), 52–73.
 - [Design of an Energy-Aware Dual-Channel Agricultural Supply Chain Network Considering Facility Flexibility under Uncertainty](https://amin-hosseini.ir/publications/thesis/): 2024 Completed · Master’s thesis; M.Sc. thesis · University of Isfahan.
-
-- [SSRN preprint record (2026)](https://doi.org/10.2139/ssrn.6219283): Electric car-sharing pricing and charging coordination.
-- [SSRN preprint record (2025)](https://doi.org/10.2139/ssrn.5765965): Dynamic pricing and charging strategies. Relationship between preprint versions unconfirmed.
 - [Coordinating Supply Chains in Competitive Environments through Wholesale Price Contracts under Uncertainty](https://amin-hosseini.ir/publications/wholesale-contracts/): 2025 Published · Journal article; International Journal of Applied Optimization Studies, 8(1), 77–89.
 
 ## Research explainers
