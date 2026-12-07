@@ -11,6 +11,12 @@
   --surface: #fff;
   --wash: #f0f6f0;
 }
+[dir="rtl"] .breadcrumb svg { transform: scaleX(-1); }
+[dir="rtl"] .nav-button { text-align: start; }
+.study-editor { min-height: 20rem; font: .9rem/1.5 ui-monospace, monospace; resize: vertical; }
+.tree-scroll { overflow-x: auto; }
+.information-tree { display: block; min-width: 38rem; width: 100%; max-height: 32rem; color: inherit; }
+.information-tree text { fill: currentColor; font-size: 13px; }
 * { box-sizing: border-box; }
 body { min-height: 100vh; margin: 0; display: grid; grid-template-columns: 242px minmax(0, 1fr); }
 button, input, select, textarea { font: inherit; }

@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 2,
+  "settings": {
+    "name": "Three-stage facility policy",
+    "description": "Four leaves reveal demand over three periods. The investment budget allows one facility.",
+    "datasetKind": "Synthetic",
+    "source": "RESCO Studio illustrative dataset. All network, financial and impact inputs are synthetic.",
+    "currency": "CU",
+    "costYear": 2025,
+    "impactBoundary": "Modeled procurement, dispatch, conversion, stock holding and disposal. Excludes embodied capital and downstream product use.",
+    "functionalProduct": "fuel",
+    "budget": 100,
+    "emissionCap": null,
+    "energyCap": null,
+    "carbonPrice": 0,
+    "discountRate": null,
+    "valuationBasis": "Real",
+    "inflation": null,
+    "financeMetric": "None",
+    "financeProduct": null,
+    "financeRate": null,
+    "reinvestmentRate": null
+  },
+  "periods": [
+    {
+      "id": "P1",
+      "name": "Period 1",
+      "budget": null,
+      "emissionCap": null,
+      "energyCap": null
+    },
+    {
+      "id": "P2",
+      "name": "Period 2",
+      "budget": null,
+      "emissionCap": null,
+      "energyCap": null
+    },
+    {
+      "id": "P3",
+      "name": "Period 3",
+      "budget": null,
+      "emissionCap": null,
+      "energyCap": null
+    }
+  ],
+  "products": [
+    {
+      "id": "feed",
+      "name": "Feedstock",
+      "unit": "unit",
+      "massKg": null
+    },
+    {
+      "id": "fuel",
+      "name": "Product",
+      "unit": "unit",
+      "massKg": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "S",
+      "name": "Supplier",
+      "kind": "Supplier",
+      "lat": 39.8,
+      "lon": -99.6,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "A",
+      "name": "Facility A",
+      "kind": "Process",
+      "lat": 40.15,
+      "lon": -98.8,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "B",
+      "name": "Facility B",
+      "kind": "Process",
+      "lat": 39.5,
+      "lon": -98.8,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "M",
+      "name": "Customer",
+      "kind": "Market",
+      "lat": 39.8,
+      "lon": -98,
+      "xKm": null,
+      "yKm": null
+    }
+  ],
+  "facilities": [
+    {
+      "id": "A",
+      "existing": false,
+      "buildCost": 100,
+      "fixedCost": 0,
+      "availability": 1
+    },
+    {
+      "id": "B",
+      "existing": false,
+      "buildCost": 60,
+      "fixedCost": 0,
+      "availability": 1
+    }
+  ],
+  "technologies": [
+    {
+      "id": "TA",
+      "node": "A",
+      "name": "Process A",
+      "activityUnit": "activity",
+      "capacity": 100,
+      "optional": false,
+      "installCost": 0,
+      "expansionSize": 0,
+      "maxExpansion": 0,
+      "expansionCost": 0,
+      "minUtil": 0,
+      "cost": 2,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    },
+    {
+      "id": "TB",
+      "node": "B",
+      "name": "Process B",
+      "activityUnit": "activity",
+      "capacity": 100,
+      "optional": false,
+      "installCost": 0,
+      "expansionSize": 0,
+      "maxExpansion": 0,
+      "expansionCost": 0,
+      "minUtil": 0,
+      "cost": 3,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    }
+  ],
+  "recipes": [
+    {
+      "id": "TA_in_feed",
+      "technology": "TA",
+      "product": "feed",
+      "side": "Input",
+      "quantity": 1
+    },
+    {
+      "id": "TA_out_fuel",
+      "technology": "TA",
+      "product": "fuel",
+      "side": "Output",
+      "quantity": 1
+    },
+    {
+      "id": "TB_in_feed",
+      "technology": "TB",
+      "product": "feed",
+      "side": "Input",
+      "quantity": 1
+    },
+    {
+      "id": "TB_out_fuel",
+      "technology": "TB",
+      "product": "fuel",
+      "side": "Output",
+      "quantity": 1
+    }
+  ],
+  "routes": [
+    {
+      "id": "SA",
+      "from": "S",
+      "to": "A",
+      "product": "feed",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 100,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "SB",
+      "from": "S",
+      "to": "B",
+      "product": "feed",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 100,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "AM",
+      "from": "A",
+      "to": "M",
+      "product": "fuel",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 100,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "BM",
+      "from": "B",
+      "to": "M",
+      "product": "fuel",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 100,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    }
+  ],
+  "supplies": [
+    {
+      "id": "S1",
+      "node": "S",
+      "product": "feed",
+      "period": "P1",
+      "limit": 100,
+      "cost": 0,
+      "costDeviation": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    },
+    {
+      "id": "S2",
+      "node": "S",
+      "product": "feed",
+      "period": "P2",
+      "limit": 100,
+      "cost": 0,
+      "costDeviation": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    },
+    {
+      "id": "S3",
+      "node": "S",
+      "product": "feed",
+      "period": "P3",
+      "limit": 100,
+      "cost": 0,
+      "costDeviation": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    }
+  ],
+  "demands": [
+    {
+      "id": "D1",
+      "node": "M",
+      "product": "fuel",
+      "period": "P1",
+      "quantity": 0,
+      "price": 0,
+      "penalty": 0,
+      "priority": 1
+    },
+    {
+      "id": "D2",
+      "node": "M",
+      "product": "fuel",
+      "period": "P2",
+      "quantity": 10,
+      "price": 0,
+      "penalty": 0,
+      "priority": 1
+    },
+    {
+      "id": "D3",
+      "node": "M",
+      "product": "fuel",
+      "period": "P3",
+      "quantity": 10,
+      "price": 0,
+      "penalty": 0,
+      "priority": 1
+    }
+  ],
+  "storage": [],
+  "disposals": [],
+  "scenarios": [
+    {
+      "id": "LL",
+      "name": "LL",
+      "probability": 0.25
+    },
+    {
+      "id": "LH",
+      "name": "LH",
+      "probability": 0.25
+    },
+    {
+      "id": "HL",
+      "name": "HL",
+      "probability": 0.25
+    },
+    {
+      "id": "HH",
+      "name": "HH",
+      "probability": 0.25
+    }
+  ],
+  "histories": [
+    {
+      "id": "InfoLL1",
+      "scenario": "LL",
+      "period": "P1",
+      "history": "Root"
+    },
+    {
+      "id": "InfoLL2",
+      "scenario": "LL",
+      "period": "P2",
+      "history": "Low"
+    },
+    {
+      "id": "InfoLL3",
+      "scenario": "LL",
+      "period": "P3",
+      "history": "LL"
+    },
+    {
+      "id": "InfoLH1",
+      "scenario": "LH",
+      "period": "P1",
+      "history": "Root"
+    },
+    {
+      "id": "InfoLH2",
+      "scenario": "LH",
+      "period": "P2",
+      "history": "Low"
+    },
+    {
+      "id": "InfoLH3",
+      "scenario": "LH",
+      "period": "P3",
+      "history": "LH"
+    },
+    {
+      "id": "InfoHL1",
+      "scenario": "HL",
+      "period": "P1",
+      "history": "Root"
+    },
+    {
+      "id": "InfoHL2",
+      "scenario": "HL",
+      "period": "P2",
+      "history": "High"
+    },
+    {
+      "id": "InfoHL3",
+      "scenario": "HL",
+      "period": "P3",
+      "history": "HL"
+    },
+    {
+      "id": "InfoHH1",
+      "scenario": "HH",
+      "period": "P1",
+      "history": "Root"
+    },
+    {
+      "id": "InfoHH2",
+      "scenario": "HH",
+      "period": "P2",
+      "history": "High"
+    },
+    {
+      "id": "InfoHH3",
+      "scenario": "HH",
+      "period": "P3",
+      "history": "HH"
+    }
+  ],
+  "overrides": [
+    {
+      "id": "DemandLL2",
+      "scenario": "LL",
+      "table": "demands",
+      "record": "D2",
+      "field": "quantity",
+      "period": null,
+      "value": 10
+    },
+    {
+      "id": "DemandLL3",
+      "scenario": "LL",
+      "table": "demands",
+      "record": "D3",
+      "field": "quantity",
+      "period": null,
+      "value": 10
+    },
+    {
+      "id": "DemandLH2",
+      "scenario": "LH",
+      "table": "demands",
+      "record": "D2",
+      "field": "quantity",
+      "period": null,
+      "value": 10
+    },
+    {
+      "id": "DemandLH3",
+      "scenario": "LH",
+      "table": "demands",
+      "record": "D3",
+      "field": "quantity",
+      "period": null,
+      "value": 20
+    },
+    {
+      "id": "DemandHL2",
+      "scenario": "HL",
+      "table": "demands",
+      "record": "D2",
+      "field": "quantity",
+      "period": null,
+      "value": 60
+    },
+    {
+      "id": "DemandHL3",
+      "scenario": "HL",
+      "table": "demands",
+      "record": "D3",
+      "field": "quantity",
+      "period": null,
+      "value": 80
+    },
+    {
+      "id": "DemandHH2",
+      "scenario": "HH",
+      "table": "demands",
+      "record": "D2",
+      "field": "quantity",
+      "period": null,
+      "value": 60
+    },
+    {
+      "id": "DemandHH3",
+      "scenario": "HH",
+      "table": "demands",
+      "record": "D3",
+      "field": "quantity",
+      "period": null,
+      "value": 90
+    }
+  ],
+  "provenance": [],
+  "cashFlows": []
+}

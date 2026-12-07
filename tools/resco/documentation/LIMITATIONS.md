@@ -1,23 +1,19 @@
-# Release scope
+# Limits of RESCO Studio 1.5.0
 
-RESCO Studio 1.0.0 models physical material flows and conversions using discrete periods and linear engineering factors. Its teaching projects use synthetic inputs. Industrial use requires calibrated process yields, route distances, local constraints, boundary-specific inventories and independent domain review.
+RESCO supports transparent research and teaching LP/MILP models. Users supply calibrated engineering and economic data for site and plant decisions. Industrial model calibration and external domain review remain open.
 
-## Physical and temporal assumptions
+| Area | Scope in this release | Remaining work |
+|---|---|---|
+| Biological feedstocks and fuels | Generic recipes and physical product balances, with biomass, ethanol and illustrative used-oil SAF examples. | Calibrated feedstock logistics and process-specific HEFA, ATJ, FT, PtL, biodiesel or renewable diesel datasets and formulations. |
+| Energy assets | Solar and wind availability, storage, small integrated electrolyzer/ammonia network and user-specified transfer losses. | Temperature/tilt and detailed turbine or wake effects, process dynamics, detailed hydrogen transport hydraulics, sustainable nitrogen sourcing and engineering-grade economics. |
+| Capacity and finance | Discrete multi-period material investments and expansion, and continuous one-time energy capacity additions. Separate finance model with yearly entered cash flows. | Retirement, explicit construction lead times, learning and aging, depreciation and a calibrated contiguous year of dispatch. |
+| Uncertainty | Finite-scenario recourse, multistage policy, expected cost and CVaR, static cost coefficient budgets. | Robust demand and capacity constraints, continuous adjustable recourse, scenario generation or reduction, decomposition and stochastic sensitivity. |
+| Trade-off analysis | Two cost–GHG axes, normalized weighted sum, lexicographic runs, sampled ε levels and individual input sensitivity. | Goal programming, AUGMECON and comprehensive exact frontiers. |
+| GIS | WGS84 positions, projected km, entered distances, measured road-matrix import and points/straight edges in GeoJSON. | Download or compute a road route automatically, import a coordinate-reference system, preserve full road alignment geometry, or perform land suitability analysis. |
+| Environmental accounting | Linear model activities and declared factors, plus separate gas-characterization screening and a functional unit. | Multi-impact datasets, complete cradle inventories, end-of-life and independent ISO review. |
+| Datasets | Synthetic teaching cases and two days of public NASA weather combined with illustrative inputs. | Public full-year dataset studies and industrial validation for Australia and the other technology-specific use cases. |
+| Product | English/Persian layout and common controls, local project storage and offline runtime. | Finish specialized diagnostic translation and user-input localization. Browser verification covers headless desktop engines and narrow mobile layouts. |
+| Performance | A bounded, single-threaded solver in a worker. Activity reports and diagrams limit on-screen rows. | Browser and system memory limits apply. Storage caches can be evicted. Browser payload measurements are local. Production deployment, live weak-network throttling and physical-device profiling remain open. |
+| Ownership | Project credit, software citation package, and third-party notices. | Owner approval of public release and software license, public release date and any externally issued DOI. |
 
-- Product units are fixed per product. A complete mass check depends on supplying compatible kilograms-per-unit factors for every recipe component. Untracked process losses need to be reflected in measured recipe yields. An explicit disposal row accounts for tracked waste.
-- Transport occurs within one period. Transit loss is deterministic within a scenario. Haversine distance measures straight-line separation. Enter transport distance when road, rail or sea distance is required.
-- Facility and optional technology installation persist after commissioning. Expansion is a count of identical modules. Capacity, conversion rates and coefficients are constant within the applicable period and scenario.
-- The process availability multiplier scales technology capacity. A zero value stops access by flows and local procurement, demand and disposal. Existing stock can carry across an outage with normal decay.
-- GHG, renewable energy, water and energy are engineering inventories covering entered activities. Comprehensive life-cycle boundaries, upstream exclusions and coproduct allocation require study-specific data and analysis.
-
-## Methods and platform
-
-- Stochastic optimization uses one shared investment schedule and full scenario revelation for operations. Robust optimization minimizes worst-case total cost over the supplied finite trajectories. The model requires hard feasibility in every trajectory unless demand shortfall is enabled.
-- Pareto points come from a finite ε grid with two-stage tie refinement. Weighted objectives use a payoff normalization and depend on its sampled anchors. The number and distribution of points depend on the input and the grid.
-- Techno-economics uses a separate entered schedule of annual costs, revenues, tax payments, credits and output. The workbook accepts explicit fiscal assumptions. Price-dependent taxes, working capital, debt and a depreciation schedule require a dedicated model.
-- Browser file import supports the documented XLSX value tables, JSON v1 and comma-delimited table CSV. XLSX formula cells require pasted values. IndexedDB is scoped to the browser profile, address and app path.
-- Tested sizes are in the test report. Limits guard memory use. For larger instances, export an LP or use the source project with a local solver.
-
-## Planned
-
-Dedicated electricity dispatch, grid physics and battery state-of-charge models. Hydrogen and ammonia production and transport physics. Multi-stage scenario trees, budgeted polyhedral uncertainty, richer resilience metrics, augmented ε-constraint methods and a larger independent performance campaign. GIS road routing, industrial case studies, source-specific life-cycle assessment and certified datasets.
+Experimental engineering assumptions apply to the chronological plant and lifecycle screening instances. Their outputs are identified by their source and case classification.

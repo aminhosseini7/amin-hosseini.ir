@@ -1,57 +1,62 @@
 import { blankProject, cleanRecord, MAX_FILE_BYTES, normalizeProject, RELEASE, routeDistance, SETTINGS, TABLES, validateProject } from './project.mjs';
 import { EXAMPLES } from './examples.mjs';
-import { COST_PARTS, OBJECTIVES } from './network-model.mjs';
-import { MODES, STATUS_LABELS } from './optimizer.mjs';
+import { COST_MODES, COST_PARTS, MODES, OBJECTIVES, SENSITIVITY_FIELDS, STATUS_LABELS } from './configuration.mjs';
 import { deleteProject, listProjects, saveProject } from './storage.mjs';
 import { networkView } from './network-view.mjs';
-import { bars, button, element as e, fmt, icon, panel, pct, scatter, selectField, tableView } from './ui.mjs';
+import { bars, button, element as e, fmt, icon, panel, pct, scatter, selectField, svgEl, tableView } from './ui.mjs';
+import { language, locale, message, preferredLanguage, setLanguage, t } from './i18n.mjs';
 
 const PAGES = [
   ['overview', 'Overview', 'overview'], ['network', 'Network Designer', 'network'], ['data', 'Data Manager', 'database'],
   ['optimize', 'Optimization Studio', 'optimize'], ['results', 'Results', 'results'], ['pareto', 'Scenarios & Pareto', 'compare'],
-  ['economics', 'Economic Analysis', 'finance'], ['docs', 'Documentation', 'book'],
+  ['economics', 'Economic Analysis', 'finance'], ['research', 'Research Workbench', 'layers'], ['docs', 'Documentation', 'book'],
 ];
 const COST_LABELS = ['Construction', 'Technology installation', 'Capacity expansion', 'Fixed operation', 'Procurement', 'Processing', 'Transportation', 'Inventory', 'Disposal', 'Carbon charges', 'Shortfall penalty'];
 const defaultSettings = () => ({ mode: 'deterministic', objective: 'cost', scenario: '', allowShortage: false,
-  timeLimit: 20, gap: 0, costWeight: .5, points: 7, epsilonMin: null, epsilonMax: null, valueMetrics: false });
+  timeLimit: 20, gap: 0, costWeight: .5, points: 7, epsilonMin: null, epsilonMax: null, valueMetrics: false,
+  gamma: 1, box: false, riskWeight: 0, confidence: .95, firstAxis: 'cost',
+  sensitivityTable: 'demands', sensitivityRecord: '', sensitivityMin: .8, sensitivityMax: 1.2, includePrimal: false });
 const defaultMap = () => ({ product: '', nodeKind: '', period: '', scenario: '' });
 const state = { project: EXAMPLES[0].create(), page: 'overview', table: 'nodes', id: null, revision: null, dirty: false,
   result: null, finance: null, job: null, saving: false, progress: null, settings: defaultSettings(), map: defaultMap(),
-  resultScenario: null, pageNum: 0, engineLoaded: false, localCache: false };
+  resultScenario: null, pageNum: 0, engineLoaded: false, localCache: false, downloadProgress: null,
+  undo: [], redo: [], filter: '', sort: '', paretoPoint: 0 };
 const main = document.getElementById('main');
 const dialog = document.getElementById('dialog');
 const fileInput = document.getElementById('file-input');
 const notice = document.getElementById('notification');
 let importTarget = null;
 let noticeTimer;
+let research;
+let pendingResearch;
+const pageKey = () => PAGES.some(([p]) => p === location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
 
 function showNotice(text) {
-  notice.textContent = text;
+  notice.textContent = message(text);
   clearTimeout(noticeTimer);
   noticeTimer = setTimeout(() => { notice.textContent = ''; }, 6500);
 }
 function pageHead(title, description, tools) {
-  return e('header', { class: 'page-head' }, e('div', {}, e('h1', {}, title), description && e('p', {}, description)),
+  return e('header', { class: 'page-head' }, e('div', {}, e('h1', {}, t(title)), description && e('p', {}, t(description))),
     tools && e('div', { class: 'actions' }, tools));
 }
 function body(...children) { return e('div', { class: 'panel-body' }, ...children); }
-function badge(text, kind) { return e('span', { class: `badge ${kind ?? ''}` }, text); }
+function badge(text, kind) { return e('span', { class: `badge ${kind ?? ''}` }, t(text)); }
 function stat(name, value, glyph, caption) {
-  return e('div', { class: 'stat' }, e('div', {}, e('p', { class: 'stat-label' }, name),
-    e('strong', {}, value), caption && e('small', {}, caption)), e('span', { class: 'stat-icon' }, icon(glyph)));
+  return e('div', { class: 'stat' }, e('div', {}, e('p', { class: 'stat-label' }, t(name)),
+    e('strong', {}, t(value)), caption && e('small', {}, t(caption))), e('span', { class: 'stat-icon' }, icon(glyph)));
 }
 function alertBlock(messages, kind = '') {
   if (!messages?.length) return null;
-  return e('div', { class: `alert ${kind}` }, messages.length === 1 ? messages[0]
-    : e('ul', {}, messages.slice(0, 20).map((m) => e('li', {}, m)), messages.length > 20 ? e('li', {}, `${messages.length - 20} additional issues.`) : null));
+  return e('div', { class: `alert ${kind}` }, messages.length === 1 ? message(messages[0])
+    : e('ul', {}, messages.slice(0, 20).map((m) => e('li', {}, message(m))), messages.length > 20 ? e('li', {}, `+${fmt(messages.length - 20)}`) : null));
 }
 function readStatus(data) {
-  if (data?.status === 'optimal' && data.gap > 1e-8) return 'Optimal within requested gap';
-  if (data?.status === 'feasible' && data.termination === 'time_limit') return 'Time limit reached · feasible incumbent';
-  return STATUS_LABELS[data?.status] ?? 'No run yet';
+  if (data?.status === 'feasible' && data.termination === 'time_limit') return t('Time limit with incumbent');
+  return t(STATUS_LABELS[data?.status] ?? 'No run yet');
 }
-function link(label, href, kind = 'secondary') { return e('a', { class: `button ${kind}`, href }, label); }
-function listPairs(items) { return e('dl', { class: 'summary-list' }, items.map(([label, value]) => [e('dt', {}, label), e('dd', {}, value ?? '—')])); }
+function link(label, href, kind = 'secondary') { return e('a', { class: `button ${kind}`, href }, t(label)); }
+function listPairs(items) { return e('dl', { class: 'summary-list' }, items.map(([label, value]) => [e('dt', {}, t(label)), e('dd', {}, t(value) ?? '—')])); }
 const currency = (value) => Number.isFinite(value) ? `${state.project.settings.currency} ${fmt(value)}` : '—';
 const caseId = (r) => r.id ?? '';
 const projectName = () => state.project.settings.name;
@@ -59,6 +64,7 @@ const fileName = () => projectName().replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^
 
 function go(page, focus = true) {
   state.page = page;
+  if (location.hash !== '#' + page) history.replaceState(history.state, '', '#' + page);
   render();
   if (focus) main.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -66,11 +72,13 @@ function go(page, focus = true) {
 function setTable(table) {
   state.table = table;
   state.pageNum = 0;
+  state.filter = '';
+  state.sort = '';
   go('data');
 }
 function allowReplace() {
   if (state.job || state.saving) { showNotice('Wait for the current operation to finish.'); return false; }
-  return !state.dirty || window.confirm('Discard unsaved changes to this project?');
+  return !state.dirty || window.confirm(t('Discard unsaved changes to this project?'));
 }
 function switchProject(project, record = null, target = 'overview') {
   state.project = normalizeProject(project);
@@ -83,10 +91,16 @@ function switchProject(project, record = null, target = 'overview') {
   state.settings = defaultSettings();
   state.map = defaultMap();
   state.pageNum = 0;
+  state.undo = [];
+  state.redo = [];
   dialog.close();
   go(target);
 }
-function dirtyProject(next) {
+function dirtyProject(next, record = true) {
+  if (record) {
+    state.undo = [...state.undo.slice(-7), state.project];
+    state.redo = [];
+  }
   state.project = next;
   state.dirty = true;
   state.result = null;
@@ -96,11 +110,27 @@ function dirtyProject(next) {
   if (!next.products.some((p) => p.id === state.map.product)) state.map.product = '';
   render();
 }
+function stepEdit(backward) {
+  if (state.job || state.saving) return;
+  const from = backward ? state.undo : state.redo;
+  const to = backward ? state.redo : state.undo;
+  if (!from.length) return;
+  to.push(state.project);
+  dirtyProject(from.pop(), false);
+}
 function loadExample(ex) {
   if (allowReplace()) switchProject(ex.create());
 }
+async function loadAdvancedExample(id, mode) {
+  try {
+    const { ADVANCED_EXAMPLES } = await import('./advanced-examples.mjs');
+    if (!allowReplace()) return;
+    switchProject(ADVANCED_EXAMPLES.find((example) => example.id === id).create(), null, 'optimize');
+    modeSetting(mode);
+  } catch (error) { showNotice(error.message); }
+}
 function showDialog(title, content, actions = null) {
-  dialog.replaceChildren(e('header', { class: 'dialog-head' }, e('h2', { id: 'dialog-title' }, title),
+  dialog.replaceChildren(e('header', { class: 'dialog-head' }, e('h2', { id: 'dialog-title' }, t(title)),
     button('Close', () => dialog.close(), { glyph: 'close', kind: 'text' })),
   e('div', { class: 'dialog-body' }, content), actions && e('footer', { class: 'dialog-actions' }, actions) || '');
   if (!dialog.open) dialog.showModal();
@@ -131,7 +161,7 @@ async function browseProjects() {
   showDialog('Projects on this device', e('p', { class: 'quiet' }, 'Opening project storage…'));
   try {
     const projects = await listProjects();
-    if (!dialog.open || dialog.querySelector('h2')?.textContent !== 'Projects on this device') return;
+    if (!dialog.open || dialog.querySelector('h2')?.textContent !== t('Projects on this device')) return;
     showDialog('Projects on this device', projects.length ? projects.map((r) => e('div', { class: 'project-row' },
       e('div', {}, e('strong', {}, r.project.settings.name), e('small', { class: 'quiet' }, new Date(r.updated).toLocaleString())),
       e('div', { class: 'actions' },
@@ -163,13 +193,13 @@ function recordForm(fields, existing, submit) {
     let control;
     if (f.type === 'boolean') {
       control = e('input', { id, name: f.key, type: 'checkbox', checked: value === true });
-      return e('label', { class: 'check-field' }, control, f.label);
+      return e('label', { class: 'check-field' }, control, t(f.label));
     }
     if (f.choices || f.table) {
       const candidates = f.choices?.map((key) => [key, key]) ?? state.project[f.table].map((row) => [row.id, row.name ? `${row.name} (${row.id})` : row.id]);
       control = e('select', { id, name: f.key, disabled: frozen, required: f.default === undefined },
-        e('option', { value: '' }, f.default === null ? 'None' : 'Choose a value'),
-        candidates.map(([key, caption]) => e('option', { value: key }, caption)));
+        e('option', { value: '' }, t(f.default === null ? 'None' : 'Choose a value')),
+        candidates.map(([key, caption]) => e('option', { value: key }, t(caption))));
       control.value = value;
     } else if (f.maxLength > 120) {
       control = e('textarea', { id, name: f.key, value, maxLength: f.maxLength });
@@ -178,7 +208,7 @@ function recordForm(fields, existing, submit) {
         required: f.default === undefined, ...f.type === 'number' ? { min: f.min, max: f.max, step: f.integer ? 1 : 'any' } : { maxLength: f.maxLength ?? 100 } });
     }
     return e('label', { class: `field${f.maxLength > 120 ? ' wide' : ''}`, htmlFor: id },
-      e('span', {}, f.label + (f.default === undefined ? ' *' : '')), control, f.unit && e('small', {}, f.unit));
+      e('span', {}, t(f.label) + (f.default === undefined ? ' *' : '')), control, f.unit && e('small', {}, t(f.unit)));
   }
   form.append(e('div', { class: 'fields' }, fields.map(inputField)), error,
     e('div', { class: 'actions' }, button('Apply changes', null, { type: 'submit', glyph: 'check', kind: 'primary' }),
@@ -215,12 +245,36 @@ function editRow(key, id = null) {
     const next = row ? rows.map((r) => r === row ? value : r) : [...rows, value];
     dirtyProject(normalizeProject({ ...state.project, [key]: next }));
   });
-  showDialog(row ? `Edit ${tab.label} · ${id}` : `Add record · ${tab.label}`, [desc, form],
-    row && button('Delete record', () => {
+  showDialog(row ? `${t('Edit')} ${t(tab.label)} · ${id}` : `${t('Add record')} · ${t(tab.label)}`, [desc, form],
+    row && [key === 'scenarios' && button('Duplicate scenario', () => duplicateScenario(row.id), { glyph: 'plus' }), button('Delete record', () => {
       if (!window.confirm(`Delete record “${id}”? Connected records may need updating.`)) return;
       dialog.close();
-      dirtyProject({ ...state.project, [key]: rows.filter((r) => r !== row) });
-    }, { kind: 'danger' }));
+      const next = { ...state.project, [key]: rows.filter((r) => r !== row) };
+      if (key === 'scenarios') {
+        next.overrides = next.overrides.filter((r) => r.scenario !== id);
+        next.histories = next.histories.filter((r) => r.scenario !== id);
+      }
+      dirtyProject(next);
+    }, { kind: 'danger' })]);
+}
+
+function duplicateScenario(id) {
+  const p = state.project;
+  const original = p.scenarios.find((r) => r.id === id);
+  const nextId = (rows, prefix) => {
+    const ids = new Set(rows.map((r) => r.id));
+    let i = 1;
+    while (ids.has(prefix + i)) i += 1;
+    return prefix + i;
+  };
+  const scenario = nextId(p.scenarios, id.slice(0, 22) + '_copy');
+  const next = { ...p, scenarios: [...p.scenarios, { ...original, id: scenario, name: original.name.slice(0, 80) + ' (copy)', probability: null }] };
+  for (const key of ['overrides', 'histories']) {
+    next[key] = [...p[key]];
+    for (const row of p[key].filter((r) => r.scenario === id)) next[key].push({ ...row, scenario, id: nextId(next[key], 'Copy') });
+  }
+  try { dirtyProject(normalizeProject(next)); dialog.close(); showNotice('Scenario duplicated. Set the new probability before a stochastic run.'); }
+  catch (error) { showNotice(error.message); }
 }
 function inspectNetwork(key, id) {
   const row = state.project[key].find((r) => r.id === id);
@@ -244,7 +298,7 @@ function chooseFile(key) {
   if (key ? state.job || state.saving : !allowReplace()) return;
   importTarget = key;
   fileInput.value = '';
-  fileInput.accept = key ? '.csv' : '.json,.xlsx';
+  fileInput.accept = key === 'geo' ? '.geojson,.json' : key ? '.csv' : '.json,.xlsx';
   fileInput.click();
 }
 async function importFile() {
@@ -258,6 +312,16 @@ async function importFile() {
   try {
     if (file.size > MAX_FILE_BYTES) throw new Error('Maximum input file size is 8 MiB.');
     const io = await import('./exchange.mjs');
+    if (target === 'geo' || target === 'distance') {
+      const gis = await import('./geography.mjs');
+      const content = await file.text();
+      checkDestination();
+      const project = target === 'geo' ? gis.applyGeoJSON(initialProject, JSON.parse(content))
+        : gis.applyMeasuredDistances(initialProject, io.parseCsv(content));
+      dirtyProject(project);
+      showNotice('Geographic inputs updated.');
+      return;
+    }
     if (target) {
       if (!/\.csv$/i.test(file.name)) throw new Error('Select a CSV for this table.');
       const records = io.importRows(io.parseCsv(await file.text()), TABLES[target].fields);
@@ -302,20 +366,25 @@ function checkoutExports() {
 
 function modeSetting(value) {
   state.settings.mode = value;
-  if (['robust', 'pareto'].includes(value) || (value !== 'deterministic' && state.settings.objective === 'weighted')) state.settings.objective = 'cost';
+  if (COST_MODES.includes(value) || (value !== 'deterministic' && state.settings.objective === 'weighted')) state.settings.objective = 'cost';
   renderMain();
 }
 function objectiveSetting(value) {
   state.settings.objective = value;
   if (value === 'service') state.settings.allowShortage = true;
+  if (value !== 'cost') state.settings.riskWeight = 0;
   renderMain();
 }
-function setProgress(text) {
-  state.progress = text;
+function setProgress(text, bytes, total) {
+  state.progress = t(text);
+  state.downloadProgress = Number.isFinite(bytes) && Number.isFinite(total) ? bytes / total : null;
   const inline = document.getElementById('progress-message');
-  if (inline) inline.textContent = text ?? '';
+  if (inline) inline.textContent = state.progress ?? '';
+  const meter = document.getElementById('work-progress');
+  if (meter && state.downloadProgress === null) meter.removeAttribute('value');
+  else if (meter) meter.value = state.downloadProgress;
   const short = document.getElementById('engine-now');
-  if (short) short.textContent = text ?? '';
+  if (short) short.textContent = state.progress ?? '';
 }
 function endJob(job) {
   if (state.job !== job) return false;
@@ -323,42 +392,57 @@ function endJob(job) {
   job.worker.terminate();
   state.job = null;
   state.progress = null;
+  state.downloadProgress = null;
   return true;
 }
 function cancel() {
   const job = state.job;
   if (!job || !endJob(job)) return;
   if (job.type === 'solve') state.result = { status: 'cancelled', requested: { ...state.settings } };
+  if (job.type === 'energy') job.receive?.({ status: 'cancelled' });
   render();
   showNotice('Worker stopped.');
 }
-function launch(type = 'solve') {
+function launch(type = 'solve', study = null, receive = null) {
   if (state.job || state.saving) return;
   let worker;
   try { worker = new Worker(new URL('./worker.mjs', import.meta.url), { type: 'module' }); }
   catch (error) { showNotice(`Worker could not start. ${error.message}`); return; }
-  const options = type === 'solve' ? { ...state.settings } : state.result?.modelOptions;
-  const job = { worker, type };
+  const energy = type.startsWith('energy');
+  const options = type === 'solve' || energy ? { ...state.settings } : state.result?.modelOptions;
+  const job = { worker, type, receive };
   state.job = job;
   if (type === 'solve') state.result = null;
-  setProgress(type === 'solve' ? 'Validating project data' : 'Building LP export');
+  setProgress(type.endsWith('lp') ? 'Building LP export' : 'Validating project data');
   const errorDone = (message) => {
     if (!endJob(job)) return;
     if (type === 'solve') {
       state.result = { status: 'solver_failure', issues: [message], requested: options };
       go('results');
-    } else { render(); showNotice(message); }
+    } else {
+      if (type === 'energy') receive?.({ status: 'solver_failure', issues: [message] });
+      render();
+      showNotice(message);
+    }
   };
-  job.guard = setTimeout(() => errorDone('The worker exceeded its response window. Retry with a smaller model or a working local connection.'), (90 + (options?.timeLimit ?? 20)) * 1000);
+  const keepOpen = () => {
+    clearTimeout(job.guard);
+    job.guard = setTimeout(() => errorDone('The worker exceeded its response window. Retry with a smaller model or a working local connection.'), (90 + (options?.timeLimit ?? 20)) * 1000);
+  };
+  keepOpen();
   worker.addEventListener('error', (event) => errorDone(event.message || 'The worker script failed to load.'));
   worker.addEventListener('messageerror', () => errorDone('The worker response could not be read.'));
   worker.addEventListener('message', ({ data }) => {
     if (state.job !== job) return;
-    if (data.type === 'progress') { setProgress(data.message); return; }
+    if (data.type === 'progress') { keepOpen(); setProgress(data.message, data.bytes, data.totalBytes); return; }
     if (data.type === 'error') { errorDone(data.message); return; }
     if (!endJob(job)) return;
     if (data.type === 'lp') {
-      saveExport(fileName() + '.lp', () => data.content);
+      saveExport(energy ? 'resco-energy.lp' : fileName() + '.lp', () => data.content);
+      render();
+    } else if (data.type === 'energy-result') {
+      if (data.result.solverVersion) navigator.serviceWorker?.ready.then((registration) => registration.active?.postMessage('cache-downloaded-engine')).catch(() => {});
+      receive?.(data.result);
       render();
     } else if (data.type === 'result') {
       state.result = data.result;
@@ -366,26 +450,44 @@ function launch(type = 'solve') {
       if (data.result.solverVersion) navigator.serviceWorker?.ready.then((registration) => registration.active?.postMessage('cache-downloaded-engine')).catch(() => {});
       state.resultScenario = null;
       state.map.scenario = '';
-      go(['scenarios', 'pareto'].includes(options.mode) ? 'pareto' : 'results');
+      state.paretoPoint = 0;
+      go(['scenarios', 'pareto', 'sensitivity'].includes(options.mode) ? 'pareto' : 'results');
     }
   });
-  worker.postMessage({ type, project: state.project, settings: options });
+  worker.postMessage({ type, ...(energy ? { study } : { project: state.project }), settings: options });
   render();
+}
+
+async function setUiLanguage(next) {
+  try {
+    await setLanguage(next);
+    document.querySelector('.skip-link').textContent = t('Skip to workspace');
+    document.querySelector('.brand small').textContent = t('Renewable supply chains');
+    document.querySelector('.nav-label').textContent = t('Workspace');
+    document.getElementById('nav').setAttribute('aria-label', t('Workspace'));
+    main.setAttribute('aria-label', t('Project workspace'));
+    render();
+  } catch (error) { showNotice('Language resources could not be loaded. ' + error.message); }
 }
 
 function renderTop() {
   document.getElementById('nav').replaceChildren(...PAGES.map(([key, label, glyph]) =>
     e('button', { class: 'nav-button', type: 'button', attr: { 'aria-current': state.page === key ? 'page' : 'false' },
-      onClick: () => go(key) }, icon(glyph, 17), label)));
-  document.getElementById('crumb').replaceChildren('Workspace', icon('chevron', 13),
-    e('strong', {}, PAGES.find(([x]) => x === state.page)[1]));
+      onClick: () => go(key) }, icon(glyph, 17), t(label))));
+  document.getElementById('crumb').replaceChildren(t('Workspace'), icon('chevron', 13),
+    e('strong', {}, t(PAGES.find(([x]) => x === state.page)[1])));
   const disabled = Boolean(state.job || state.saving);
   document.getElementById('top-actions').replaceChildren(
-    button('Projects', browseProjects, { glyph: 'folder', disabled }),
-    button(state.saving ? 'Saving…' : state.dirty ? 'Save changes' : 'Save project', () => saveCurrent(), { glyph: 'save', disabled }),
-    state.job ? button('Cancel', cancel, { glyph: 'stop' }) : button('Run optimization', () => launch(), { glyph: 'play', kind: 'primary' }));
+    button(language() === 'fa' ? 'English' : 'فارسی', () => setUiLanguage(language() === 'fa' ? 'en' : 'fa'), { title: 'English / فارسی' }),
+    ...(state.page === 'research' ? [] : [
+      button('Projects', browseProjects, { glyph: 'folder', disabled }),
+      button(state.saving ? 'Saving…' : state.dirty ? 'Save changes' : 'Save project', () => saveCurrent(), { glyph: 'save', disabled }),
+    ]),
+    ...(state.job ? [button('Cancel', cancel, { glyph: 'stop' })] : state.page === 'research' ? [] : [
+      button('Run optimization', () => launch(), { glyph: 'play', kind: 'primary' }),
+    ]));
   document.getElementById('sidebar-foot').replaceChildren(e('div', { class: 'local-note' }, icon('shield', 19),
-    e('div', {}, 'On-device workspace', e('small', {}, state.localCache ? 'App shell saved for offline use' : 'Project data stays in this browser'))));
+    e('div', {}, t('On-device workspace'), e('small', {}, t(state.localCache ? 'App shell saved for offline use' : 'Project data stays in this browser')))));
 }
 function smallNetwork(compact = false) {
   return networkView(state.project, state.result?.solution, state.map, (key, value) => {
@@ -398,7 +500,7 @@ function smallNetwork(compact = false) {
 
 function engineCard() {
   const controls = selectField('Objective', Object.entries(OBJECTIVES).filter(([key]) =>
-    (!['robust', 'pareto'].includes(state.settings.mode) || key === 'cost') && (state.settings.mode === 'deterministic' || key !== 'weighted')),
+    (!COST_MODES.includes(state.settings.mode) || key === 'cost') && (state.settings.mode === 'deterministic' || key !== 'weighted')),
   state.settings.objective, objectiveSetting);
   const card = panel('Optimization', MODES[state.settings.mode], null, body(controls,
     e('div', { class: 'engine-ready' }, e('i'), e('span', { id: 'engine-now' }, state.progress ?? (state.engineLoaded ? 'HiGHS engine available' : 'HiGHS · loads on first solve'))),
@@ -410,6 +512,14 @@ function engineCard() {
 
 function overview() {
   const { project: p, result } = state;
+  const examples = [
+    ...EXAMPLES.map((example) => [example.name, example.type, () => loadExample(example)]),
+    ['Multistage facility policy', 'Three periods · four leaves', () => loadAdvancedExample('multistage', 'multistage')],
+    ['Budgeted transport cost', 'Nominal and worst-case comparison', () => loadAdvancedExample('budgeted', 'budgeted')],
+  ];
+  const cards = examples.map(([name, description, onClick]) => e('button', {
+    type: 'button', class: 'example-card', disabled: Boolean(state.job), onClick,
+  }, e('strong', {}, t(name)), e('small', {}, t(description))));
   return [
     e('header', { class: 'hero' }, e('div', {}, badge(p.settings.datasetKind === 'Synthetic' ? 'Synthetic dataset' : 'User dataset', p.settings.datasetKind === 'Synthetic' ? 'synthetic' : ''),
       e('h1', {}, p.settings.name), p.settings.description && e('p', {}, p.settings.description)),
@@ -425,9 +535,8 @@ function overview() {
       e('div', { class: 'stack' }, engineCard(), panel('Project files', null, null, body(e('div', { class: 'actions' },
         button('Import', () => chooseFile(null), { glyph: 'upload', disabled: Boolean(state.job) }),
         button('Export', checkoutExports, { glyph: 'download' })))))),
-    e('div', { class: 'stack' }, panel('Example projects', 'Illustrative data for reproducing model behavior.', null,
-      body(e('div', { class: 'examples-list' }, EXAMPLES.map((ex) => e('button', { type: 'button', class: 'example-card', disabled: Boolean(state.job),
-        onClick: () => loadExample(ex) }, e('strong', {}, ex.name), e('small', {}, ex.type))))))),
+    panel('Example projects', 'Illustrative data for reproducing model behavior.', null,
+      body(e('div', { class: 'examples-list' }, cards))),
   ];
 }
 
@@ -437,6 +546,9 @@ function networkPage() {
     pageHead('Network Designer', 'Inspect links and facilities. Define transport distance directly or use the great-circle distance.', [
       button('Add node', () => editRow('nodes'), { glyph: 'plus', disabled: Boolean(state.job) }),
       button('Add route', () => editRow('routes'), { glyph: 'plus', disabled: Boolean(state.job) }),
+      button('Import GeoJSON', () => chooseFile('geo'), { glyph: 'upload', disabled: Boolean(state.job) }),
+      button('Import road matrix', () => chooseFile('distance'), { glyph: 'upload', disabled: Boolean(state.job) }),
+      button('GeoJSON', () => saveExport(fileName() + '.geojson', async () => JSON.stringify((await import('./geography.mjs')).exportGeoJSON(p), null, 2), 'application/geo+json'), { glyph: 'download' }),
     ]),
     e('div', { class: 'stack' },
       panel('Network and flows', null, null, smallNetwork()),
@@ -451,29 +563,44 @@ function networkPage() {
 function dataPage() {
   const key = state.table;
   const tab = TABLES[key];
-  const records = state.project[key];
+  const query = state.filter.trim().toLocaleLowerCase(locale());
+  const filtered = state.project[key].filter((r) => !query || Object.values(r).some((v) => String(v ?? '').toLocaleLowerCase(locale()).includes(query)));
+  const field = state.sort || null;
+  const records = field ? filtered.sort((a, b) => typeof a[field] === 'number' && typeof b[field] === 'number'
+    ? a[field] - b[field] : String(a[field] ?? '').localeCompare(String(b[field] ?? ''), locale(), { numeric: true })) : filtered;
   const selected = tab.fields.slice(0, 7);
   const pageCount = Math.max(1, Math.ceil(records.length / 25));
   state.pageNum = Math.min(state.pageNum, pageCount - 1);
   const start = state.pageNum * 25;
   const menu = e('div', { class: 'panel data-menu', attr: { 'aria-label': 'Input tables' } },
-    Object.entries(TABLES).map(([k, t]) => e('button', { type: 'button', attr: { 'aria-current': String(k === key) },
-      onClick: () => { state.table = k; state.pageNum = 0; renderMain(); } }, t.label, e('small', {}, state.project[k].length))));
+    Object.entries(TABLES).map(([k, table]) => e('button', { type: 'button', attr: { 'aria-current': String(k === key) },
+      onClick: () => { state.table = k; state.pageNum = 0; state.filter = ''; state.sort = ''; renderMain(); } }, t(table.label), e('small', {}, fmt(state.project[k].length, 0)))));
   return [
     pageHead('Data Manager', 'Edit the input tables or import values from a RESCO workbook.', [
       button('Project settings', editSettings, { glyph: 'edit', disabled: Boolean(state.job) }),
+      button('Undo', () => stepEdit(true), { disabled: Boolean(state.job) || !state.undo.length }),
+      button('Redo', () => stepEdit(false), { disabled: Boolean(state.job) || !state.redo.length }),
       button('Validate', () => {
         const report = validateProject(normalizeProject(state.project));
         showDialog('Input validation', [report.issues.length ? alertBlock(report.issues, 'error') : e('p', {}, 'Input structure and cross-references passed.'), alertBlock(report.warnings)]);
       }, { glyph: 'check' }), button('Export', checkoutExports, { glyph: 'download' }),
     ]),
     e('div', { class: 'record-grid' }, menu,
-      panel(tab.label, `${records.length} records`, [
+      panel(tab.label, `${fmt(records.length)} / ${fmt(state.project[key].length)}`, [
         button('Import CSV', () => chooseFile(key), { glyph: 'upload', disabled: Boolean(state.job) }),
         button('Export CSV', () => saveExport(key + '.csv', (io) => io.toCsv(io.tableRows(records, tab.fields))), { glyph: 'download' }),
         button('Add record', () => editRow(key), { glyph: 'plus', kind: 'primary', disabled: Boolean(state.job) }),
-      ], tableView([...selected.map((f) => f.label), 'Record'],
-      records.slice(start, start + 25).map((r) => [...selected.map((f) => f.type === 'boolean' ? (r[f.key] ? 'Yes' : 'No') : r[f.key]),
+      ], body(e('div', { class: 'fields' },
+        e('label', { class: 'field' }, e('span', {}, t('Filter records')), e('input', { type: 'search', id: 'record-filter', value: state.filter, onInput: (event) => {
+          const index = event.target.selectionStart;
+          state.filter = event.target.value; state.pageNum = 0; renderMain();
+          const active = document.getElementById('record-filter');
+          active.focus(); active.setSelectionRange(index, index);
+        } })),
+        selectField('Sort by', [['', 'Input order'], ...tab.fields.map((f) => [f.key, f.label])],
+          state.sort, (sort) => { state.sort = sort; state.pageNum = 0; renderMain(); }, 'record-sort'))),
+      tableView([...selected.map((f) => f.label), 'Record'],
+      records.slice(start, start + 25).map((r) => [...selected.map((f) => f.type === 'boolean' ? t(r[f.key] ? 'Yes' : 'No') : r[f.key]),
         button('Edit', () => editRow(key, r.id ?? r.year), { kind: 'compact', title: 'Edit ' + (r.id ?? r.year), disabled: Boolean(state.job) })])),
       pageCount > 1 && body(e('div', { class: 'actions' },
         button('Previous', () => { state.pageNum--; renderMain(); }, { disabled: state.pageNum === 0 }),
@@ -483,14 +610,14 @@ function dataPage() {
 }
 
 function numericSetting(key, label, min, max, step = 'any') {
-  return e('label', { class: 'field' }, e('span', {}, label), e('input', { type: 'number', min, max, step,
+  return e('label', { class: 'field' }, e('span', {}, t(label)), e('input', { type: 'number', min, max, step,
     value: state.settings[key] ?? '', onInput: (event) => {
       state.settings[key] = event.target.validity.badInput ? NaN : event.target.value === '' ? null : event.target.valueAsNumber;
     } }));
 }
 function checkbox(key, label) {
   return e('label', { class: 'check-field' }, e('input', { type: 'checkbox', checked: state.settings[key],
-    onChange: (event) => { state.settings[key] = event.target.checked; } }), label);
+    onChange: (event) => { state.settings[key] = event.target.checked; } }), t(label));
 }
 function optimizePage() {
   const s = state.settings;
@@ -501,12 +628,28 @@ function optimizePage() {
       panel('Model configuration', null, null, body(
         selectField('Analysis mode', Object.entries(MODES), s.mode, modeSetting, 'analysis-mode'),
         selectField('Objective', Object.entries(OBJECTIVES).filter(([key]) =>
-          (!['robust', 'pareto'].includes(s.mode) || key === 'cost') && (s.mode === 'deterministic' || key !== 'weighted')),
+          (!COST_MODES.includes(s.mode) || key === 'cost') && (s.mode === 'deterministic' || key !== 'weighted')),
         s.objective, objectiveSetting, 'objective'),
-        ['deterministic', 'pareto'].includes(s.mode) ? selectField('Input scenario', [['', 'Base inputs'], ...state.project.scenarios.map((r) => [r.id, r.name])],
+        ['deterministic', 'pareto', 'budgeted', 'lexicographic'].includes(s.mode) ? selectField('Input scenario', [['', 'Base inputs'], ...state.project.scenarios.map((r) => [r.id, r.name])],
           s.scenario, (v) => { s.scenario = v; }, 'input-scenario') : null,
         checkbox('allowShortage', 'Allow demand shortfall'),
         s.mode === 'stochastic' && s.objective === 'cost' ? checkbox('valueMetrics', 'Calculate EVPI and VSS') : null,
+        ['stochastic', 'multistage'].includes(s.mode) && s.objective === 'cost' ? e('div', { class: 'fields' },
+          numericSetting('riskWeight', 'CVaR weight', 0, 1, .01), numericSetting('confidence', 'CVaR confidence', .5, .999, .001)) : null,
+        s.mode === 'multistage' ? button('Edit information history', () => setTable('histories')) : null,
+        s.mode === 'budgeted' ? e('div', { class: 'fields' },
+          numericSetting('gamma', 'Uncertainty budget Γ', 0, 100000, .25),
+          checkbox('box', 'Box uncertainty'), e('p', { class: 'quiet wide' }, t('Edit maximum upward cost deviations on Routes and Supply.'))) : null,
+        s.mode === 'lexicographic' ? selectField('Primary objective', [['cost', 'Total modeled cost'], ['emissions', 'Modeled GHG']],
+          s.firstAxis, (v) => { s.firstAxis = v; }) : null,
+        s.mode === 'sensitivity' ? [
+          selectField('Vary input', [['demands', 'Demand'], ['supplies', 'Supply'], ['routes', 'Dispatch cost'], ['settings', 'Carbon price']],
+            s.sensitivityTable, (v) => { s.sensitivityTable = v; s.sensitivityRecord = ''; renderMain(); }),
+          s.sensitivityTable !== 'settings' && selectField('Input record', [['', 'Choose a value'],
+            ...state.project[s.sensitivityTable].map((a) => [a.id, a.id])], s.sensitivityRecord, (v) => { s.sensitivityRecord = v; }),
+          e('div', { class: 'fields' }, numericSetting('sensitivityMin', 'Low multiplier', 0, 1, .01),
+            numericSetting('sensitivityMax', 'High multiplier', 1, 3, .01)),
+        ] : null,
         s.objective === 'weighted' ? numericSetting('costWeight', 'Normalized cost weight', 0, 1, .01) : null,
         s.mode === 'pareto' ? e('div', { class: 'fields' }, numericSetting('points', 'Sample points', 2, 21, 1),
           numericSetting('epsilonMin', 'Minimum ε (kg CO₂e, optional)', 0, 1e20),
@@ -514,6 +657,7 @@ function optimizePage() {
       panel('Solver settings', 'HiGHS 1.16.0 · WebAssembly', null, body(
         numericSetting('timeLimit', 'Analysis time limit (seconds)', 0, 600, 1),
         numericSetting('gap', 'Relative MIP gap (fraction)', 0, .2, .0001),
+        checkbox('includePrimal', 'Include raw solution in JSON'),
         e('p', { class: 'quiet' }, 'The time budget is shared across analysis passes. A separate worker keeps the project editable after cancellation.'),
         button('Manage scenario data', () => setTable('scenarios'))))),
   ];
@@ -524,9 +668,14 @@ function selectedScenario(result = state.result) {
   return scenarios?.find((r) => caseId(r) === state.resultScenario) ?? scenarios?.[0];
 }
 function outcomeMeta(r) {
-  return listPairs([['Run status', readStatus(r)], ['Termination', r.termination],
+  return listPairs([['Run status', readStatus(r)], ['Termination', r.termination], ['Native solver code', r.code ?? null],
     ['Solver', r.solverVersion && `HiGHS ${r.solverVersion} · ${r.solverRevision}`],
-    ['Raw objective', fmt(r.objective, 6)], ['MIP gap', pct(r.gap)], ['MIP bound', fmt(r.bound, 5)],
+    ['Incumbent objective', fmt(r.objective, 6)], ['Relative MIP gap', pct(r.gap)], ['Best bound', fmt(r.bound, 5)],
+    ['Absolute gap', Number.isFinite(r.absoluteGap) ? r.absoluteGap.toExponential(3) : null],
+    ['Requested MIP gap', pct(r.requestedGap)],
+    ['Solve time', Number.isFinite(r.solverMs) ? `${fmt(r.solverMs, 1)} ms` : null],
+    ['Simplex iterations', fmt(r.simplexIterations, 0)], ['IPM iterations', fmt(r.ipmIterations, 0)], ['MIP nodes', fmt(r.mipNodes, 0)],
+    ['Feasibility tolerance', r.feasibilityTolerance?.toExponential()], ['Integrality tolerance', r.integralityTolerance?.toExponential()],
     ['Analysis time', r.elapsedTotalMs != null ? `${fmt(r.elapsedTotalMs, 1)} ms` : '—'],
     ['Largest model', r.largestModel?.columns ? `${fmt(r.largestModel.columns, 0)} columns · ${fmt(r.largestModel.rows, 0)} rows` : '—'],
     ['Validated primal', r.audit?.valid ? 'Bounds, rows, integrality and objective reconciled' : '—']]);
@@ -589,7 +738,7 @@ function resultsPage() {
       !r ? panel('No results yet', 'Run a project to view decisions, flows and modeled costs.', button('Open Optimization Studio', () => go('optimize'))) : null,
       r && !sc ? panel('Run outcome', null, null, body(outcomeMeta(r))) : null,
       r?.solution && e('div', { class: 'stats' },
-        stat(r.requested.mode === 'robust' ? 'Worst-case modeled cost' : r.requested.mode === 'stochastic' ? 'Expected modeled cost' : 'Total modeled cost',
+        stat(['robust', 'budgeted'].includes(r.requested.mode) ? 'Worst-case modeled cost' : ['stochastic', 'multistage'].includes(r.requested.mode) ? 'Expected modeled cost' : 'Total modeled cost',
           currency(r.metrics.cost), 'finance', r.requested?.mode === 'stochastic' || r.requested?.mode === 'robust' ? 'Across modeled scenarios' : sc.name),
         stat('Capital spending', currency(sc.capex), 'network', 'Across planning periods'),
         stat('Modeled GHG', `${fmt(sc.emissions)} kg`, 'layers', `${sc.name} · CO₂e`),
@@ -598,6 +747,15 @@ function resultsPage() {
         panel('Cost breakdown', `${sc.name} · ${p.settings.currency}`, caseSelector, body(bars(COST_PARTS.map((k, i) => [COST_LABELS[i], sc.costs[k]]).filter(([, v]) => v > 0), 'Modeled cost by component'),
           listPairs([['Operating cost', currency(sc.opex)], ['Revenue', currency(sc.revenue)], ['Profit before shortfall penalty', currency(sc.profit)]]))),
         panel('Run outcome', null, null, body(outcomeMeta(r)))),
+      r?.solution?.risk && panel('Cost risk', null, null, body(listPairs([
+        ['Confidence level', pct(r.requested.confidence)], ['CVaR weight', pct(r.requested.riskWeight)], ['Value at risk', currency(r.solution.risk.var)],
+        ['Conditional value at risk', currency(r.solution.risk.cvar)],
+      ]))),
+      r?.solution?.uncertainty && panel('Budgeted cost uncertainty', null, null, body(listPairs([
+        ['Applicable Γ', fmt(r.solution.uncertainty.gamma)], ['Cost exposures', fmt(r.solution.uncertainty.exposures, 0)],
+        ['Nominal cost of robust plan', currency(r.solution.expected)], ['Protection premium', currency(r.solution.uncertainty.premium)],
+        ['Nominal optimum', currency(r.nominalComparison?.cost)], ['Worst-cost increase over nominal optimum', currency(r.robustCostIncrease)],
+      ]))),
       sc && panel('Environmental inventory', p.settings.impactBoundary || 'Add an accounting boundary to document coverage.', null,
         body(listPairs([['Energy use', `${fmt(sc.energy)} kWh`], ['Renewable share', pct(sc.renewableShare)], ['Water', `${fmt(sc.water)} m³`],
           ['GHG intensity', sc.emissionIntensity == null ? '—' : `${fmt(sc.emissionIntensity, 5)} kg CO₂e per ${p.products.find((x) => x.id === p.settings.functionalProduct)?.unit} served`]]))),
@@ -605,10 +763,11 @@ function resultsPage() {
         tableView(['Product', 'Unit', 'Supplied', 'Produced', 'Demand', 'Served', 'Disposed', 'Final stock', 'Transit loss'],
           sc.products.map((row) => [p.products.find((m) => m.id === row.product)?.name ?? row.product,
             p.products.find((m) => m.id === row.product)?.unit, ...['supplied', 'produced', 'requested', 'served', 'disposed', 'closingStock', 'routeLoss'].map((k) => fmt(row[k]))]))),
-      sc && panel('Facilities and capacity', `${sc.name} · shared design shown by period`, null,
-        tableView(['Facility', 'Period', 'Open', 'Commissioned'], r.solution.facilities.slice(0, 120).map((f) => [f.node, f.period, f.open ? 'Yes' : 'No', f.commissioned ? 'Yes' : 'No'])),
+      sc && panel('Facilities and capacity', sc.name, null,
+        tableView(['Facility', 'Period', 'Open', 'Commissioned'], sc.facilities.slice(0, 120).map((f) => [f.node, f.period, t(f.open ? 'Yes' : 'No'), t(f.commissioned ? 'Yes' : 'No')])),
         tableView(['Technology', 'Period', 'Activity', 'Capacity', 'Activity unit', 'Utilization', 'Added units'],
-          sc.technologies.slice(0, 120).map((k, i) => [k.id, k.period, fmt(k.activity), fmt(k.capacity), k.activityUnit, pct(k.utilization), r.solution.installations[i]?.expansionAdded]))),
+          sc.technologies.slice(0, 120).map((k, i) => [k.id, k.period, fmt(k.activity), fmt(k.capacity), k.activityUnit, pct(k.utilization), sc.installations[i]?.expansionAdded]))),
+      r?.solution?.tree && informationPanel(r.solution.tree),
       sc && panel('Network and optimized flows', 'Select route details or download all operation records.', button('Open designer', () => go('network')),
         smallNetwork(true),
         tableView(['Route', 'Period', 'Product', 'Dispatched', 'Arrived', 'GHG kg CO₂e', 'Energy kWh'],
@@ -616,6 +775,60 @@ function resultsPage() {
             [op.record, op.period, op.product, fmt(op.quantity), fmt(op.arrived), fmt(op.emissions), fmt(op.energy)]))),
     ),
   ];
+}
+
+function informationPanel(tree) {
+  const stages = [...new Set(tree.map((n) => n.period))];
+  const levels = stages.map((s) => tree.filter((n) => n.period === s));
+  const width = Math.max(620, stages.length * 140);
+  const height = Math.max(190, Math.max(...levels.map((a) => a.length)) * 55 + 50);
+  const points = new Map(levels.flatMap((rows, column) => rows.map((n, i) =>
+    [n.key, [65 + column * ((width - 130) / Math.max(1, stages.length - 1)), 40 + (height - 72) * (i + .5) / rows.length]])));
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, class: 'information-tree', role: 'img', 'aria-label': t('Scenario tree') });
+  for (const n of tree) {
+    const [x, y] = points.get(n.key);
+    if (n.parent) {
+      const [px, py] = points.get(n.parent);
+      svg.append(svgEl('path', { d: `M${px} ${py} L${x} ${y}`, class: 'chart-grid' }));
+    }
+  }
+  for (const n of tree) {
+    const [x, y] = points.get(n.key);
+    const dot = svgEl('circle', { cx: x, cy: y, r: 5, class: 'scatter-point' });
+    dot.append(svgEl('title', {}, `${n.history} · ${pct(n.conditional)}`));
+    svg.append(dot, svgEl('text', { x, y: y - 10, 'text-anchor': 'middle' }, n.history));
+  }
+  return panel('Scenario tree', 'Conditional probabilities are computed from the leaves assigned to each information node.', null, body(e('div', { class: 'tree-scroll' }, svg)),
+    tableView(['Period', 'Information node', 'Parent', 'Probability', 'Conditional probability', 'Leaves'],
+      tree.map((n) => [n.period, n.history, n.parent?.split('|').at(-1), pct(n.mass), pct(n.conditional), n.leaves.join(', ')])));
+}
+
+async function saveParetoImage(format) {
+  const chart = document.querySelector('.scatter');
+  if (!chart) return;
+  const copy = chart.cloneNode(true);
+  const nodes = [chart, ...chart.querySelectorAll('*')];
+  [copy, ...copy.querySelectorAll('*')].forEach((el, i) => {
+    const style = getComputedStyle(nodes[i]);
+    for (const key of ['fill', 'stroke', 'stroke-width', 'font-size', 'font-family']) el.setAttribute(key, style.getPropertyValue(key));
+  });
+  copy.setAttribute('width', '620');
+  copy.setAttribute('height', '270');
+  const svg = new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' });
+  if (format === 'svg') { await saveExport(fileName() + '-pareto.svg', () => svg); return; }
+  await saveExport(fileName() + '-pareto.png', async () => {
+    const url = URL.createObjectURL(svg);
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const canvas = e('canvas', { width: 1240, height: 540 });
+      canvas.getContext('2d').fillStyle = '#ffffff';
+      canvas.getContext('2d').fillRect(0, 0, canvas.width, canvas.height);
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      return await new Promise((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('PNG rendering failed.')), 'image/png'));
+    } finally { URL.revokeObjectURL(url); }
+  });
 }
 
 function comparePage() {
@@ -636,10 +849,19 @@ function comparePage() {
           [...r.payoff, { name: 'Ideal estimates', ...r.ideal }, { name: 'Nadir estimates', ...r.nadir }]
             .map((a) => [a.name, fmt(a.cost), fmt(a.emissions)]))),
       r?.points && panel('Sampled nondominated solutions', 'Each point is audited. Grid sampling can leave gaps between integer designs.', null,
-        body(scatter(r.points, p.settings.currency)), tableView(['ε (kg CO₂e)', 'Cost', 'GHG'], r.points.map((a) => [fmt(a.epsilon), currency(a.cost), fmt(a.emissions)]))),
+        body(scatter(r.points, p.settings.currency),
+          r.points.length && selectField('Selected trade-off', r.points.map((a, i) => [String(i), `${currency(a.cost)} · ${fmt(a.emissions)} kg CO₂e`]),
+            String(state.paretoPoint), (v) => { state.paretoPoint = Number(v); renderMain(); document.getElementById('tradeoff-point')?.focus(); }, 'tradeoff-point'),
+          r.points[state.paretoPoint] && listPairs([['Cost', currency(r.points[state.paretoPoint].cost)], ['GHG', fmt(r.points[state.paretoPoint].emissions)]]),
+          r.points.length && e('div', { class: 'actions' }, button('Export SVG', () => saveParetoImage('svg')), button('Export PNG', () => saveParetoImage('png')))),
+        tableView(['ε (kg CO₂e)', 'Cost', 'GHG'], r.points.map((a) => [fmt(a.epsilon), currency(a.cost), fmt(a.emissions)]))),
+      r?.sensitivity && panel('One-at-a-time sensitivity', `${r.sensitivity.table}/${r.sensitivity.record}/${r.sensitivity.field}`, null,
+        tableView(['Case', 'Multiplier', 'Input value', 'Status', 'Cost'], r.runs.map((a) => [t(a.name), fmt(a.multiplier), fmt(a.input), readStatus(a), currency(a.cost)])),
+        body(bars(r.runs.filter((a) => Number.isFinite(a.cost)).map((a) => [t(a.name), a.cost]), t('Sensitivity costs')))),
       r?.runs && panel('Analysis attempts', null, exportButtons(r), tableView(['Case / ε', 'Status', 'Cost', 'GHG (kg CO₂e)'],
         r.runs.map((a, i) => [a.name ?? (a.epsilon != null ? fmt(a.epsilon) : `Payoff pass ${i + 1}`), readStatus(a), currency(a.cost), fmt(a.emissions)]))),
-      indexes?.scenarios.length > 1 && panel('Shared investment outcomes', `Worst case ${currency(indexes.worstCase)}`, null,
+      indexes?.tree && informationPanel(indexes.tree),
+      indexes?.scenarios.length > 1 && panel(indexes.tree ? 'Stage-dependent investment outcomes' : 'Shared investment outcomes', `Worst case ${currency(indexes.worstCase)}`, null,
         tableView(['Scenario', 'Probability', 'Cost', 'GHG (kg CO₂e)', 'Service'],
           indexes.scenarios.map((x) => [x.name, pct(x.probability), currency(x.cost), fmt(x.emissions), pct(x.service)])),
         body(listPairs([['Expected cost', currency(indexes.expected)], ['Perfect information cost', currency(r.perfectInformationCost)],
@@ -678,7 +900,10 @@ function economicPage() {
         stat('Simple payback', fmt(r.payback), 'layers', 'Years'),
         stat(r.metric === 'None' ? 'Break-even price' : r.metric, currency(r.breakeven), 'box', r.unit ? `Per ${r.unit}` : null)),
       r && panel('Cash flows and sensitivity', `Discounted payback ${fmt(r.discountedPayback)} years`, null,
-        body(listPairs([['Total CAPEX', currency(r.capex)], ['Total OPEX', currency(r.opex)], ['Total revenue', currency(r.revenue)]])),
+        body(listPairs([['Total CAPEX', currency(r.capex)], ['Total OPEX', currency(r.opex)], ['Fixed OPEX', currency(r.fixedOpex)],
+          ['Variable OPEX', currency(r.variableOpex)], ['Net working capital', currency(r.workingCapitalNet)],
+          ['Total revenue', currency(r.revenue)], ['MIRR', pct(r.mirr)], ['Profitability index', fmt(r.profitabilityIndex, 4)],
+          ['Unit production cost', currency(r.unitCost)], ['IRR interpretation', t(r.irrStatus)]])),
         tableView(['Year', 'Output', 'Revenue', 'CAPEX', 'OPEX', 'Tax', 'Credits', 'Net flow', 'Discounted flow', 'Cumulative discounted'],
           r.rows.map((row) => [row.year, ...['output', 'revenue', 'capex', 'opex', 'tax', 'salvage', 'net', 'discounted', 'cumulative'].map((k) => fmt(row[k]))])),
         tableView(['Discount rate', 'Net present value'], r.sensitivity.map((a) => [pct(a.rate), currency(a.npv)])))),
@@ -688,24 +913,39 @@ function economicPage() {
 function docsPage() {
   const docs = [
     ['User manual', 'RESCO_User_Manual.md'], ['Mathematical model', 'RESCO_Mathematical_Model.md'],
-    ['Scientific validation', 'RESCO_Validation_Report.md'], ['Release limitations', 'LIMITATIONS.md'],
+    ['Persian user manual', 'RESCO_User_Manual_FA.md'], ['Scientific validation', 'RESCO_Validation_Report.md'], ['Release limitations', 'LIMITATIONS.md'],
   ];
-  const downloadLink = ([label, file]) => e('a', { class: 'button secondary', href: './documentation/' + file, download: file }, icon('download'), label);
+  const downloadLink = ([label, file]) => e('a', { class: 'button secondary', href: './documentation/' + file, download: file }, icon('download'), t(label));
   return [pageHead('Documentation', `RESCO Studio ${RELEASE} · Network model, data and reproducibility.`),
     panel('Workflow', null, null, body(e('div', { class: 'docs' },
       e('ol', {}, e('li', {}, 'Open an example or create a new project from Projects.'),
         e('li', {}, 'Define products, periods, facilities, routes, conversion recipes and demand. Validate the inputs.'),
         e('li', {}, 'Select a mode and run. Check the solution status and the audit before using results.'),
         e('li', {}, 'Save locally or export data and results. Use the Excel template for structured bulk entry.')),
-      e('div', { class: 'actions' }, docs.map(downloadLink), link('Excel template', './templates/RESCO_Excel_Input_Template.xlsx'))))),
+      e('div', { class: 'actions' }, docs.map(downloadLink), link('Excel template', './templates/RESCO_Excel_Input_Template.xlsx'),
+        link('About RESCO and citation', './about/'))))),
   ];
 }
 
+function researchPage() {
+  if (research) return research({ busy: Boolean(state.job), redraw: renderMain, launch, saveExport, notice: showNotice });
+  if (!pendingResearch) pendingResearch = import('./research-view.mjs').then((mod) => {
+    research = mod.researchView;
+    if (state.page === 'research') renderMain();
+  }).catch((error) => {
+    pendingResearch = null;
+    if (state.page === 'research') main.replaceChildren(
+      pageHead('Research Workbench', null), alertBlock([error.message], 'error'), button('Retry', renderMain));
+  });
+  return [pageHead('Research Workbench', 'Loading research tools…')];
+}
+
 const renderers = { overview, network: networkPage, data: dataPage, optimize: optimizePage, results: resultsPage,
-  pareto: comparePage, economics: economicPage, docs: docsPage };
+  pareto: comparePage, economics: economicPage, research: researchPage, docs: docsPage };
 function renderMain() {
   const progress = state.job ? e('div', { class: 'solver-inline', attr: { role: 'status', 'aria-live': 'polite' } },
-    e('progress', { attr: { 'aria-label': 'Worker in progress' } }), e('span', { id: 'progress-message' }, state.progress), button('Cancel', cancel, { kind: 'compact' })) : null;
+    e('progress', { id: 'work-progress', max: 1, value: state.downloadProgress, attr: { 'aria-label': t('Worker in progress') } }),
+    e('span', { id: 'progress-message' }, state.progress), button('Cancel', cancel, { kind: 'compact' })) : null;
   main.replaceChildren(...[progress, ...renderers[state.page]()].filter(Boolean));
 }
 function render() { renderTop(); renderMain(); }
@@ -713,9 +953,15 @@ function render() { renderTop(); renderMain(); }
 window.addEventListener('beforeunload', (event) => {
   if (state.dirty) { event.preventDefault(); event.returnValue = ''; }
 });
+window.addEventListener('hashchange', () => {
+  const page = location.hash.slice(1);
+  if (PAGES.some(([key]) => key === page)) go(page, false);
+});
+state.page = pageKey();
 render();
+if (preferredLanguage() === 'fa') setUiLanguage('fa');
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(() => navigator.serviceWorker.ready).then(() => {
     state.localCache = true;
     renderTop();
   }).catch(() => {});

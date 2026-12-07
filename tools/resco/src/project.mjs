@@ -1,5 +1,5 @@
-export const RELEASE = '1.0.0';
-export const SCHEMA = 1;
+export const RELEASE = '1.5.0';
+export const SCHEMA = 2;
 export const MAX_FILE_BYTES = 8 * 1024 * 1024;
 const NUMBER_MAX = 1e9;
 const ID = /^[A-Za-z][A-Za-z0-9_-]{0,31}$/;
@@ -41,8 +41,10 @@ export const SETTINGS = [
   nullable('discountRate', 'Annual discount rate', 'fraction', { max: 1 }),
   choice('valuationBasis', 'Cash-flow price basis', ['Real', 'Nominal'], 'Real'),
   nullable('inflation', 'Inflation assumption', 'fraction', { max: 1 }),
-  choice('financeMetric', 'Levelized measure', ['None', 'LCOE', 'LCOH', 'MFSP'], 'None'),
+  choice('financeMetric', 'Levelized measure', ['None', 'LCOE', 'LCOH', 'LCOA', 'MFSP'], 'None'),
   ref('financeProduct', 'Financial output product', 'products', null),
+  nullable('financeRate', 'MIRR finance rate', 'fraction', { max: 1 }),
+  nullable('reinvestmentRate', 'MIRR reinvestment rate', 'fraction', { max: 1 }),
 ];
 
 export const TABLES = {
@@ -58,6 +60,8 @@ export const TABLES = {
     id(), str('name', 'Node'), choice('kind', 'Node type', kinds, 'Other'),
     nullable('lat', 'Latitude', 'degrees', { min: -90, max: 90 }),
     nullable('lon', 'Longitude', 'degrees', { min: -180, max: 180 }),
+    nullable('xKm', 'Projected x', 'km', { min: -1e6, max: 1e6 }),
+    nullable('yKm', 'Projected y', 'km', { min: -1e6, max: 1e6 }),
   ] },
   facilities: { label: 'Facilities', sheet: 'Facilities', fields: [
     ref('id', 'Node ID', 'nodes'), flag('existing', 'Existing'),
@@ -83,7 +87,9 @@ export const TABLES = {
     str('mode', 'Transport mode', { default: 'Road' }), flag('enabled', 'Enabled', true),
     n('capacity', 'Dispatch capacity', 'product units per period'),
     nullable('distance', 'Distance override', 'km', { max: 1e6 }),
+    choice('distanceBasis', 'Distance basis', ['Geographic', 'Planar', 'Road matrix'], 'Geographic'),
     fraction('loss', 'Transit loss'), z('cost', 'Dispatch cost', 'currency per product unit'),
+    z('costDeviation', 'Maximum upward cost deviation', 'currency per product unit'),
     z('costPerKm', 'Distance cost', 'currency per product unit-km'),
     ...factors, z('emissionsPerKm', 'Distance GHG', 'kg CO₂e per product unit-km'),
     z('energyPerKm', 'Distance energy', 'kWh per product unit-km'),
@@ -91,7 +97,8 @@ export const TABLES = {
   ] },
   supplies: { label: 'Supply', sheet: 'Supply', fields: [
     id(), ref('node', 'Node', 'nodes'), ref('product', 'Product', 'products'), ref('period', 'Period', 'periods'),
-    n('limit', 'Available amount', 'product units'), z('cost', 'Procurement cost', 'currency per product unit'), ...factors,
+    n('limit', 'Available amount', 'product units'), z('cost', 'Procurement cost', 'currency per product unit'),
+    z('costDeviation', 'Maximum upward cost deviation', 'currency per product unit'), ...factors,
   ] },
   demands: { label: 'Demand', sheet: 'Demand', fields: [
     id(), ref('node', 'Node', 'nodes'), ref('product', 'Product', 'products'), ref('period', 'Period', 'periods'),
@@ -112,6 +119,10 @@ export const TABLES = {
   scenarios: { label: 'Scenarios', sheet: 'Scenarios', fields: [
     id(), str('name', 'Scenario'), nullable('probability', 'Probability', 'fraction', { min: 1e-8, max: 1 }),
   ] },
+  histories: { label: 'Scenario histories', sheet: 'Histories', fields: [
+    id(), ref('scenario', 'Scenario', 'scenarios'), ref('period', 'Period', 'periods'),
+    id('history', 'Information node'),
+  ] },
   overrides: { label: 'Scenario overrides', sheet: 'Overrides', fields: [
     id(), ref('scenario', 'Scenario', 'scenarios'),
     choice('table', 'Table key', ['settings', 'facilities', 'technologies', 'recipes', 'routes', 'supplies', 'demands', 'storage', 'disposals'], 'supplies'),
@@ -123,6 +134,9 @@ export const TABLES = {
     str('source', 'Source or citation', { maxLength: 500 }),
     nullable('year', 'Reference year', 'year', { min: 1900, max: 2300, integer: true }),
     str('unit', 'Source unit', { default: '', maxLength: 45 }),
+    str('quality', 'Data quality', { default: '', maxLength: 100 }),
+    str('assumptions', 'Parameter assumptions', { default: '', maxLength: 500 }),
+    str('currency', 'Source currency', { default: '', maxLength: 12 }),
     nullable('lower', 'Uncertainty lower value', 'source unit'),
     nullable('upper', 'Uncertainty upper value', 'source unit'),
   ] },
@@ -131,6 +145,8 @@ export const TABLES = {
     z('capex', 'Capital spending', money), z('opex', 'Operating spending', money),
     z('revenue', 'Revenue', money), z('tax', 'Tax payment', money),
     z('salvage', 'Salvage / other credit', money), z('output', 'Saleable output', 'financial product units'),
+    z('workingCapital', 'Working capital outlay', money), z('workingCapitalRecovery', 'Working capital recovery', money),
+    z('fixedOpex', 'Fixed operating spending', money), z('variableOpex', 'Variable operating spending', money),
   ] },
 };
 
@@ -195,7 +211,7 @@ export function cleanRecord(raw, fields, { convert = false, rejectUnknown = fals
 }
 
 export function normalizeProject(raw) {
-  if (!plain(raw) || raw.schemaVersion !== SCHEMA) throw new Error(`Expected a RESCO project with schemaVersion ${SCHEMA}.`);
+  if (!plain(raw) || ![1, SCHEMA].includes(raw.schemaVersion)) throw new Error(`Expected a RESCO project with schemaVersion 1 or ${SCHEMA}.`);
   for (const key of Object.keys(raw)) {
     if (key !== 'schemaVersion' && key !== 'settings' && !own(TABLES, key)) throw new Error(`Unknown project table ${key}.`);
   }
@@ -221,8 +237,15 @@ export function greatCircleKm(a, b) {
 }
 
 export function routeDistance(route, nodes) {
-  if (route.distance !== null) return { km: route.distance, basis: 'User-supplied' };
-  const km = greatCircleKm(nodes.get(route.from), nodes.get(route.to));
+  if (route.distance != null) return { km: route.distance, basis: route.distanceBasis === 'Road matrix' ? 'Imported road distance' : 'User-supplied' };
+  const a = nodes.get(route.from);
+  const b = nodes.get(route.to);
+  if (route.distanceBasis === 'Road matrix') return { km: null, basis: 'Unavailable' };
+  if (route.distanceBasis === 'Planar') {
+    const known = [a?.xKm, a?.yKm, b?.xKm, b?.yKm].every(Number.isFinite);
+    return { km: known ? Math.hypot(b.xKm - a.xKm, b.yKm - a.yKm) : null, basis: known ? 'Planar Euclidean' : 'Unavailable' };
+  }
+  const km = greatCircleKm(a, b);
   return { km, basis: km === null ? 'Unavailable' : 'Great-circle' };
 }
 
@@ -298,10 +321,13 @@ export function validateProject(p, { forSolve = true } = {}) {
   }
   for (const node of p.nodes) {
     if ((node.lat === null) !== (node.lon === null)) issues.push(`Node ${node.id} needs both latitude and longitude.`);
+    if ((node.xKm === null) !== (node.yKm === null)) issues.push(`Node ${node.id} needs both projected coordinates.`);
   }
+  unique(p.histories, (r) => `${r.scenario}/${r.period}`, 'Scenario histories', issues);
   for (const r of p.routes) {
     if (r.from === r.to) issues.push(`Route ${r.id} needs distinct endpoints.`);
     if (r.enabled && r.loss >= 1) issues.push(`Enabled route ${r.id} needs transit loss below one. Use Disposal to model elimination.`);
+    if (r.distanceBasis === 'Road matrix' && r.distance === null) issues.push(`Route ${r.id} needs a distance from the road matrix.`);
     if (r.enabled && (r.costPerKm || r.emissionsPerKm || r.energyPerKm || r.renewablePerKm) && routeDistance(r, look.nodes).km === null) {
       issues.push(`Route ${r.id} needs a distance or two geocoded endpoints for its per-km factors.`);
     }

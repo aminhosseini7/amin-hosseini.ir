@@ -61,7 +61,7 @@ export function networkView(p, solution, state, update, inspect, { compact = fal
   const nodes = p.nodes.filter((n) => (!state.nodeKind || n.kind === state.nodeKind) && (!state.product || routesNodeIds.has(n.id))).slice(0, SVG_LIMIT);
   const { coordinates, geographic } = layout(nodes);
   routes = routes.filter((r) => coordinates.has(r.from) && coordinates.has(r.to)).slice(0, ROUTE_LIMIT);
-  const live = new Map(solution?.facilities.filter((f) => f.period === period).map((f) => [f.node, f.open]) ?? []);
+  const live = new Map((details?.facilities ?? solution?.facilities)?.filter((f) => f.period === period).map((f) => [f.node, f.open]) ?? []);
   const largestFlow = Math.max(1, ...[...records.values()].map((r) => r.quantity));
   const gridId = compact ? 'overview-grid' : 'designer-grid';
   const svg = svgEl('svg', { viewBox: `0 0 ${WIDTH} ${HEIGHT}`, class: 'network-svg', role: 'group', 'aria-label': 'Interactive project network' });

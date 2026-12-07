@@ -1,22 +1,13 @@
 import { indexed, routeDistance, scenarioParameters } from './project.mjs';
+import { exposurePremium, informationTree, tailRisk } from './uncertainty.mjs';
+
+import { COST_PARTS } from './configuration.mjs';
+export { COST_PARTS, OBJECTIVES } from './configuration.mjs';
 
 const INF = Infinity;
 const MAX_COLS = 100000;
 const MAX_ROWS = 180000;
 const MAX_NONZEROS = 900000;
-export const COST_PARTS = ['facility', 'installation', 'expansion', 'fixed', 'procurement', 'processing', 'transport', 'storage', 'disposal', 'carbon', 'shortage'];
-export const OBJECTIVES = {
-  cost: 'Minimize total modeled cost',
-  capex: 'Minimize capital spending',
-  opex: 'Minimize operating cost',
-  transport: 'Minimize transportation cost',
-  energy: 'Minimize energy use',
-  emissions: 'Minimize modeled GHG',
-  profit: 'Maximize modeled profit',
-  service: 'Maximize weighted demand service',
-  weighted: 'Normalized cost–GHG weighted sum',
-};
-
 export function plus(target, column, coefficient) {
   if (coefficient === 0) return target;
   const value = (target.get(column) ?? 0) + coefficient;
@@ -34,13 +25,13 @@ export function sumTerms(...items) {
 }
 
 const terms = (...pairs) => new Map(pairs.filter(([, value]) => value !== 0));
-const dot = (coefficients, solution) => {
+export const dot = (coefficients, solution) => {
   let total = 0;
   for (const [i, v] of coefficients) total += v * solution[i];
   return total;
 };
 
-class SparseProblem {
+export class SparseProblem {
   constructor() {
     this.variables = [];
     this.rows = [];
@@ -55,6 +46,9 @@ class SparseProblem {
   }
 
   row(tag, coefficients, lower, upper) {
+    for (const [column, value] of coefficients) {
+      if (value === 0) coefficients.delete(column);
+    }
     this.nonzeros += coefficients.size;
     if (this.rows.length >= MAX_ROWS || this.nonzeros > MAX_NONZEROS) throw new Error('Model exceeds the browser row or nonzero limit.');
     this.rows.push({ tag, coefficients, lower, upper });
@@ -62,6 +56,11 @@ class SparseProblem {
 
   le(tag, a, rhs) { this.row(tag, a, -INF, rhs); }
   eq(tag, a, rhs) { this.row(tag, a, rhs, rhs); }
+}
+
+export function problemSize(m) {
+  return { columns: m.variables.length, rows: m.rows.length, nonzeros: m.nonzeros,
+    integers: m.variables.filter((v) => v.integer).length };
 }
 
 function periodRows(records) {
@@ -80,6 +79,12 @@ function sharedDesign(m, p) {
   const install = new Map();
   const expansion = new Map();
   const capex = new Map(p.periods.map((t) => [t.id, new Map()]));
+  const stageColumns = new Map(p.periods.map((t) => [t.id, []]));
+  const addVariable = (period, tag, upper, options) => {
+    const column = m.variable(tag, upper, options);
+    stageColumns.get(period).push(column);
+    return column;
+  };
   const put = (column, part, coefficient, t) => {
     if (column === undefined || coefficient === 0) return;
     design.set(column, { part, coefficient });
@@ -89,11 +94,11 @@ function sharedDesign(m, p) {
   for (const f of p.facilities) {
     let prev;
     for (const { id: t } of p.periods) {
-      const y = m.variable(`open ${f.id}/${t}`, 1, { lower: f.existing ? 1 : 0, integer: !f.existing });
+      const y = addVariable(t, `open ${f.id}/${t}`, 1, { lower: f.existing ? 1 : 0, integer: !f.existing });
       facilityOpen.set(`${f.id}|${t}`, y);
       put(y, 'fixed', f.fixedCost, t);
       if (!f.existing) {
-        const k = m.variable(`build ${f.id}/${t}`, 1, { integer: true });
+        const k = addVariable(t, `build ${f.id}/${t}`, 1, { integer: true });
         const balance = terms([y, 1], [k, -1]);
         if (prev !== undefined) plus(balance, prev, -1);
         m.eq(`commission ${f.id}/${t}`, balance, 0);
@@ -113,8 +118,8 @@ function sharedDesign(m, p) {
       let ready = y;
       let i;
       if (k.optional) {
-        ready = m.variable(`installed ${key}`, 1, { integer: true });
-        i = m.variable(`install ${key}`, 1, { integer: true });
+        ready = addVariable(t, `installed ${key}`, 1, { integer: true });
+        i = addVariable(t, `install ${key}`, 1, { integer: true });
         const row = terms([ready, 1], [i, -1]);
         if (previousInstall !== undefined) plus(row, previousInstall, -1);
         m.eq(`installation progression ${key}`, row, 0);
@@ -125,7 +130,7 @@ function sharedDesign(m, p) {
       install.set(key, { ready, new: i });
       let add;
       if (k.maxExpansion > 0) {
-        add = m.variable(`expansion units ${key}`, k.maxExpansion, { integer: true });
+        add = addVariable(t, `expansion units ${key}`, k.maxExpansion, { integer: true });
         cumulative.push(add);
         const limit = new Map(cumulative.map((x) => [x, 1]));
         if (ready !== undefined) plus(limit, ready, -k.maxExpansion);
@@ -141,12 +146,13 @@ function sharedDesign(m, p) {
   }
   const totalCapex = sumTerms(...[...capex.values()].map((part) => [part]));
   if (p.settings.budget !== null) m.le('capital budget horizon', totalCapex, p.settings.budget);
-  return { design, facilityOpen, build, install, expansion, capex: totalCapex };
+  return { design, facilityOpen, build, install, expansion, capex: totalCapex, stageColumns };
 }
 
 function block(m, p, lookup, byPeriod, design, sc, options, resolveParameters) {
   const ops = [];
   const techUse = [];
+  const stageColumns = new Map();
   const inventoryPrevious = new Map();
   const params = resolveParameters ?? scenarioParameters(p, sc.id);
   const extra = params('settings', p.settings);
@@ -161,6 +167,7 @@ function block(m, p, lookup, byPeriod, design, sc, options, resolveParameters) {
   for (const [col, item] of design.design) plus(costs[item.part], col, item.coefficient);
 
   for (const [ti, period] of p.periods.entries()) {
+    const firstColumn = m.variables.length;
     const t = period.id;
     const suffix = `${sc.id ?? 'base'}/${t}`;
     const balances = new Map();
@@ -286,6 +293,7 @@ function block(m, p, lookup, byPeriod, design, sc, options, resolveParameters) {
     for (const [key, b] of balances) m.eq(`mass balance ${key}/${suffix}`, b.a, b.rhs);
     if (period.emissionCap !== null) m.le(`GHG limit ${suffix}`, perEmissions, period.emissionCap);
     if (period.energyCap !== null) m.le(`energy limit ${suffix}`, perEnergy, period.energyCap);
+    if (options.mode === 'multistage') stageColumns.set(t, Array.from({ length: m.variables.length - firstColumn }, (_, i) => i + firstColumn));
   }
   if (p.settings.emissionCap !== null) m.le(`GHG limit ${sc.id ?? 'base'}`, emissions, p.settings.emissionCap);
   if (p.settings.energyCap !== null) m.le(`energy limit ${sc.id ?? 'base'}`, energy, p.settings.energyCap);
@@ -293,18 +301,18 @@ function block(m, p, lookup, byPeriod, design, sc, options, resolveParameters) {
   const opex = sumTerms(...COST_PARTS.slice(3).filter((c) => c !== 'shortage').map((c) => [costs[c]]));
   const service = sumTerms([shortShares, totalPriority > 0 ? 1 / totalPriority : 0]);
   const profit = sumTerms([cost, 1], [costs.shortage, -1], [revenue, -1]);
-  return { ...sc, ops, techUse, costs, revenue, renewable, water, carbonPrice: extra.carbonPrice, totalPriority,
-    axes: { cost, capex: design.capex, opex, transport: costs.transport, energy, emissions, service, profit } };
+  return { ...sc, design, stageColumns, ops, techUse, costs, revenue, renewable, water, carbonPrice: extra.carbonPrice, totalPriority,
+    axes: { cost, capex: design.capex, opex, transport: costs.transport, energy, emissions, water, service, profit } };
 }
 
 function blocksFor(p, options) {
-  if (options.mode === 'stochastic' || options.mode === 'robust') {
+  if (['stochastic', 'multistage', 'robust'].includes(options.mode)) {
     if (!p.scenarios.length) throw new Error('Add at least one scenario in Data Manager.');
     const sum = p.scenarios.reduce((s, r) => s + (r.probability ?? 0), 0);
-    if (options.mode === 'stochastic' && (p.scenarios.some((r) => r.probability === null) || Math.abs(sum - 1) > 1e-8)) {
+    if (options.mode !== 'robust' && (p.scenarios.some((r) => r.probability === null) || Math.abs(sum - 1) > 1e-8)) {
       throw new Error('Stochastic optimization needs positive scenario probabilities that sum to one.');
     }
-    return p.scenarios.map((s) => ({ ...s, weight: options.mode === 'stochastic' ? s.probability / sum : null }));
+    return p.scenarios.map((s) => ({ ...s, weight: options.mode === 'robust' ? null : s.probability / sum }));
   }
   if (options.scenario) {
     const s = p.scenarios.find((r) => r.id === options.scenario);
@@ -312,6 +320,57 @@ function blocksFor(p, options) {
     return [{ ...s, weight: 1 }];
   }
   return [{ id: null, name: 'Base inputs', probability: null, weight: 1 }];
+}
+
+function nonanticipativity(m, tree, blocks) {
+  const byLeaf = new Map(blocks.map((b) => [b.id, b]));
+  for (const node of tree) {
+    const [first, ...others] = node.leaves;
+    const columns = (id) => {
+      const block = byLeaf.get(id);
+      return [...block.design.stageColumns.get(node.period), ...block.stageColumns.get(node.period)];
+    };
+    const reference = columns(first);
+    for (const leaf of others) {
+      const current = columns(leaf);
+      if (current.length !== reference.length) throw new Error('Unequal decisions in a shared information node.');
+      for (const [i, c] of current.entries()) {
+        m.eq(`nonanticipativity ${node.key}/${leaf}/${i}`, terms([c, 1], [reference[i], -1]), 0);
+      }
+    }
+  }
+}
+
+function budgetedObjective(m, nominal, block, options) {
+  const exposure = block.ops.filter((op) => op.row.costDeviation > 0 && m.variables[op.column].upper > 0);
+  const gamma = options.box ? exposure.length : Math.min(options.gamma, exposure.length);
+  const objective = new Map(nominal);
+  if (gamma === exposure.length) {
+    for (const op of exposure) plus(objective, op.column, op.row.costDeviation);
+  } else if (gamma > 0) {
+    const threshold = m.variable('uncertain cost budget dual', INF);
+    plus(objective, threshold, gamma);
+    for (const op of exposure) {
+      const excess = m.variable(`uncertain cost excess ${op.row.id}/${op.period}`, INF);
+      m.le(`upward cost deviation ${op.row.id}/${op.period}`,
+        terms([op.column, op.row.costDeviation], [threshold, -1], [excess, -1]), 0);
+      plus(objective, excess, 1);
+    }
+  }
+  m.objective = objective;
+  return { exposure, gamma };
+}
+
+function riskObjective(m, nominal, blocks, options) {
+  const threshold = m.variable('cost quantile threshold', INF);
+  const objective = sumTerms([nominal, 1 - options.riskWeight]);
+  plus(objective, threshold, options.riskWeight);
+  for (const block of blocks) {
+    const excess = m.variable(`tail excess ${block.id}`, INF);
+    m.le(`cost tail epigraph ${block.id}`, sumTerms([block.axes.cost], [terms([threshold, -1], [excess, -1])]), 0);
+    plus(objective, excess, options.riskWeight * block.weight / (1 - options.confidence));
+  }
+  m.objective = objective;
 }
 
 export function buildNetwork(p, options, resolveParameters = null) {
@@ -327,20 +386,28 @@ export function buildNetwork(p, options, resolveParameters = null) {
     if (!byPeriod.recipes.has(r.technology)) byPeriod.recipes.set(r.technology, []);
     byPeriod.recipes.get(r.technology).push(r);
   }
+  const tree = options.mode === 'multistage' ? informationTree(p) : null;
   const design = sharedDesign(m, p);
+  const designs = tree ? [design, ...scenarios.slice(1).map(() => sharedDesign(m, p))] : scenarios.map(() => design);
   if (options.fixedDesign) {
     if (options.fixedDesign.length !== m.variables.length) throw new Error('Fixed design does not match the shared investment variables.');
     for (const [i, v] of options.fixedDesign.entries()) m.eq(`fixed design ${i}`, terms([i, 1]), v);
   }
   const designSize = m.variables.length;
-  const blocks = scenarios.map((sc) => block(m, p, lookup, byPeriod, design, sc, options, resolveParameters));
+  const blocks = scenarios.map((sc, i) => block(m, p, lookup, byPeriod, designs[i], sc, options, resolveParameters));
+  if (tree) nonanticipativity(m, tree, blocks);
   const axes = Object.fromEntries(Object.keys(blocks[0].axes).map((key) => [
     key, sumTerms(...blocks.map((s) => [s.axes[key], s.weight ?? 0])),
   ]));
+  let uncertainty = null;
   if (options.mode === 'robust') {
     const z = m.variable('worst-case cost', INF);
     for (const s of blocks) m.le(`worst-case epigraph ${s.id}`, sumTerms([s.axes.cost], [terms([z, -1])]), 0);
     m.objective = terms([z, 1]);
+  } else if (options.mode === 'budgeted') {
+    uncertainty = budgetedObjective(m, axes.cost, blocks[0], options);
+  } else if (options.riskWeight > 0 && (options.mode === 'stochastic' || options.mode === 'multistage')) {
+    riskObjective(m, axes.cost, blocks, options);
   } else {
     m.objective = options.objective === 'weighted'
       ? sumTerms([axes.cost, options.costCoefficient], [axes.emissions, options.emissionsCoefficient])
@@ -348,8 +415,7 @@ export function buildNetwork(p, options, resolveParameters = null) {
     m.offset = options.offset ?? 0;
     for (const { axis, limit } of options.caps ?? []) m.le(`analysis cap ${axis}`, axes[axis], limit);
   }
-  return { ...m, blocks, axes, design, designSize, size: { columns: m.variables.length, rows: m.rows.length,
-    nonzeros: m.nonzeros, integers: m.variables.filter((v) => v.integer).length } };
+  return { ...m, blocks, axes, design, designSize, tree, uncertainty, size: problemSize(m) };
 }
 
 export function toHighsData(m) {
@@ -407,6 +473,10 @@ export function audit(m, x, objective) {
   const failures = [];
   let maxViolation = 0;
   const track = (deviation, scale, label) => {
+    if (!Number.isFinite(deviation) || !Number.isFinite(scale)) {
+      if (failures.length < 10) failures.push(label);
+      return;
+    }
     maxViolation = Math.max(maxViolation, deviation);
     if (deviation > scale && failures.length < 10) failures.push(label);
   };
@@ -439,7 +509,7 @@ export function solutionDetails(p, m, x, options) {
     const products = new Map();
     const rows = [];
     const costs = Object.fromEntries(COST_PARTS.map((key) => [key, 0]));
-    for (const [i, item] of m.design.design) costs[item.part] += x[i] * item.coefficient;
+    for (const [i, item] of s.design.design) costs[item.part] += x[i] * item.coefficient;
     const impact = { emissions: 0, energy: 0, renewable: 0, water: 0 };
     let revenue = 0;
     let lossShare = 0;
@@ -498,36 +568,46 @@ export function solutionDetails(p, m, x, options) {
       profit: revenue - capex - opex, service, costs, ...impact,
       renewableShare: impact.energy > 0 ? impact.renewable / impact.energy : null,
       emissionIntensity: functionalUnits > 0 ? impact.emissions / functionalUnits : null,
-      products: [...products.values()], operations: rows, technologies: tech };
+      products: [...products.values()], operations: rows, technologies: tech, ...designDetails(p, s.design, x) };
   });
+  const { facilities, installations } = scenarioRows[0];
+  const costs = scenarioRows.map((r) => r.cost);
+  const worstCase = Math.max(...costs);
+  const expected = options.mode === 'robust' ? null : scenarioRows.reduce((sum, r) => sum + r.cost * r.weight, 0);
+  const expectedGHG = options.mode === 'robust' ? null : scenarioRows.reduce((sum, r) => sum + r.emissions * r.weight, 0);
+  const risk = ['stochastic', 'multistage'].includes(options.mode) ? tailRisk(scenarioRows, options.confidence ?? 0.95) : null;
+  const premium = m.uncertainty ? exposurePremium(m.uncertainty.exposure.map((op) => Math.max(0, x[op.column]) * op.row.costDeviation), m.uncertainty.gamma) : null;
+  const ledger = options.mode === 'robust' ? worstCase : options.mode === 'budgeted' ? expected + premium
+    : risk && options.riskWeight > 0 ? (1 - options.riskWeight) * expected + options.riskWeight * risk.cvar : {
+      cost: expected,
+      capex: scenarioRows.reduce((sum, r) => sum + r.weight * r.capex, 0),
+      opex: scenarioRows.reduce((sum, r) => sum + r.weight * r.opex, 0),
+      transport: scenarioRows.reduce((sum, r) => sum + r.weight * r.costs.transport, 0),
+      emissions: expectedGHG,
+      energy: scenarioRows.reduce((sum, r) => sum + r.weight * r.energy, 0),
+      water: scenarioRows.reduce((sum, r) => sum + r.weight * r.water, 0),
+      profit: scenarioRows.reduce((sum, r) => sum - r.weight * r.profit, 0),
+      service: scenarioRows.reduce((sum, r) => sum + r.weight * (r.service === null ? 0 : 1 - r.service), 0),
+      weighted: expected * (options.costCoefficient ?? 0) + expectedGHG * (options.emissionsCoefficient ?? 0) + (options.offset ?? 0),
+    }[options.objective];
+  return { scenarios: scenarioRows, facilities, installations, worstCase, expected, expectedGHG, ledger, risk, tree: m.tree,
+    uncertainty: m.uncertainty && { gamma: m.uncertainty.gamma, exposures: m.uncertainty.exposure.length, premium, worstCost: expected + premium } };
+}
+
+function designDetails(p, design, x) {
   const facilities = p.facilities.flatMap((f) => p.periods.map(({ id: period }) => {
     const key = `${f.id}|${period}`;
-    const opening = m.design.build.get(key);
-    return { node: f.id, period, existing: f.existing, open: x[m.design.facilityOpen.get(key)] > 0.5, commissioned: opening !== undefined && x[opening] > 0.5 };
+    const opening = design.build.get(key);
+    return { node: f.id, period, existing: f.existing, open: x[design.facilityOpen.get(key)] > 0.5, commissioned: opening !== undefined && x[opening] > 0.5 };
   }));
   const installations = p.technologies.flatMap((k) => p.periods.map(({ id: period }) => {
     const key = `${k.id}|${period}`;
-    const { ready, new: installedNow } = m.design.install.get(key);
-    const { add, cumulative } = m.design.expansion.get(key);
+    const { ready, new: installedNow } = design.install.get(key);
+    const { add, cumulative } = design.expansion.get(key);
     return { id: k.id, node: k.node, period, installed: ready === undefined || x[ready] > 0.5,
       commissioned: installedNow !== undefined && x[installedNow] > 0.5,
       expansionAdded: add === undefined ? 0 : Math.max(0, Math.round(x[add])),
       expansionCumulative: cumulative.reduce((a, c) => a + Math.round(x[c]), 0) };
   }));
-  const costs = scenarioRows.map((r) => r.cost);
-  const worstCase = Math.max(...costs);
-  const expected = options.mode === 'robust' ? null : scenarioRows.reduce((sum, r) => sum + r.cost * r.weight, 0);
-  const expectedGHG = options.mode === 'robust' ? null : scenarioRows.reduce((sum, r) => sum + r.emissions * r.weight, 0);
-  const ledger = options.mode === 'robust' ? worstCase : {
-    cost: expected,
-    capex: scenarioRows[0].capex,
-    opex: scenarioRows.reduce((sum, r) => sum + r.weight * r.opex, 0),
-    transport: scenarioRows.reduce((sum, r) => sum + r.weight * r.costs.transport, 0),
-    emissions: expectedGHG,
-    energy: scenarioRows.reduce((sum, r) => sum + r.weight * r.energy, 0),
-    profit: scenarioRows.reduce((sum, r) => sum - r.weight * r.profit, 0),
-    service: scenarioRows.reduce((sum, r) => sum + r.weight * (r.service === null ? 0 : 1 - r.service), 0),
-    weighted: expected * (options.costCoefficient ?? 0) + expectedGHG * (options.emissionsCoefficient ?? 0) + (options.offset ?? 0),
-  }[options.objective];
-  return { scenarios: scenarioRows, facilities, installations, worstCase, expected, expectedGHG, ledger };
+  return { facilities, installations };
 }

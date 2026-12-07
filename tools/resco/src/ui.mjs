@@ -1,3 +1,5 @@
+import { locale, t } from './i18n.mjs';
+
 const paths = {
   logo: '<path d="M5 16.5 12 4l7 12.5M3 19h18M7 13h10"/><circle cx="12" cy="4" r="1.3"/><circle cx="5" cy="16.5" r="1.3"/><circle cx="19" cy="16.5" r="1.3"/>',
   overview: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/>',
@@ -56,33 +58,33 @@ export function icon(key, size = 18) {
 
 export function button(label, action, { glyph, kind = 'secondary', disabled = false, type = 'button', title = '' } = {}) {
   return element('button', { type, disabled, class: `button ${kind}`, title, ...(action ? { onClick: action } : {}) },
-    glyph && icon(glyph), label);
+    glyph && icon(glyph), t(label));
 }
 
-export const fmt = (x, digits = 2) => Number.isFinite(x) ? new Intl.NumberFormat('en-US', { maximumFractionDigits: digits }).format(x) : '—';
-export const pct = (x) => Number.isFinite(x) ? `${fmt(x * 100, 2)}%` : '—';
+export const fmt = (x, digits = 2) => Number.isFinite(x) ? new Intl.NumberFormat(locale(), { maximumFractionDigits: digits }).format(x) : '—';
+export const pct = (x) => Number.isFinite(x) ? new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 2 }).format(x) : '—';
 
 export function tableView(headers, rows, empty = 'No records yet.') {
-  if (!rows.length) return element('p', { class: 'quiet empty-row' }, empty);
+  if (!rows.length) return element('p', { class: 'quiet empty-row' }, t(empty));
   return element('div', { class: 'table-wrap', tabIndex: 0 },
     element('table', {},
-      element('thead', {}, element('tr', {}, headers.map((v) => element('th', { scope: 'col' }, v)))),
+      element('thead', {}, element('tr', {}, headers.map((v) => element('th', { scope: 'col' }, t(v))))),
       element('tbody', {}, rows.map((row) => element('tr', {}, row.map((v) => element('td', {}, v ?? '—')))))));
 }
 
 export function panel(title, caption, tools, ...children) {
   return element('section', { class: 'panel' },
     element('header', { class: 'panel-head' },
-      element('div', {}, element('h2', {}, title), caption && element('p', {}, caption)),
+      element('div', {}, element('h2', {}, t(title)), caption && element('p', {}, t(caption))),
       tools && element('div', { class: 'actions' }, tools)),
     ...children);
 }
 
 export function selectField(title, options, value, change, id) {
   const select = element('select', { id, onChange: (e) => change(e.target.value) },
-    options.map(([val, label]) => element('option', { value: val }, label)));
+    options.map(([val, label]) => element('option', { value: val }, t(label))));
   select.value = value;
-  return element('label', { class: 'field' }, element('span', {}, title), select);
+  return element('label', { class: 'field' }, element('span', {}, t(title)), select);
 }
 
 export function bars(items, label) {

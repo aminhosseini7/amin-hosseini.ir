@@ -1,0 +1,78 @@
+{
+  "format": "resco-energy-1",
+  "currency": "CU",
+  "classification": "Synthetic",
+  "name": "Renewable ammonia network",
+  "source": "Synthetic integrated solar, wind, electrolysis, nitrogen and ammonia delivery example.",
+  "periods": [
+    {
+      "id": "Shift",
+      "hours": 2
+    }
+  ],
+  "buses": [
+    {
+      "id": "Synthesis",
+      "waterKgHour": 120,
+      "nitrogenKgHour": 60
+    },
+    {
+      "id": "Port",
+      "ammonia": [
+        100
+      ]
+    }
+  ],
+  "generators": [
+    {
+      "id": "PV",
+      "bus": "Synthesis",
+      "kind": "solar",
+      "availability": [
+        0.6
+      ],
+      "maxNew": 2,
+      "capex": 120
+    },
+    {
+      "id": "Wind",
+      "bus": "Synthesis",
+      "kind": "wind",
+      "availability": [
+        0.4
+      ],
+      "existing": 0.4,
+      "maxNew": 2,
+      "capex": 200
+    }
+  ],
+  "electrolyzers": [
+    {
+      "id": "PEM",
+      "bus": "Synthesis",
+      "kWhKg": 50,
+      "maxNew": 30,
+      "capex": 3
+    }
+  ],
+  "synthesis": [
+    {
+      "id": "Loop",
+      "bus": "Synthesis",
+      "kWhKg": 0.8,
+      "maxNew": 90,
+      "capex": 5,
+      "nitrogenCost": 0.25
+    }
+  ],
+  "links": [
+    {
+      "id": "Transfer",
+      "from": "Synthesis",
+      "to": "Port",
+      "carrier": "ammonia",
+      "mode": "Truck screening",
+      "rate": 60
+    }
+  ]
+}
