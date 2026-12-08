@@ -163,5 +163,5 @@
     ]
   },
   "academic_service": "19 peer reviews recorded in ORCID as reported by the researcher.",
-  "research_software": [{"title": "RESCO Studio", "version": "1.5.0", "type": "research software", "description": "Browser-based renewable energy supply chain optimization", "url": "https://amin-hosseini.ir/tools/resco/about/", "app": "https://amin-hosseini.ir/tools/resco/", "author": "Amin Hosseini"}]
+  "research_software": [{"title": "RESCO Studio", "version": "1.5.1", "type": "research software", "description": "Browser-based renewable energy supply chain optimization", "url": "https://amin-hosseini.ir/tools/resco/about/", "app": "https://amin-hosseini.ir/tools/resco/", "author": "Amin Hosseini"}]
 }
