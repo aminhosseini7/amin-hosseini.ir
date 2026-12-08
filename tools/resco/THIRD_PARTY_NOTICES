@@ -17,3 +17,6 @@ Source verification optionally uses SciPy (BSD-3-Clause) and Playwright
 (Apache-2.0). They are development tools and are excluded from the runtime
 release. The browser app uses native JavaScript, WebAssembly, Web Workers,
 IndexedDB and Compression Streams.
+
+Natural Earth low-resolution land backdrop (public domain): https://www.naturalearthdata.com/about/terms-of-use/
+Derived from the installed pyogrio test fixture naturalearth_lowres (177 records, EPSG:4326). Source vintage not established. Country polygons dissolved, simplified by 0.12 degrees. Not authoritative boundaries or survey-grade.

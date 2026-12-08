@@ -1,118 +1,162 @@
-const RELEASE = "1.5.1";
+const RELEASE = "2.0.0";
 const SCOPE = self.registration.scope;
 const CACHE = "resco-release-" + RELEASE + ":" + SCOPE;
 const SHELL = {
   "index.html": {
-    "bytes": 2068,
-    "sha256": "676c8d8e4fd7492f587c2e6a6cee73443d5f42aec455103161726176935def4f"
+    "bytes": 2376,
+    "sha256": "e0814a7538cd3bd246ff23a17dd4808aba7cb23cef781236af019a73b3209483"
   },
   "assets/mark.svg": {
     "bytes": 416,
     "sha256": "80b4b8b1407f7565282f00b35ff5fb92de07c25b6c89db9b2e7ec5e9a4e3c560"
   },
-  "assets/studio-1.5.1.css": {
-    "bytes": 16403,
-    "sha256": "ee681f76ff6df38d2c5680961286a89fbce55e3fad5b3ae3b0f125af3f5be6e0"
+  "assets/studio-2.0.0.css": {
+    "bytes": 22854,
+    "sha256": "b2b32d51cf8be724f2ab8fedba3e663b5be1eaca1025941e2b51fff83c00aef5"
   },
-  "src-1.5.1/advanced-examples.mjs": {
+  "src-2.0.0/advanced-examples.mjs": {
     "bytes": 2044,
     "sha256": "5d81bbbb40f1a595c5d6962b476ae8818008a25965c31a4ec5a7804264b3cf8e"
   },
-  "src-1.5.1/app.mjs": {
-    "bytes": 68297,
-    "sha256": "0d6db6db73ee6465ee9e71c344d8b6d130b3ba4ff94bc48fe34d58eacd69effb"
+  "src-2.0.0/app.mjs": {
+    "bytes": 81165,
+    "sha256": "4398c1bde6288a701aceb0234d84c320fbebb2227a586287d6321a6b6cb65d95"
   },
-  "src-1.5.1/configuration.mjs": {
+  "src-2.0.0/configuration.mjs": {
     "bytes": 1787,
     "sha256": "ffac4ea5ab0e33ef885724f951363ed50280670e846e14f65625f33f94d870e1"
   },
-  "src-1.5.1/economics.mjs": {
+  "src-2.0.0/economics.mjs": {
     "bytes": 5185,
     "sha256": "b29008d558a97cc5604fce6ac7566299bb9c59053d969ab2066c36e01ca897bc"
   },
-  "src-1.5.1/energy-examples.mjs": {
+  "src-2.0.0/energy-examples.mjs": {
     "bytes": 4412,
     "sha256": "3de4493d61f8e525151b93b50af3e31442c0e40abe20d6222cf79c5962f34965"
   },
-  "src-1.5.1/energy-model.mjs": {
-    "bytes": 16719,
-    "sha256": "5551516a6d3aa0df805ef1d374bdd81de28645158e23dd26fa685d6733458822"
+  "src-2.0.0/energy-model.mjs": {
+    "bytes": 18778,
+    "sha256": "a2530cb0eefdfb9366d9b88eec67fc8e601f1a55407483843b865d6b20d795f3"
   },
-  "src-1.5.1/engine-download.mjs": {
+  "src-2.0.0/engine-download.mjs": {
     "bytes": 7591,
     "sha256": "e2ab8642a8d86884fa6965d5fd07c598f79145b06c3c11cae3d3b5b612368831"
   },
-  "src-1.5.1/examples.mjs": {
+  "src-2.0.0/examples.mjs": {
     "bytes": 11703,
     "sha256": "944614930c128a5f72c52620a6b1b9408285a4f66b316862d528d939c9d6da24"
   },
-  "src-1.5.1/exchange.mjs": {
-    "bytes": 16431,
-    "sha256": "02f52ba4847b3cad643875c1b594afba648246ef053a1161f723aeede039035f"
+  "src-2.0.0/exchange.mjs": {
+    "bytes": 16508,
+    "sha256": "41a05f3bd1c188cc93b27e6ff7f190404bd640c42b7f826dd269faed42908e2d"
   },
-  "src-1.5.1/fa.mjs": {
-    "bytes": 22094,
-    "sha256": "4feee35e272d69fbeaae3aaab1276c9c153f8b1ebb6ebace453463464b88d2cd"
+  "src-2.0.0/fa.mjs": {
+    "bytes": 28494,
+    "sha256": "41df1018bae3e6c46aa5c119a6332ce3572016ad1830ad57f0a2f13e166e9576"
   },
-  "src-1.5.1/geography.mjs": {
+  "src-2.0.0/geography.mjs": {
     "bytes": 4352,
     "sha256": "e4715f856248c6ff705a8a4f9d1854c5f947e4e10c9ff28ca90d18f862ddf917"
   },
-  "src-1.5.1/i18n.mjs": {
+  "src-2.0.0/i18n.mjs": {
     "bytes": 1736,
     "sha256": "29bead8df55ff59056185cc58a7561ac5ab659846b0bb42e1f7e71280358e662"
   },
-  "src-1.5.1/impact-screening.mjs": {
+  "src-2.0.0/impact-screening.mjs": {
     "bytes": 3613,
     "sha256": "9ca2fb27a632fa3c3a9bcc4659ec00777c40c9f10ade4e02746cf1cf5501aa88"
   },
-  "src-1.5.1/network-model.mjs": {
-    "bytes": 30053,
-    "sha256": "49a2a5d97e07eac944a8efd2f9d2d537ae9513c1c823f142d80e995a4662ae98"
+  "src-2.0.0/network-model.mjs": {
+    "bytes": 31314,
+    "sha256": "881d692de4c44d7c766f2f9bf8a02a4b4469a924cd98058d890588c33c076e8f"
   },
-  "src-1.5.1/network-view.mjs": {
+  "src-2.0.0/network-view.mjs": {
     "bytes": 8164,
     "sha256": "31982843fd34186f827b5fff3d21c14c5403ea9e7e52b115094b138e88690c1a"
   },
-  "src-1.5.1/optimizer.mjs": {
-    "bytes": 22838,
-    "sha256": "78e6aa0bb7284dc063b2bcfdec2d31d70cbf38cac244ee3a09fbf9558f8394a3"
+  "src-2.0.0/optimizer.mjs": {
+    "bytes": 23178,
+    "sha256": "e2195670b128b94e4b582faa217dab1b1cff4b3300033218f85e027f71b79ce8"
   },
-  "src-1.5.1/project.mjs": {
-    "bytes": 25093,
-    "sha256": "b80a69665b48ff1f2ada749bc926ca9711f1cdd7bc92ab38c7bffb39d1c0c8a9"
+  "src-2.0.0/project.mjs": {
+    "bytes": 25153,
+    "sha256": "ca5a216044be180f0055e4d070cb6c042328bf68558e9f1d44dace2eed39d5b7"
   },
-  "src-1.5.1/research-view.mjs": {
-    "bytes": 7140,
-    "sha256": "d901fa55a35619110dae2827f91a181deb9ab5cea169bf0848583ff10f6a3692"
+  "src-2.0.0/research-view.mjs": {
+    "bytes": 15743,
+    "sha256": "03b6dee6cdc0e06c9f230d1370d5b99332ba87b7d1f20a30106dabfaea0ab3f6"
   },
-  "src-1.5.1/storage.mjs": {
+  "src-2.0.0/storage.mjs": {
     "bytes": 2570,
     "sha256": "0276913d2df702b9182de48fa228b6218c793b8bf40abd22874b63ed28b37c42"
   },
-  "src-1.5.1/ui.mjs": {
-    "bytes": 7238,
-    "sha256": "21930210667c0640e1aef7c49992af3acbb330bd9164d2b900e445fb9c158b6e"
+  "src-2.0.0/ui.mjs": {
+    "bytes": 7301,
+    "sha256": "0fd1e4c46b0a104cb744ee24ec52b9b6e238f5f172067c8aebdfc67fc0d3ce7f"
   },
-  "src-1.5.1/uncertainty.mjs": {
+  "src-2.0.0/uncertainty.mjs": {
     "bytes": 3368,
     "sha256": "7a6d5342207fb769b83baaec1550ca5e877e1dbb12086af61523f8166c290624"
   },
-  "src-1.5.1/vendor/engine-manifest.mjs": {
+  "src-2.0.0/vendor/engine-manifest.mjs": {
     "bytes": 6420,
-    "sha256": "829ed7f50d64e4af34911e5dc90a2821c3fc88f411ca8b9b29b1692a34818859"
+    "sha256": "6e2eaf40f33faee108d5e1f83fe84d05c4d0729a1712f46f4c54ecb070e3de9a"
   },
-  "src-1.5.1/vendor/highs.mjs": {
+  "src-2.0.0/vendor/highs.mjs": {
     "bytes": 168194,
     "sha256": "2ff9053ac85e9474a4ad9b373c5ed85b71e3c49c549b61d4551301debb6bbaf5"
   },
-  "src-1.5.1/weather-canberra.mjs": {
+  "src-2.0.0/weather-canberra.mjs": {
     "bytes": 1334,
     "sha256": "2a1d53492cb80ba9a83def5020624b6156064293bb7ca38365f19f54efb9b155"
   },
-  "src-1.5.1/worker.mjs": {
-    "bytes": 2582,
-    "sha256": "7319e97ef5f8724b598012bb98a05bf5c86aee31d77c8ea18abe15b9bc3326ec"
+  "src-2.0.0/worker.mjs": {
+    "bytes": 2947,
+    "sha256": "21d33065e2199c612ddd2b37ea1aa6943db2a883e33cfb6de5857fa7094cafe0"
+  },
+  "src-2.0.0/weather-data.mjs": {
+    "bytes": 5582,
+    "sha256": "f0479773013848b382fec2685d1e31e84311b53cfaf10ee8c58be657543a4404"
+  },
+  "src-2.0.0/energy-summary.mjs": {
+    "bytes": 2710,
+    "sha256": "7f82797e5c2b65bc690f39cf401d4d1a1cb3906c9eb3034e03d9a81fc2112e33"
+  },
+  "src-2.0.0/data-hub.mjs": {
+    "bytes": 8755,
+    "sha256": "1225c9dc4268f5d1f5fe577dbdbf6486cd3dbb61d1f3afe493edde0c308094a3"
+  },
+  "src-2.0.0/data-hub-view.mjs": {
+    "bytes": 9686,
+    "sha256": "529605d3952c5465b2eb2277267da724035dfaa1a423031e910421048bbf5643"
+  },
+  "src-2.0.0/gis-model.mjs": {
+    "bytes": 3828,
+    "sha256": "cf5eb853a222846cb0cfc810e0cc415247bcfa9f5d8f659e8de5cc745b997fde"
+  },
+  "src-2.0.0/gis-view.mjs": {
+    "bytes": 14617,
+    "sha256": "c90b734f531a1d21b3ea46f1fd7c7dc681c4ae976b19aa899a45afa378955a35"
+  },
+  "src-2.0.0/world-land.mjs": {
+    "bytes": 59156,
+    "sha256": "d73720feaf1019db7bba615129275720839cf23c8aa745cc35284b37de43c177"
+  },
+  "src-2.0.0/risk-lab.mjs": {
+    "bytes": 9576,
+    "sha256": "da23ac68e23d4b885f45ebdc92d9307b40ac33ef5a089c9b4d1eec8e29402cf9"
+  },
+  "src-2.0.0/risk-view.mjs": {
+    "bytes": 12574,
+    "sha256": "8185be490ecba6487a66e4abd02f2a919b1438a4017daef8e100c453ca02f982"
+  },
+  "src-2.0.0/study-report.mjs": {
+    "bytes": 5087,
+    "sha256": "c2f824d0b6d3d581be285f5a124219ab1a8d905dc41509cfc32ed8fc48a66152"
+  },
+  "src-2.0.0/job-window.mjs": {
+    "bytes": 390,
+    "sha256": "5b3f06e45257560db45031d92972bc404e4fcaa7611cf2706d1e5b86537fc0eb"
   }
 };
 const urls = new Map(Object.entries(SHELL).map(([p,info])=>[new URL(p,SCOPE).href,info]));
@@ -133,9 +177,9 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   catch(e){await caches.delete(CACHE);throw e;}
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
-  // Only caches explicitly belonging to RESCO at this exact scope. Keep previous 1.5.0 cache for rollback.
+  // Only caches explicitly belonging to RESCO at this exact scope. Keep previous release cache for rollback.
   const keys=await caches.keys();
-  await Promise.all(keys.filter(k=>k!==CACHE&&k.startsWith('resco-release-')&&k.endsWith(':'+SCOPE)).map(k=>caches.delete(k)));
+  await Promise.all(keys.filter(k=>k!==CACHE&&k!=='resco-release-1.9.0:'+SCOPE&&k!=='resco-release-1.8.0:'+SCOPE&&k.startsWith('resco-release-')&&k.endsWith(':'+SCOPE)).map(k=>caches.delete(k)));
   await self.clients.claim();
 })()));
 self.addEventListener('fetch',event=>{

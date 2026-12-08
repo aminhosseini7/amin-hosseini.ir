@@ -21,3 +21,13 @@ Experimental engineering assumptions apply to the chronological plant and lifecy
 
 ## Deployment reliability update 1.5.1
 See [release notes](CHANGELOG-1.5.1.md) and [Persian deployment guide](DEPLOYMENT-1.5.1-FA.md). Scientific formulations unchanged. Offline persistence depends on the browser. Real-host and browser regression remain unverified.
+
+
+## Release candidate 1.6.0
+See [1.6 research and annual energy guide](RESEARCH-1.6.0.md). Time horizon now supports up to 8,784 chronological periods within the existing sparse limits. Annual weather endpoint, browser persistence, actual deployment and industrial case validation remain unverified. Physical totals and cost screening are not LCA or engineering-grade LCOE.
+
+## 1.7.0 Data Hub
+Public API client paths are implemented; real API, CORS, storage persistence and browser verification remain open. Cost and emission factors are user-transcribed, not verified price feeds. National indicators and terrain are contextual and do not automatically alter models. SHA-256 is an integrity check, not proof of source authenticity. See DATA-HUB-1.7.0.md.
+
+## Risk Lab 1.9.0
+Synthetic uniform independent inputs, one persistent route outage, fixed nominal investment or perfect-information redesign, operations reoptimized per sample, conditional statistics on audited optimal cases, and standalone simplified NPV. No calibrated probabilities, correlated disruption recovery, or production/browser confirmation. See RISK-LAB-1.9.0.md.
