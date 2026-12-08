@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Design and optimize renewable fuel supply chains locally in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://archive-api.open-meteo.com https://api.open-meteo.com https://api.worldbank.org; worker-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://amin-hosseini.ir/tools/resco/">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>RESCO Studio — Renewable Supply Chain Optimizer</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./assets/studio-2.0.2.css">
+  <script type="module" src="./src-2.0.2/app.mjs"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to workspace</a>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="RESCO Studio home">
+      <img src="./assets/mark.svg" alt="" width="36" height="36">
+      <span><strong>RESCO Studio</strong><small>Renewable supply chains</small></span>
+    </a>
+    <p class="nav-label">Workspace</p>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="nav" aria-expanded="false">Workspace menu</button>
+    <nav id="nav" aria-label="Workspace"></nav>
+    <div class="sidebar-foot" id="sidebar-foot"></div>
+  </aside>
+  <div class="work">
+    <header class="topbar">
+      <div id="crumb" class="breadcrumb">Workspace</div>
+      <div id="top-actions" class="actions"></div>
+    </header>
+    <div id="workspace-status" class="workspace-status" aria-label="Workspace status"></div>
+    <main id="main" tabindex="-1" aria-label="Project workspace">
+      <p class="loading-shell">Opening the local workspace…</p>
+    </main>
+  </div>
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <input type="file" id="file-input" hidden accept=".json,.xlsx,.csv">
+  <noscript>Enable JavaScript in a browser with WebAssembly and Web Worker support to run RESCO Studio.</noscript>
+</body>
+</html>
