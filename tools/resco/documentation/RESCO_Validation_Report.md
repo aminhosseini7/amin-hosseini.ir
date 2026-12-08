@@ -58,3 +58,7 @@ This release’s evidence establishes the behavior of the supplied formulations 
 | Extended finance | One-year cash flows of −100 and 110 give NPV=0, MIRR=10% and profitability index=1 when rates are 10%. | Matches within tolerance. Combined and component OPEX on the same row are rejected. |
 
 The independent native verification code builds the selected constraints or enumerates policies in Python without importing the application model builder. Numeric references also include closed-form balances. The new chronological examples establish model behavior on small controlled cases. NASA POWER contributes public weather series for the Canberra example. Plant costs, weather conversion and local demand are illustrative. No field or industrial performance claims follow from these runs. [NASA POWER hourly data](https://power.larc.nasa.gov/docs/services/api/temporal/hourly/)
+
+
+## 1.5.1 regression update
+The original 1.5.0 report above is historical. 23 Node/WASM calculations repeated before and after the update returned identical status/objective/gap values and Pareto endpoints. Browser and independent SciPy tests referenced above were not rerun in this environment. See separately supplied regression logs.

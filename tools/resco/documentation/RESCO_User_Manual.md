@@ -68,3 +68,7 @@ Use the **فارسی** or **English** switch. Most application controls and prim
 ## Local availability and troubleshooting
 
 The complete local release has all runtime assets. For hosted use, return to the exact same app URL after the browser caches the app and first solver assets. If the cache is evicted, open the locally downloaded release or reconnect. If WASM fails to load, confirm that the package was fully extracted and that the server serves the `.wasm` and `.mjs` resources. If a model is infeasible, inspect supply, conversion yields, allowed routes, terminal stock and facility capacity. Check budgets and environmental limits, then isolate scenarios if needed.
+
+
+## Deployment reliability update 1.5.1
+See [release notes](CHANGELOG-1.5.1.md) and [Persian deployment guide](DEPLOYMENT-1.5.1-FA.md). Scientific formulations unchanged. Offline persistence depends on the browser. Real-host and browser regression remain unverified.

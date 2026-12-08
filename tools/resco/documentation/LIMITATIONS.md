@@ -17,3 +17,7 @@ RESCO supports transparent research and teaching LP/MILP models. Users supply ca
 | Ownership | Project credit, software citation package, and third-party notices. | Owner approval of public release and software license, public release date and any externally issued DOI. |
 
 Experimental engineering assumptions apply to the chronological plant and lifecycle screening instances. Their outputs are identified by their source and case classification.
+
+
+## Deployment reliability update 1.5.1
+See [release notes](CHANGELOG-1.5.1.md) and [Persian deployment guide](DEPLOYMENT-1.5.1-FA.md). Scientific formulations unchanged. Offline persistence depends on the browser. Real-host and browser regression remain unverified.

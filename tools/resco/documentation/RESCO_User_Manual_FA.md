@@ -46,3 +46,7 @@
 ## اجرای آفلاین
 
 بستهٔ Local همهٔ فایل‌های لازم برای حل را دارد. در نسخهٔ وب، پس از بارگذاری موفق پوسته، حل نخست و تکمیل ذخیرهٔ حل‌گر، به همان نشانی برگردید. زبان و ماژول‌هایی که پیش‌تر باز شده‌اند می‌توانند از کش استفاده کنند. پیش از کار میدانی حالت آفلاین مورد نیاز را یک بار آزمایش کنید. اطلاعات پژوهشی به‌صورت فایل خروجی به اشتراک گذاشته می‌شوند و جزئیات دامنهٔ کاربرد در LIMITATIONS آمده است.
+
+
+## Deployment reliability update 1.5.1
+See [release notes](CHANGELOG-1.5.1.md) and [Persian deployment guide](DEPLOYMENT-1.5.1-FA.md). Scientific formulations unchanged. Offline persistence depends on the browser. Real-host and browser regression remain unverified.
