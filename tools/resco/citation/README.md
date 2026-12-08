@@ -1,6 +1,6 @@
 # Cite RESCO Studio
 
-Hosseini, A. (2026). *RESCO Studio — Renewable Energy Supply Chain Optimizer* (Version 2.0.0) [Computer software].
+Hosseini, A. (2026). *RESCO Studio — Renewable Energy Supply Chain Optimizer* (Version 2.0.1) [Computer software].
 
 This release candidate was prepared on 8 December 2026; public release not confirmed. A future public deposit can add the actual public release date and a permanent identifier. The software citation is separate from the motivating paper by Hosseini and Goli. [Published article](https://doi.org/10.1016/j.cie.2025.111294)
 
