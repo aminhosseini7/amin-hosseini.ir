@@ -1,0 +1,31 @@
+{
+  "name": "Synthetic pellet inventory",
+  "scope": "Illustrative region",
+  "functionalUnit": "tonne pellets",
+  "referenceYear": 2026,
+  "boundary": "Gate-to-gate",
+  "quality": "Synthetic screening factors",
+  "functionalQuantity": 10,
+  "gwpSource": "Illustrative GWP100 for non-fossil methane and nitrous oxide. IPCC AR6 WGI Table 7.15, 27.2 and 273.",
+  "gwpCH4": 27.2,
+  "gwpN2O": 273,
+  "allocation": "None",
+  "share": 1,
+  "inventory": [
+    {
+      "stage": "Conversion",
+      "activity": "Pellet mill",
+      "unit": "tonne",
+      "quantity": 10,
+      "co2": 5,
+      "ch4": 0.01,
+      "n2o": 0.001,
+      "energy": 180,
+      "renewable": 50,
+      "water": 0.12,
+      "land": 0.1,
+      "waste": 0.25,
+      "source": "Synthetic demonstration coefficients"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "format": "resco-energy-1",
+  "currency": "CU",
+  "classification": "Synthetic",
+  "name": "Wind with a transmission link",
+  "source": "Synthetic synchronized wind availability, fixed 10% transmission loss.",
+  "periods": [
+    {
+      "id": "WindA",
+      "hours": 2
+    },
+    {
+      "id": "WindB",
+      "hours": 1
+    }
+  ],
+  "buses": [
+    {
+      "id": "Coast"
+    },
+    {
+      "id": "Town",
+      "electricity": [
+        0.9,
+        0.45
+      ]
+    }
+  ],
+  "generators": [
+    {
+      "id": "Wind",
+      "kind": "wind",
+      "bus": "Coast",
+      "availability": [
+        0.5,
+        0.5
+      ],
+      "maxNew": 3,
+      "capex": 100
+    }
+  ],
+  "links": [
+    {
+      "id": "Grid",
+      "from": "Coast",
+      "to": "Town",
+      "carrier": "electricity",
+      "mode": "Transmission",
+      "rate": 1,
+      "loss": 0.1
+    }
+  ]
+}

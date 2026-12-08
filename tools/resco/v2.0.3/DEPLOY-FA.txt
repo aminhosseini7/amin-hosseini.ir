@@ -1,0 +1,10 @@
+RESCO Studio 2.0.3 — اصلاحیه آزمایشی آفلاین
+مسیر جدید: https://amin-hosseini.ir/tools/resco/v2.0.3/
+فقط پوشه جدید v2.0.3 را به مسیر tools/resco اضافه کنید. فایل‌های قبلی و Service Worker اصلی را تغییر ندهید. ابتدا پروژه‌های مهم را به JSON صادر کنید؛ داده مرورگر را پاک نکنید.
+۱. نسخه جدید را آنلاین باز کنید. عبارت v2.0.3 را بررسی کنید.
+۲. Documentation > Import, storage & diagnostics > Save app for offline use.
+۳. منتظر عبارت Offline ready: all required files and engine chunks verified. (138/138) باشید. در صورت خطا، Diagnostics JSON را ذخیره کنید و پس از اتصال دوباره تلاش کنید.
+۴. اینترنت را قطع کنید و F5 بزنید. از Overview گزینه Load benchmark و Run optimization را اجرا کنید. جواب مورد انتظار 260 CU، Optimal، Gap 0 است.
+۵. پروژه را ذخیره کنید؛ مرورگر را کاملاً ببندید و بدون اینترنت دوباره همین آدرس را باز کنید. Projects > Open و حل مجدد.
+۶. نتیجه و Diagnostics JSON را ارسال کنید.
+خدمات زنده اینترنتی آفلاین کار نمی‌کنند. آزمون مرورگر واقعی و سرور اصلی هنوز تأیید نشده است. DOI قبلی فقط متعلق به نسخه ۲٫۰٫۲ است.

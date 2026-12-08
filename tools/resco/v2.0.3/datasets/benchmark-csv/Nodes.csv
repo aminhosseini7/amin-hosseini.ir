@@ -1,0 +1,5 @@
+"id","name","kind","lat","lon","xKm","yKm"
+"S","Supplier","Supplier","39.8","-99.6","",""
+"A","Facility A","Process","40.15","-98.8","",""
+"B","Facility B","Process","39.5","-98.8","",""
+"M","Customer","Market","39.8","-98","",""

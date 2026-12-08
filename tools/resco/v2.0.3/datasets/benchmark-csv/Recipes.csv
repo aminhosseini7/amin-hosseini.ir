@@ -1,0 +1,5 @@
+"id","technology","product","side","quantity"
+"TA_in_feed","TA","feed","Input","1"
+"TA_out_fuel","TA","fuel","Output","1"
+"TB_in_feed","TB","feed","Input","1"
+"TB_out_fuel","TB","fuel","Output","1"

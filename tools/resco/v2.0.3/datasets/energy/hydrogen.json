@@ -1,0 +1,76 @@
+{
+  "format": "resco-energy-1",
+  "currency": "CU",
+  "classification": "Synthetic",
+  "name": "Hydrogen production and delivery",
+  "source": "Synthetic electrolyzer with 50 kWh/kg, 9 kg water/kg and loss on delivery.",
+  "periods": [
+    {
+      "id": "Day",
+      "hours": 1
+    },
+    {
+      "id": "Night",
+      "hours": 1
+    }
+  ],
+  "buses": [
+    {
+      "id": "Plant",
+      "waterKgHour": 90
+    },
+    {
+      "id": "Demand",
+      "hydrogen": [
+        0,
+        9
+      ]
+    }
+  ],
+  "generators": [
+    {
+      "id": "PV",
+      "bus": "Plant",
+      "kind": "solar",
+      "availability": [
+        1,
+        0
+      ],
+      "maxNew": 3,
+      "capex": 200
+    }
+  ],
+  "electrolyzers": [
+    {
+      "id": "PEM",
+      "bus": "Plant",
+      "kWhKg": 50,
+      "waterKgKg": 9,
+      "maxNew": 20,
+      "capex": 4
+    }
+  ],
+  "stores": [
+    {
+      "id": "H2Tank",
+      "bus": "Demand",
+      "carrier": "hydrogen",
+      "existing": 9,
+      "chargeRate": 9,
+      "dischargeRate": 9,
+      "terminal": 0
+    }
+  ],
+  "links": [
+    {
+      "id": "Pipe",
+      "from": "Plant",
+      "to": "Demand",
+      "carrier": "hydrogen",
+      "mode": "Pipeline screening",
+      "rate": 10,
+      "loss": 0.1,
+      "kWhPerUnit": 2
+    }
+  ]
+}

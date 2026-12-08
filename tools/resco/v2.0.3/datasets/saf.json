@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 2,
+  "settings": {
+    "name": "SAF teaching pathway",
+    "description": "Screen a used-oil and hydrogen logistics pathway with explicit material inputs. Coefficients are illustrative and provide no fuel certification.",
+    "datasetKind": "Synthetic",
+    "source": "RESCO Studio illustrative dataset. All network, financial and impact inputs are synthetic.",
+    "currency": "USD",
+    "costYear": 2025,
+    "impactBoundary": "Modeled procurement, dispatch, conversion, stock holding and disposal. Excludes embodied capital and downstream product use.",
+    "functionalProduct": "saf",
+    "budget": null,
+    "emissionCap": null,
+    "energyCap": null,
+    "carbonPrice": 0,
+    "discountRate": null,
+    "valuationBasis": "Real",
+    "inflation": null,
+    "financeMetric": "None",
+    "financeProduct": null,
+    "financeRate": null,
+    "reinvestmentRate": null
+  },
+  "periods": [
+    {
+      "id": "P1",
+      "name": "Period 1",
+      "budget": null,
+      "emissionCap": null,
+      "energyCap": null
+    }
+  ],
+  "products": [
+    {
+      "id": "oil",
+      "name": "Used cooking oil",
+      "unit": "t",
+      "massKg": 1000
+    },
+    {
+      "id": "h2",
+      "name": "Purchased hydrogen",
+      "unit": "kg",
+      "massKg": 1
+    },
+    {
+      "id": "saf",
+      "name": "SAF blendstock",
+      "unit": "t",
+      "massKg": 1000
+    }
+  ],
+  "nodes": [
+    {
+      "id": "WasteOil",
+      "name": "Urban collection",
+      "kind": "Collection",
+      "lat": 41.3,
+      "lon": -96.1,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "H2port",
+      "name": "Hydrogen supplier",
+      "kind": "Supplier",
+      "lat": 39.5,
+      "lon": -97,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "Refinery",
+      "name": "Hydroprocessing site",
+      "kind": "Process",
+      "lat": 40.4,
+      "lon": -96,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "Airport",
+      "name": "Airport terminal",
+      "kind": "Terminal",
+      "lat": 40.85,
+      "lon": -94.6,
+      "xKm": null,
+      "yKm": null
+    }
+  ],
+  "facilities": [
+    {
+      "id": "Refinery",
+      "existing": false,
+      "buildCost": 50000,
+      "fixedCost": 2500,
+      "availability": 1
+    }
+  ],
+  "technologies": [
+    {
+      "id": "HEFA",
+      "node": "Refinery",
+      "name": "Illustrative hydroprocessing",
+      "activityUnit": "t oil input",
+      "capacity": 1000,
+      "optional": true,
+      "installCost": 20000,
+      "expansionSize": 0,
+      "maxExpansion": 0,
+      "expansionCost": 0,
+      "minUtil": 0,
+      "cost": 130,
+      "emissions": 85,
+      "energy": 520,
+      "renewable": 190,
+      "water": 0.6
+    }
+  ],
+  "recipes": [
+    {
+      "id": "HEFA_in_oil",
+      "technology": "HEFA",
+      "product": "oil",
+      "side": "Input",
+      "quantity": 1
+    },
+    {
+      "id": "HEFA_out_saf",
+      "technology": "HEFA",
+      "product": "saf",
+      "side": "Output",
+      "quantity": 0.65
+    },
+    {
+      "id": "HEFA_in_h2",
+      "technology": "HEFA",
+      "product": "h2",
+      "side": "Input",
+      "quantity": 22
+    }
+  ],
+  "routes": [
+    {
+      "id": "OilLane",
+      "from": "WasteOil",
+      "to": "Refinery",
+      "product": "oil",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 1000,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.09,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "H2Lane",
+      "from": "H2port",
+      "to": "Refinery",
+      "product": "h2",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 30000,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.0008,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "FuelLane",
+      "from": "Refinery",
+      "to": "Airport",
+      "product": "saf",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 660,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0.01,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.1,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    }
+  ],
+  "supplies": [
+    {
+      "id": "Oil",
+      "node": "WasteOil",
+      "product": "oil",
+      "period": "P1",
+      "limit": 1000,
+      "cost": 430,
+      "costDeviation": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    },
+    {
+      "id": "Hydrogen",
+      "node": "H2port",
+      "product": "h2",
+      "period": "P1",
+      "limit": 30000,
+      "cost": 4.5,
+      "costDeviation": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    }
+  ],
+  "demands": [
+    {
+      "id": "Jet",
+      "node": "Airport",
+      "product": "saf",
+      "period": "P1",
+      "quantity": 420,
+      "price": 1500,
+      "penalty": 0,
+      "priority": 1
+    }
+  ],
+  "storage": [],
+  "disposals": [],
+  "scenarios": [],
+  "histories": [],
+  "overrides": [],
+  "provenance": [],
+  "cashFlows": []
+}
