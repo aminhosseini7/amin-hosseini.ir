@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>RESCO 2.0.2 — Worker diagnostic</title>
+<style>body{font:16px/1.8 Tahoma,Arial,sans-serif;background:#f4f6f5;color:#18372f;margin:0}main{max-width:950px;margin:24px auto;padding:22px;background:white;border:1px solid #d3e0da;border-radius:12px}h1{font-size:24px}button,select{font:inherit;padding:8px 12px;border:1px solid #28735d;border-radius:5px;background:white;color:#174a3b;cursor:pointer}button:disabled{opacity:.5;cursor:default}#start{background:#195d4a;color:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f4;padding:12px;direction:ltr;text-align:left;font-size:13px}progress{width:100%}.note{color:#435e55}label{display:block;margin:12px 0}</style></head>
+<body><main><h1>عیب‌یابی انتشار RESCO Studio 2.0.2</h1><p>این ابزار فقط فایل‌های اجرایی عمومی نسخه ۲٫۰٫۲ را بررسی می‌کند و یک Worker آزمایشی را تا دریافت پیام آمادگی اجرا می‌کند. هیچ پروژه‌ای را نمی‌خواند یا تغییر نمی‌دهد و فایل WASM را دانلود نمی‌کند. گزارش فقط روی دستگاه شما ذخیره می‌شود.</p><p class="note">ابتدا آزمون اولیه را اجرا کنید. در اینترنت ضعیف بررسی هر فایل ممکن است طولانی شود. اگر لازم بود توقف را بزنید و گزارش ناقص را ذخیره کنید. این صفحه باید روی همان دامنه و در پوشه tools/resco/ باشد.</p><label>مهلت هر فایل <select id="timeout"><option value="180000">۱۸۰ ثانیه</option><option value="300000">۳۰۰ ثانیه</option><option value="65000">۶۵ ثانیه</option></select></label><label><input id="extended" type="checkbox"> بررسی ۵ ماژول تکمیلی (از جمله JavaScript موتور HiGHS)</label><button id="start">شروع بررسی</button> <button id="stop" disabled>توقف</button> <button id="save" disabled>دانلود گزارش JSON</button><p id="status" role="status" aria-live="polite">آماده</p><progress id="meter" value="0" max="9"></progress><pre id="log" aria-live="polite" dir="ltr"></pre></main><script>
+'use strict';
+const files=[{"path":"src-2.0.2/worker.mjs","group":"startup","bytes":3690,"sha256":"1c24b4f34c8ed9ff180c324cbad84e9f9a20f4d2397ae3b2c475cebb4dc58937"},{"path":"src-2.0.2/project.mjs","group":"startup","bytes":25153,"sha256":"78c6a895cacd818c23ec45835b1b5568d44d77d3d2208437440941e0e5a07739"},{"path":"src-2.0.2/engine-download.mjs","group":"startup","bytes":9078,"sha256":"8b9f9d7d622d0d574afd2ac6c3dca405cbd8d668e00cb527d2ddda01cd071765"},{"path":"src-2.0.2/optimizer.mjs","group":"startup","bytes":24739,"sha256":"f246b89bf3f3d87840669cee4191c01754145379359e6fbdf99154fba41cf719"},{"path":"src-2.0.2/network-model.mjs","group":"startup","bytes":31314,"sha256":"881d692de4c44d7c766f2f9bf8a02a4b4469a924cd98058d890588c33c076e8f"},{"path":"src-2.0.2/uncertainty.mjs","group":"startup","bytes":3368,"sha256":"7a6d5342207fb769b83baaec1550ca5e877e1dbb12086af61523f8166c290624"},{"path":"src-2.0.2/configuration.mjs","group":"startup","bytes":1787,"sha256":"ffac4ea5ab0e33ef885724f951363ed50280670e846e14f65625f33f94d870e1"},{"path":"src-2.0.2/vendor/engine-manifest.mjs","group":"startup","bytes":6420,"sha256":"6e2eaf40f33faee108d5e1f83fe84d05c4d0729a1712f46f4c54ecb070e3de9a"},{"path":"src-2.0.2/vendor/highs.mjs","group":"extra","bytes":168194,"sha256":"2ff9053ac85e9474a4ad9b373c5ed85b71e3c49c549b61d4551301debb6bbaf5"},{"path":"src-2.0.2/risk-lab.mjs","group":"extra","bytes":9576,"sha256":"da23ac68e23d4b885f45ebdc92d9307b40ac33ef5a089c9b4d1eec8e29402cf9"},{"path":"src-2.0.2/energy-model.mjs","group":"extra","bytes":18778,"sha256":"a2530cb0eefdfb9366d9b88eec67fc8e601f1a55407483843b865d6b20d795f3"},{"path":"src-2.0.2/energy-summary.mjs","group":"extra","bytes":2710,"sha256":"7f82797e5c2b65bc690f39cf401d4d1a1cb3906c9eb3034e03d9a81fc2112e33"},{"path":"src-2.0.2/economics.mjs","group":"extra","bytes":5185,"sha256":"b29008d558a97cc5604fce6ac7566299bb9c59053d969ab2066c36e01ca897bc"}];
+const $=id=>document.getElementById(id);
+const JS_TYPES=new Set(['application/ecmascript','application/javascript','application/x-ecmascript','application/x-javascript','text/ecmascript','text/javascript','text/javascript1.0','text/javascript1.1','text/javascript1.2','text/javascript1.3','text/javascript1.4','text/javascript1.5','text/jscript','text/livescript','text/x-ecmascript','text/x-javascript']);
+let report=null, stopped=false, controller=null, stopWorker=null;
+const safeText=v=>String(v??'').slice(0,300);
+function status(s){$('status').textContent=s;}
+function log(s){$('log').textContent+=s+'\n';}
+function mimeOkay(s){return JS_TYPES.has(String(s||'').split(';')[0].trim().toLowerCase());}
+async function sha(bytes){if(!globalThis.crypto?.subtle)return null;return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');}
+async function inspect(item,ms){
+  const start=performance.now(); const r={path:item.path,expectedBytes:item.bytes,expectedSha256:item.sha256};
+  const ac=new AbortController();controller=ac;let timeout=false;const timer=setTimeout(()=>{timeout=true;ac.abort();},ms);
+  try{
+    const res=await fetch(new URL(item.path,location.href),{cache:'no-store',credentials:'same-origin',redirect:'follow',signal:ac.signal});
+    r.httpStatus=res.status;r.mime=res.headers.get('content-type');r.mimeValid=mimeOkay(r.mime);r.redirected=res.redirected;r.finalPath=new URL(res.url||item.path,location.href).pathname;r.cacheStatus=res.headers.get('cf-cache-status');r.age=res.headers.get('age');
+    const reader=res.body?.getReader(); let parts=[],n=0;
+    if(reader){try{while(true){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>Math.max(item.bytes*3,1000000)){await reader.cancel();throw new Error('Response exceeds diagnostic size limit');}parts.push(value);}}finally{reader.releaseLock();}}
+    else{const b=new Uint8Array(await res.arrayBuffer());n=b.length;if(n>Math.max(item.bytes*3,1000000))throw new Error('Response exceeds diagnostic size limit');parts=[b];}
+    const bytes=new Uint8Array(n);let p=0;for(const b of parts){bytes.set(b,p);p+=b.length;}
+    r.receivedBytes=n;r.sha256=await sha(bytes);r.shaMatches=r.sha256===null?null:r.sha256===item.sha256;
+    if(r.shaMatches===false){const txt=new TextDecoder().decode(bytes);if(txt.includes('\r\n'))r.matchesAfterLFNormalization=(await sha(new TextEncoder().encode(txt.replace(/\r\n/g,'\n'))))===item.sha256;}
+    r.result=!res.ok?'HTTP_ERROR':!r.mimeValid?'INVALID_MIME':r.shaMatches===false?'HASH_MISMATCH':r.shaMatches===null?'HASH_UNAVAILABLE':'PASS';
+  }catch(e){r.result=stopped?'CANCELLED':timeout?'REQUEST_TIMEOUT':'FETCH_FAILED';r.message=safeText(e.message);}
+  finally{clearTimeout(timer);if(controller===ac)controller=null;r.durationMs=Math.round(performance.now()-start);}
+  return r;
+}
+function probeWorker(ms){return new Promise(resolve=>{
+  const start=performance.now();let worker,timer,done=false;
+  const finish=r=>{if(done)return;done=true;clearTimeout(timer);worker?.terminate();stopWorker=null;resolve({...r,durationMs:Math.round(performance.now()-start)});};
+  stopWorker=()=>finish({result:'CANCELLED'});
+  try{worker=new Worker(new URL('src-2.0.2/worker.mjs',location.href),{type:'module'});
+    worker.addEventListener('message',e=>{const d=e.data;if(d?.type==='ready')finish({result:d.release==='2.0.2'&&d.schema===2&&d.solver==='1.16.0'?'PASS':'VERSION_MISMATCH',release:d.release,schema:d.schema,solver:d.solver});});
+    worker.addEventListener('error',e=>finish({result:'WORKER_ERROR',message:safeText(e.message),filename:e.filename?new URL(e.filename,location.href).pathname:null,line:e.lineno||null,column:e.colno||null}));
+    worker.addEventListener('messageerror',()=>finish({result:'WORKER_MESSAGE_ERROR'}));
+    timer=setTimeout(()=>finish({result:'WORKER_START_TIMEOUT'}),ms);
+  }catch(e){finish({result:'WORKER_CONSTRUCTOR_ERROR',message:safeText(e.message)});}
+});}
+async function run(){
+  stopped=false;$('start').disabled=true;$('stop').disabled=false;$('save').disabled=true;$('log').textContent='';
+  const extended=$('extended').checked;const ms=Number($('timeout').value);const selected=files.filter(x=>extended||x.group==='startup');$('meter').max=selected.length+1;$('meter').value=0;
+  report={diagnostic:'resco-worker-deployment-probe-1',expectedRelease:'2.0.2',startedAt:new Date().toISOString(),origin:location.origin,page:location.pathname,secureContext:isSecureContext,online:navigator.onLine,serviceWorkerControlled:!!navigator.serviceWorker?.controller,timeoutPerRequestMs:ms,extended,files:[],worker:null};
+  try{
+    if(!['http:','https:'].includes(location.protocol)){status('این فایل باید روی سایت یا سرور محلی اجرا شود، نه مستقیماً از File Explorer.');report.result='INVALID_ORIGIN';return;}
+    for(const item of selected){if(stopped)break;status('در حال بررسی: '+item.path);const r=await inspect(item,ms);report.files.push(r);log(`${r.result} | ${r.httpStatus??'-'} | ${r.mime??'-'} | ${r.receivedBytes??'-'}/${r.expectedBytes} B | ${r.durationMs} ms | ${r.path}`);$('meter').value++;}
+    if(!stopped){status('در حال آزمایش پیام آمادگی Worker…');report.worker=await probeWorker(ms);log('Worker: '+JSON.stringify(report.worker));$('meter').value++;}
+    report.result=stopped?'CANCELLED':report.files.every(x=>x.result==='PASS')&&report.worker?.result==='PASS'?'PASS':'CHECK_DETAILS';
+    status(report.result==='PASS'?'تمام بررسی‌های انتخابی و پیام آمادگی Worker موفق بود؛ حل ریاضی در این ابزار آزمایش نشده است.':stopped?'متوقف شد؛ گزارش ناقص را دانلود کنید.':'بررسی کامل شد؛ گزارش JSON را دانلود و ارسال کنید.');
+  }catch(e){report.result='PROBE_ERROR';report.error=safeText(e.message);status('خطای ابزار؛ گزارش را دانلود کنید.');}
+  finally{report.finishedAt=new Date().toISOString();$('start').disabled=false;$('stop').disabled=true;$('save').disabled=false;}
+}
+$('start').addEventListener('click',run);$('stop').addEventListener('click',()=>{stopped=true;controller?.abort();stopWorker?.();});$('save').addEventListener('click',()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='resco-worker-deployment-diagnostics.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+</script></body></html>
