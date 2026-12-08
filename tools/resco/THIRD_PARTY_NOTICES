@@ -1,4 +1,4 @@
-RESCO Studio 1.5.0
+RESCO Studio 1.5.1
 
 Runtime dependency: highs@1.16.0 (lovasoa/highs-js), MIT.
 Native solver: HiGHS 1.16.0, revision f3f113d, MIT.
