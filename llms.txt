@@ -28,3 +28,7 @@ Amin Hosseini holds an MSc in Industrial Engineering (University of Isfahan, 202
 
 ## Applied experience
 - [Industrial experience](https://amin-hosseini.ir/experience/): Production engineering, up to 38% warehouse capacity increase (author-reported), project control, costing, Power BI and PET/PP feasibility.
+
+## Research software
+- [RESCO Studio](https://amin-hosseini.ir/tools/resco/about/): Browser-based optimization and reproducibility guide.
+- [Launch RESCO Studio](https://amin-hosseini.ir/tools/resco/): Scientific workbench.
