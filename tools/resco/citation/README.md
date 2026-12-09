@@ -11,3 +11,7 @@ Published 8 December 2026 as software in Zenodo. The DOI and archive details are
 The Zenodo record reports CC BY 4.0. The proposed MIT license for original source code is not activated by this documentation update. Third-party components and data retain their own notices and terms.
 
 The software citation is separate from the motivating [published article](https://doi.org/10.1016/j.cie.2025.111294). Implementation, documentation and tests were developed with AI assistance. Cite NASA POWER separately when using the Canberra weather sample. For reproducibility record the exact software version, inputs, HiGHS revision, settings, solver status, bounds and gap.
+
+## Recommended runtime v2.0.4
+
+[Launch 2.0.4](https://amin-hosseini.ir/tools/resco/v2.0.4/). The v2.0.4 DOI is pending; do not cite the v2.0.2 DOI as the identifier for v2.0.4. The above files identify the archived v2.0.2 release.
