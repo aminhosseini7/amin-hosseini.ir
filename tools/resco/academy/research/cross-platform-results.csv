@@ -1,0 +1,7 @@
+case,currency,periods,resco_status,resco_objective,cbc_objective,scipy_objective,published_pypsa_objective,max_difference,match
+canberra_cost_reference,USD,48,optimal,1355664.2856560156,1355664.2856560173,1355664.2856560156,,1.6298145055770874e-09,True
+germany_excerpt_hybrid,USD,3,optimal,4473450.9960652385,4473450.9960652385,4473450.9960652385,,0.0,True
+germany_excerpt_onshore,USD,3,optimal,6816524.353777662,6816524.353777662,6816524.353777662,,0.0,True
+power_hybrid,USD,12,optimal,3559568.50151522,3559568.50151522,3559568.50151522,,0.0,True
+pypsa_reference_dispatch,EUR,4,optimal,6082000,6082000.0,6082000.0,6082000,0.0,True
+pypsa_reference_storage,EUR,4,optimal,6046000,6046000.0,6046000.0,6046000,0.0,True

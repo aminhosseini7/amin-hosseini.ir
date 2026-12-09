@@ -1,0 +1,17 @@
+scenario,RESCO_status,CBC_status,RESCO_objective_USD,CBC_objective_USD,absolute_difference_USD,match
+canberra_cost_reference,optimal,optimal,1355664.2856560156,1355664.2856560173,1.6298145055770874e-09,True
+canberra_high_load,optimal,optimal,1694580.3570700195,1694580.357070021,1.6298145055770874e-09,True
+corn_base,optimal,optimal,1753779,1753779.0,0.0,True
+corn_freight_shock,optimal,optimal,1824714.9,1824714.9,0.0,True
+corn_high_demand,optimal,optimal,2438895,2438895.0,0.0,True
+corn_infeasible,infeasible,infeasible,,,,True
+h2_status,optimal,optimal,2507762.675833371,2507762.675833371,0.0,True
+h2_target_efficiency,optimal,optimal,2365379.935772762,2365379.935772762,0.0,True
+power_high_load,optimal,optimal,4449460.626894025,4449460.626894025,0.0,True
+power_hybrid,optimal,optimal,3559568.50151522,3559568.50151522,0.0,True
+power_solar_only,optimal,optimal,5156716.417910447,5156716.417910447,0.0,True
+power_wind_cost_up,optimal,optimal,4124587.2721516127,4124587.272151612,4.656612873077393e-10,True
+power_wind_only,optimal,optimal,4130952.380952381,4130952.380952381,0.0,True
+saf_screen_infeasible,infeasible,infeasible,,,,True
+saf_screen_large,optimal,optimal,605343.8228438229,605343.822843823,1.1641532182693481e-10,True
+saf_screen_small,optimal,optimal,179068.76456876457,179068.7645687646,2.9103830456733704e-11,True
