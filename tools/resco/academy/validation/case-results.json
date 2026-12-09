@@ -1,0 +1,153 @@
+[
+  {
+    "id": "benchmark",
+    "settings": {},
+    "status": "optimal",
+    "objective": 260,
+    "expected": 260,
+    "gap": 0,
+    "currency": "CU"
+  },
+  {
+    "id": "biomass",
+    "settings": {},
+    "status": "optimal",
+    "objective": 36771.30066146419,
+    "expected": 36771.30066146419,
+    "gap": 0,
+    "currency": "USD"
+  },
+  {
+    "id": "ethanol",
+    "settings": {},
+    "status": "optimal",
+    "objective": 45027.045293149364,
+    "expected": 45027.045293149364,
+    "gap": null,
+    "currency": "USD"
+  },
+  {
+    "id": "saf",
+    "settings": {},
+    "status": "optimal",
+    "objective": 515469.3871872135,
+    "expected": 515469.3871872135,
+    "gap": 0,
+    "currency": "USD"
+  },
+  {
+    "id": "investment",
+    "settings": {},
+    "status": "optimal",
+    "objective": 205,
+    "expected": 205,
+    "gap": 0,
+    "currency": "CU"
+  },
+  {
+    "id": "uncertainty",
+    "settings": {
+      "mode": "stochastic"
+    },
+    "status": "optimal",
+    "objective": 200,
+    "expected": 200,
+    "gap": 0,
+    "currency": "CU"
+  },
+  {
+    "id": "uncertainty",
+    "settings": {
+      "mode": "robust"
+    },
+    "status": "optimal",
+    "objective": 260,
+    "expected": 260,
+    "gap": 0,
+    "currency": "CU"
+  },
+  {
+    "id": "multistage",
+    "settings": {
+      "mode": "multistage"
+    },
+    "status": "optimal",
+    "objective": 262.5,
+    "expected": 262.5,
+    "gap": 0,
+    "currency": "CU"
+  },
+  {
+    "id": "budgeted",
+    "settings": {
+      "mode": "budgeted"
+    },
+    "status": "optimal",
+    "objective": 300,
+    "expected": 300,
+    "gap": 0,
+    "currency": "CU"
+  },
+  {
+    "id": "energy/solar-battery",
+    "settings": {},
+    "status": "optimal",
+    "objective": 223.45679012345676,
+    "expected": 223.45679012345676,
+    "gap": 0,
+    "currency": "CU"
+  },
+  {
+    "id": "energy/wind-line",
+    "settings": {},
+    "status": "optimal",
+    "objective": 100,
+    "expected": 100,
+    "gap": null,
+    "currency": "CU"
+  },
+  {
+    "id": "energy/hydrogen",
+    "settings": {},
+    "status": "optimal",
+    "objective": 144,
+    "expected": 144,
+    "gap": 0,
+    "currency": "CU"
+  },
+  {
+    "id": "energy/ammonia",
+    "settings": {},
+    "status": "optimal",
+    "objective": 361.97062802545076,
+    "expected": 361.97062802545076,
+    "gap": null,
+    "currency": "CU"
+  },
+  {
+    "id": "energy/canberra",
+    "settings": {},
+    "status": "optimal",
+    "objective": 1391378.1470847272,
+    "expected": 1391378.1470847272,
+    "gap": 0,
+    "currency": "AUD"
+  },
+  {
+    "id": "pareto",
+    "settings": {
+      "mode": "pareto"
+    },
+    "status": "analysis_complete",
+    "points": [
+      [
+        300,
+        80
+      ],
+      [
+        260,
+        480
+      ]
+    ]
+  }
+]

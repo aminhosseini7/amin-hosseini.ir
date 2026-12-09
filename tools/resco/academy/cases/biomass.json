@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 2,
+  "settings": {
+    "name": "Agricultural biomass network",
+    "description": "Design a regional residue collection and pellet supply chain with two candidate conversion sites.",
+    "datasetKind": "Synthetic",
+    "source": "RESCO Studio illustrative dataset. All network, financial and impact inputs are synthetic.",
+    "currency": "USD",
+    "costYear": 2025,
+    "impactBoundary": "Modeled procurement, dispatch, conversion, stock holding and disposal. Excludes embodied capital and downstream product use.",
+    "functionalProduct": "pellet",
+    "budget": null,
+    "emissionCap": null,
+    "energyCap": null,
+    "carbonPrice": 0,
+    "discountRate": 0.1,
+    "valuationBasis": "Real",
+    "inflation": null,
+    "financeMetric": "MFSP",
+    "financeProduct": "pellet",
+    "financeRate": null,
+    "reinvestmentRate": null
+  },
+  "periods": [
+    {
+      "id": "P1",
+      "name": "Period 1",
+      "budget": null,
+      "emissionCap": null,
+      "energyCap": null
+    }
+  ],
+  "products": [
+    {
+      "id": "straw",
+      "name": "Dry crop residue",
+      "unit": "t dry",
+      "massKg": 1000
+    },
+    {
+      "id": "pellet",
+      "name": "Biomass pellets",
+      "unit": "t",
+      "massKg": 1000
+    }
+  ],
+  "nodes": [
+    {
+      "id": "North",
+      "name": "North farms",
+      "kind": "Supplier",
+      "lat": 41.3,
+      "lon": -100.9,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "South",
+      "name": "South farms",
+      "kind": "Supplier",
+      "lat": 38.9,
+      "lon": -101,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "Hub",
+      "name": "Collection hub",
+      "kind": "Collection",
+      "lat": 40.05,
+      "lon": -98.7,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "East",
+      "name": "East pellet plant",
+      "kind": "Process",
+      "lat": 40.9,
+      "lon": -96.5,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "West",
+      "name": "South pellet plant",
+      "kind": "Process",
+      "lat": 39.1,
+      "lon": -96.6,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "Buyer",
+      "name": "Regional market",
+      "kind": "Market",
+      "lat": 40.04,
+      "lon": -94.35,
+      "xKm": null,
+      "yKm": null
+    }
+  ],
+  "facilities": [
+    {
+      "id": "East",
+      "existing": false,
+      "buildCost": 8700,
+      "fixedCost": 450,
+      "availability": 1
+    },
+    {
+      "id": "West",
+      "existing": false,
+      "buildCost": 7300,
+      "fixedCost": 700,
+      "availability": 1
+    }
+  ],
+  "technologies": [
+    {
+      "id": "PressE",
+      "node": "East",
+      "name": "High-efficiency pelletization",
+      "activityUnit": "t residue input",
+      "capacity": 460,
+      "optional": false,
+      "installCost": 0,
+      "expansionSize": 0,
+      "maxExpansion": 0,
+      "expansionCost": 0,
+      "minUtil": 0,
+      "cost": 17,
+      "emissions": 27,
+      "energy": 95,
+      "renewable": 40,
+      "water": 0.04
+    },
+    {
+      "id": "PressW",
+      "node": "West",
+      "name": "Standard pelletization",
+      "activityUnit": "t residue input",
+      "capacity": 390,
+      "optional": false,
+      "installCost": 0,
+      "expansionSize": 0,
+      "maxExpansion": 0,
+      "expansionCost": 0,
+      "minUtil": 0,
+      "cost": 14,
+      "emissions": 40,
+      "energy": 125,
+      "renewable": 30,
+      "water": 0.05
+    }
+  ],
+  "recipes": [
+    {
+      "id": "PressE_in_straw",
+      "technology": "PressE",
+      "product": "straw",
+      "side": "Input",
+      "quantity": 1
+    },
+    {
+      "id": "PressE_out_pellet",
+      "technology": "PressE",
+      "product": "pellet",
+      "side": "Output",
+      "quantity": 0.88
+    },
+    {
+      "id": "PressW_in_straw",
+      "technology": "PressW",
+      "product": "straw",
+      "side": "Input",
+      "quantity": 1
+    },
+    {
+      "id": "PressW_out_pellet",
+      "technology": "PressW",
+      "product": "pellet",
+      "side": "Output",
+      "quantity": 0.79
+    }
+  ],
+  "routes": [
+    {
+      "id": "NH",
+      "from": "North",
+      "to": "Hub",
+      "product": "straw",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 315,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.07,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0.06,
+      "energyPerKm": 0.2,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "SH",
+      "from": "South",
+      "to": "Hub",
+      "product": "straw",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 310,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.08,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0.06,
+      "energyPerKm": 0.2,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "HE",
+      "from": "Hub",
+      "to": "East",
+      "product": "straw",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 470,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.06,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0.05,
+      "energyPerKm": 0.18,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "HW",
+      "from": "Hub",
+      "to": "West",
+      "product": "straw",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 420,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.066,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0.05,
+      "energyPerKm": 0.18,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "EB",
+      "from": "East",
+      "to": "Buyer",
+      "product": "pellet",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 430,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.06,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0.05,
+      "energyPerKm": 0.18,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "WB",
+      "from": "West",
+      "to": "Buyer",
+      "product": "pellet",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 365,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.065,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0.05,
+      "energyPerKm": 0.18,
+      "renewablePerKm": 0
+    }
+  ],
+  "supplies": [
+    {
+      "id": "SN",
+      "node": "North",
+      "product": "straw",
+      "period": "P1",
+      "limit": 315,
+      "cost": 24,
+      "costDeviation": 0,
+      "emissions": 8,
+      "energy": 16,
+      "renewable": 0,
+      "water": 0
+    },
+    {
+      "id": "SS",
+      "node": "South",
+      "product": "straw",
+      "period": "P1",
+      "limit": 310,
+      "cost": 27,
+      "costDeviation": 0,
+      "emissions": 7,
+      "energy": 15,
+      "renewable": 0,
+      "water": 0
+    }
+  ],
+  "demands": [
+    {
+      "id": "Pellets",
+      "node": "Buyer",
+      "product": "pellet",
+      "period": "P1",
+      "quantity": 300,
+      "price": 155,
+      "penalty": 200,
+      "priority": 1
+    }
+  ],
+  "storage": [],
+  "disposals": [],
+  "scenarios": [
+    {
+      "id": "Good",
+      "name": "Typical harvest",
+      "probability": 0.7
+    },
+    {
+      "id": "Dry",
+      "name": "Dry harvest",
+      "probability": 0.3
+    }
+  ],
+  "histories": [],
+  "overrides": [
+    {
+      "id": "DryNorth",
+      "scenario": "Dry",
+      "table": "supplies",
+      "record": "SN",
+      "field": "limit",
+      "period": null,
+      "value": 150
+    },
+    {
+      "id": "DrySouth",
+      "scenario": "Dry",
+      "table": "supplies",
+      "record": "SS",
+      "field": "cost",
+      "period": null,
+      "value": 41
+    }
+  ],
+  "provenance": [],
+  "cashFlows": [
+    {
+      "year": 0,
+      "capex": 52000,
+      "opex": 0,
+      "revenue": 0,
+      "tax": 0,
+      "salvage": 0,
+      "output": 0,
+      "workingCapital": 0,
+      "workingCapitalRecovery": 0,
+      "fixedOpex": 0,
+      "variableOpex": 0
+    },
+    {
+      "year": 1,
+      "capex": 0,
+      "opex": 31000,
+      "revenue": 46500,
+      "tax": 0,
+      "salvage": 0,
+      "output": 300,
+      "workingCapital": 0,
+      "workingCapitalRecovery": 0,
+      "fixedOpex": 0,
+      "variableOpex": 0
+    },
+    {
+      "year": 2,
+      "capex": 0,
+      "opex": 32500,
+      "revenue": 48000,
+      "tax": 0,
+      "salvage": 0,
+      "output": 310,
+      "workingCapital": 0,
+      "workingCapitalRecovery": 0,
+      "fixedOpex": 0,
+      "variableOpex": 0
+    },
+    {
+      "year": 3,
+      "capex": 0,
+      "opex": 33000,
+      "revenue": 49000,
+      "tax": 0,
+      "salvage": 0,
+      "output": 320,
+      "workingCapital": 0,
+      "workingCapitalRecovery": 0,
+      "fixedOpex": 0,
+      "variableOpex": 0
+    },
+    {
+      "year": 4,
+      "capex": 0,
+      "opex": 33500,
+      "revenue": 50000,
+      "tax": 0,
+      "salvage": 8000,
+      "output": 320,
+      "workingCapital": 0,
+      "workingCapitalRecovery": 0,
+      "fixedOpex": 0,
+      "variableOpex": 0
+    }
+  ]
+}

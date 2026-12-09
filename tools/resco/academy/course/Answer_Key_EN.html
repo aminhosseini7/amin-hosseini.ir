@@ -1,0 +1,48 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instructor answer key</title><style>*{box-sizing:border-box}body{margin:0;background:#eef3f1;color:#172e31;font-family:system-ui,"DejaVu Sans",Tahoma,sans-serif;line-height:1.75}main{max-width:980px;margin:32px auto;background:#fff;padding:44px 60px;border-top:8px solid #19755e;box-shadow:0 6px 26px #17372d18}header{border-bottom:1px solid #c5d6d1;padding-bottom:24px;margin-bottom:32px}.eyebrow{font-size:.82rem;letter-spacing:.08em;color:#19755e;font-weight:700}h1{font-size:2rem;line-height:1.35;color:#123e35}h2{border-top:1px solid #c8d8d1;padding-top:20px;margin-top:32px;color:#176450}h3{color:#234e56}a{color:#096450;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.92rem}th{background:#e2eee8;text-align:start}td,th{border-bottom:1px solid #d5e0dc;padding:8px;vertical-align:top}pre{white-space:pre-wrap;background:#eef3f1;padding:12px;direction:ltr;text-align:left}code{background:#eef3f1;padding:2px;unicode-bidi:isolate}blockquote{border-inline-start:4px solid #19755e;margin-inline:0;padding:8px 18px;background:#eff7f3}footer{margin-top:40px;border-top:1px solid #c8d8d1;color:#526960;font-size:.85rem}li{margin-block:5px}@media(max-width:700px){main{margin:0;padding:22px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0;box-shadow:none;border:0}h2,h3{break-after:avoid}tr{break-inside:avoid}a{text-decoration:none}header{break-after:avoid}}@media(max-width:700px){table{display:block;overflow-x:auto;max-width:100%}} </style><main><nav aria-label="Academy" style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap"><a href="../">Back to Academy</a><a href="../fa/">فارسی</a><a href="../../v2.0.4/">Launch software</a></nav><header><div class="eyebrow">RESCO STUDIO · ACADEMIC KIT · 2.0.4</div><h1>Instructor answer key</h1><p>Amin Hosseini · 2026 · Teaching draft / نسخه آموزشی برای بازبینی</p><p><a href="https://doi.org/10.5281/zenodo.25009899">DOI 10.5281/zenodo.25009899</a></p></header><h2>Marking key</h2>
+<p>Per exercise: 4 points correct setup and result, 3 audit and units, 3 interpretation and limits. Numerical objectives were rerun with v2.0.4. Qualitative checks follow the bundled examples.</p>
+<h2>01. Facility location</h2>
+<p>A: 100 + 2×80 = 260 CU; B: 60 + 3×80 = 300 CU. A wins, service 80.</p>
+<p><code>Objective = 260.000000000 CU; status = optimal; gap = 0</code></p>
+<h2>02. Biomass logistics</h2>
+<p>36,771.300661 USD; inspect 100% service and the modeled cost ledger, not realized profit.</p>
+<p><code>Objective = 36771.300661464 USD; status = optimal; gap = 0</code></p>
+<h2>03. Ethanol and coproducts</h2>
+<p>45,027.045293 modeled objective; two tonnes of excess coproduct require disposal; LP gap is not applicable.</p>
+<p><code>Objective = 45027.045293149 USD; status = optimal; gap = N/A</code></p>
+<h2>04. Sustainable aviation fuel</h2>
+<p>515,469.387187 modeled cost. It is an illustrative route, not a certified SAF process or lifecycle claim.</p>
+<p><code>Objective = 515469.387187214 USD; status = optimal; gap = 0</code></p>
+<h2>05. Capacity expansion</h2>
+<p>205 CU; one module added in period 2.</p>
+<p><code>Objective = 205.000000000 CU; status = optimal; gap = 0</code></p>
+<h2>06. Expected-cost planning</h2>
+<p>200 CU expected cost; documented EVPI 10 CU when enabled and audited.</p>
+<p><code>Objective = 200.000000000 CU; status = optimal; gap = 0</code></p>
+<h2>07. Worst-case design</h2>
+<p>260 CU worst-case cost versus 200 CU expected cost; objectives differ, so 60 is not automatically a comparable premium.</p>
+<p><code>Objective = 260.000000000 CU; status = optimal; gap = 0</code></p>
+<h2>08. Information and adaptation</h2>
+<p>262.5 CU; bundled two-stage reference 270 CU. Adaptation is conditioned on observed history.</p>
+<p><code>Objective = 262.500000000 CU; status = optimal; gap = 0</code></p>
+<h2>09. Budgeted uncertainty</h2>
+<p>Nominal 260 CU with A; Γ=1 objective 300 CU with B. Γ is not a probability.</p>
+<p><code>Objective = 300.000000000 CU; status = optimal; gap = 0</code></p>
+<h2>10. Solar plus storage</h2>
+<p>2.23456790 MW PV; objective 223.456790 CU; service 1 MWh per period.</p>
+<p><code>Objective = 223.456790123 CU; status = optimal; gap = 0</code></p>
+<h2>11. Wind and line loss</h2>
+<p>1 MW wind, objective 100 CU. Distinguish MWh from MW.</p>
+<p><code>Objective = 100.000000000 CU; status = optimal; gap = N/A</code></p>
+<h2>12. Green hydrogen screening</h2>
+<p>10 kg generated, 9 kg delivered, 0.52 MWh electric use; PV 0.52 MW × 200 + electrolyzer 10 × 4 = 144 CU.</p>
+<p><code>Objective = 144.000000000 CU; status = optimal; gap = 0</code></p>
+<h2>13. Ammonia synthesis</h2>
+<p>100 kg NH3 delivered; objective 361.970628 CU; no feasibility claim for actual plant.</p>
+<p><code>Objective = 361.970628025 CU; status = optimal; gap = N/A</code></p>
+<h2>14. Historical weather case</h2>
+<p>7.2 MWh served; objective AUD 1,391,378.147085. Historical NASA POWER data, assumed loads/costs.</p>
+<p><code>Objective = 1391378.147084727 AUD; status = optimal; gap = 0</code></p>
+<h2>15. Cost–GHG trade-off</h2>
+<p>(300,80) and (260,480). Neither dominates; a sampled frontier is not necessarily complete.</p>
+<p><code>Status = analysis_complete; points = [[300, 80], [260, 480]]</code></p>
+<footer>Version-specific academic material · RESCO Studio v2.0.4 · No industrial certification or peer-review claim.</footer></main></html>

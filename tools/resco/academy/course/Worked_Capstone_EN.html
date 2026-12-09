@@ -1,0 +1,48 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><title>Worked capstone: demand sensitivity</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:#eef3f1;color:#172e31;font-family:system-ui,"DejaVu Sans",Tahoma,sans-serif;line-height:1.75}main{max-width:980px;margin:32px auto;background:#fff;padding:44px 60px;border-top:8px solid #19755e;box-shadow:0 6px 26px #17372d18}header{border-bottom:1px solid #c5d6d1;padding-bottom:24px;margin-bottom:32px}.eyebrow{font-size:.82rem;letter-spacing:.08em;color:#19755e;font-weight:700}h1{font-size:2rem;line-height:1.35;color:#123e35}h2{border-top:1px solid #c8d8d1;padding-top:20px;margin-top:32px;color:#176450}h3{color:#234e56}a{color:#096450;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.92rem}th{background:#e2eee8;text-align:start}td,th{border-bottom:1px solid #d5e0dc;padding:8px;vertical-align:top}pre{white-space:pre-wrap;background:#eef3f1;padding:12px;direction:ltr;text-align:left}code{background:#eef3f1;padding:2px;unicode-bidi:isolate}blockquote{border-inline-start:4px solid #19755e;margin-inline:0;padding:8px 18px;background:#eff7f3}footer{margin-top:40px;border-top:1px solid #c8d8d1;color:#526960;font-size:.85rem}li{margin-block:5px}@media(max-width:700px){main{margin:0;padding:22px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0;box-shadow:none;border:0}h2,h3{break-after:avoid}tr{break-inside:avoid}a{text-decoration:none}header{break-after:avoid}}@media(max-width:700px){table{display:block;overflow-x:auto;max-width:100%}} </style><main><nav aria-label="Academy" style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap"><a href="../">Back to Academy</a><a href="../fa/">فارسی</a><a href="../../v2.0.4/">Launch software</a></nav><header><div class="eyebrow">RESCO STUDIO · 2.0.4</div><h1>Worked capstone: demand sensitivity</h1><p>DOI 10.5281/zenodo.25009899</p></header><h2>Research question</h2>
+<p>At what demand does the optimal facility switch from B to A, and when does the network become infeasible? Import <code>benchmark.json</code>, save a separate copy for each demand, and change only quantity of D1. Total supply is 100 and each technology can process 100. Keep hard demand and the deterministic cost objective.</p>
+<h2>Independent calculation</h2>
+<p>A costs 100+2D and B costs 60+3D. At D=40 they tie. Below 40 choose B, above 40 choose A. Opening both cannot improve the solution: each single facility can meet all feasible demand, and an additional fixed charge is positive. Above 100, supply is insufficient. The results below were actually rerun with the 2.0.4 solver during this preparation.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:right">Demand</th>
+  <th style="text-align:right">Optimal cost (CU)</th>
+  <th>Status / analytical design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">30</td>
+  <td style="text-align:right">150</td>
+  <td>Optimal; B</td>
+</tr>
+<tr>
+  <td style="text-align:right">40</td>
+  <td style="text-align:right">180</td>
+  <td>Optimal; A or B tie</td>
+</tr>
+<tr>
+  <td style="text-align:right">60</td>
+  <td style="text-align:right">220</td>
+  <td>Optimal; A</td>
+</tr>
+<tr>
+  <td style="text-align:right">80</td>
+  <td style="text-align:right">260</td>
+  <td>Optimal; A</td>
+</tr>
+<tr>
+  <td style="text-align:right">100</td>
+  <td style="text-align:right">300</td>
+  <td>Optimal; A</td>
+</tr>
+<tr>
+  <td style="text-align:right">110</td>
+  <td style="text-align:right">—</td>
+  <td>Infeasible</td>
+</tr>
+</tbody>
+</table>
+<h2>Discussion and deliverables</h2>
+<p>A tie does not require the solver to choose one specific facility. Infeasibility is not a zero cost result. Save input, output JSON, LP, and audit/status for each case. The results are synthetic and not generalizable to an actual plant. Reproduce with <code>node validation/run_capstone.mjs /absolute/path/to/resco-studio/tools/resco/v2.0.4/src</code>. The actual outputs are in <code>validation/capstone-results.json</code>.</p>
+</main></html>

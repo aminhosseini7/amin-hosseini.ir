@@ -1,0 +1,18 @@
+field,unit,grain,source_owner,required,notes
+period,UTC timestamp or defined period,period,,yes,timezone and duration
+supplier_id,anonymized ID,node,,yes,stable across files
+facility_id,anonymized ID,node,,yes,stable across files
+market_id,anonymized ID,node,,yes,stable across files
+available_feedstock,kg or tonne,supplier-product-period,,yes,moisture basis
+observed_feedstock,kg or tonne,supplier-product-period,,yes,observed not optimized
+demand,kg or tonne,market-product-period,,yes,unserved amount separate
+facility_capacity,kg or tonne per period,facility-technology-period,,yes,capacity availability
+conversion_yield,output/input,technology-product,,yes,physical balance
+route_distance,km,origin-destination-mode,,yes,road vs straight line
+transport_unit_cost,currency per tonne or tonne-km,route-product-period,,yes,currency and price year
+observed_shipment,kg or tonne,route-product-period,,yes,holdout observation
+capital_cost,currency,facility-technology,,yes,scope and base year
+operating_cost,currency per unit,facility-technology-period,,yes,observed vs assumed
+observed_operating_cost,currency,facility-period,,yes,holdout observation
+observed_service,fraction,market-period,,yes,definition and missing data
+rights,permission,source,,yes,publication scope and restrictions

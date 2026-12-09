@@ -1,0 +1,4 @@
+PASS benchmark: analytical=260.000000000; RESCO=260.000000000
+PASS energy/solar-battery: analytical=223.456790123; RESCO=223.456790123
+PASS energy/hydrogen: analytical=144.000000000; RESCO=144.000000000
+PASS energy/wind-line: analytical=100.000000000; RESCO=100.000000000

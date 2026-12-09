@@ -1,0 +1,64 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reproducibility and comparison protocol</title><style>*{box-sizing:border-box}body{margin:0;background:#eef3f1;color:#172e31;font-family:system-ui,"DejaVu Sans",Tahoma,sans-serif;line-height:1.75}main{max-width:980px;margin:32px auto;background:#fff;padding:44px 60px;border-top:8px solid #19755e;box-shadow:0 6px 26px #17372d18}header{border-bottom:1px solid #c5d6d1;padding-bottom:24px;margin-bottom:32px}.eyebrow{font-size:.82rem;letter-spacing:.08em;color:#19755e;font-weight:700}h1{font-size:2rem;line-height:1.35;color:#123e35}h2{border-top:1px solid #c8d8d1;padding-top:20px;margin-top:32px;color:#176450}h3{color:#234e56}a{color:#096450;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.92rem}th{background:#e2eee8;text-align:start}td,th{border-bottom:1px solid #d5e0dc;padding:8px;vertical-align:top}pre{white-space:pre-wrap;background:#eef3f1;padding:12px;direction:ltr;text-align:left}code{background:#eef3f1;padding:2px;unicode-bidi:isolate}blockquote{border-inline-start:4px solid #19755e;margin-inline:0;padding:8px 18px;background:#eff7f3}footer{margin-top:40px;border-top:1px solid #c8d8d1;color:#526960;font-size:.85rem}li{margin-block:5px}@media(max-width:700px){main{margin:0;padding:22px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0;box-shadow:none;border:0}h2,h3{break-after:avoid}tr{break-inside:avoid}a{text-decoration:none}header{break-after:avoid}}@media(max-width:700px){table{display:block;overflow-x:auto;max-width:100%}} </style><main><nav aria-label="Academy" style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap"><a href="../">Back to Academy</a><a href="../fa/">فارسی</a><a href="../../v2.0.4/">Launch software</a></nav><header><div class="eyebrow">RESCO STUDIO · ACADEMIC KIT · 2.0.4</div><h1>Reproducibility and comparison protocol</h1><p>Amin Hosseini · 2026 · Teaching draft / نسخه آموزشی برای بازبینی</p><p><a href="https://doi.org/10.5281/zenodo.25009899">DOI 10.5281/zenodo.25009899</a></p></header><h2>Evidence produced in this kit</h2>
+<p>The exact local runtime was extracted from the user-supplied main-branch ZIP and overlaid with the published-DOI metadata patch. The executable files were not edited. <code>run_cases.mjs</code> solves 14 objective checks plus one sampled Pareto check with the actual HiGHS WASM engine. <code>case-results.json</code> records actual statuses and objectives; <code>new-portable-tests.txt</code> contains the fresh 15-group test run. These are local Node/VM tests, not a real browser or independent replication. Prior owner-reported Edge acceptance is included separately.</p>
+<h2>Reproduction</h2>
+<p>Download the v2.0.4 archive from https://doi.org/10.5281/zenodo.25009899 and extract it. From the kit root run with Node 22:</p>
+<pre><code>node validation/run_cases.mjs /absolute/path/to/resco-studio/tools/resco/v2.0.4/src
+</code></pre>
+<p>The archived repository includes <code>tests/release-2.0.4/run.py</code> (Python 3 + Node). From its root run <code>python tests/release-2.0.4/run.py</code>. Check status and tolerance, not only the displayed rounded objective. Archive raw logs, operating system, browser/Node versions, data, settings and exact DOI.</p>
+<h2>External comparison — scope, not speed ranking</h2>
+<table>
+<thead>
+<tr>
+  <th>Tool</th>
+  <th>Purpose</th>
+  <th>Evidence available</th>
+  <th>Next fair comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>RESCO</td>
+  <td>Structured network and bounded energy models, browser</td>
+  <td>15 teaching runs; prior CBC comparisons</td>
+  <td>Export LP; audit and compare independent formulation</td>
+</tr>
+<tr>
+  <td>GAMS</td>
+  <td>General algebraic modeling</td>
+  <td>Published Dantzig transportation objective 153.675 thousand USD matched in historical v2.0.2 work</td>
+  <td>Build same mathematical constraints and check status/objective</td>
+</tr>
+<tr>
+  <td>Pyomo</td>
+  <td>Python algebraic modeling framework; solver separate</td>
+  <td>No new Pyomo run in this kit</td>
+  <td>Implement facility and storage constraints independently, choose same solver or CBC</td>
+</tr>
+<tr>
+  <td>PyPSA</td>
+  <td>Power and multi-carrier planning, network physics</td>
+  <td>No new PyPSA run in this kit</td>
+  <td>Rebuild identical two-period solar/store case with identical efficiencies, terminal conditions and costs</td>
+</tr>
+<tr>
+  <td>CBC</td>
+  <td>MILP solver</td>
+  <td>Historical independent cap71, Dantzig and Canberra comparisons</td>
+  <td>Repeat on independently acquired source and v2.0.4</td>
+</tr>
+</tbody>
+</table>
+<p>The earlier v2.0.2 result JSON files remain in the research repository; they are not duplicated in this Academy package and are not fresh CBC reruns. The OR-Library raw data are not redistributed. The source transcription in the prior study was not independently byte-verified. No comparison of run times or claim of superiority is made.</p>
+<h2>Industrial validation protocol</h2>
+<p>Use the supplied DATA-REQUEST.csv and MEASURED-CASE-PLAN.md. Obtain written authorization, measured supply/load, facility and route limits, historical actual costs and outputs with timestamps. Train/calibrate on one period and reserve a separate validation period. Compare physical service, costs under comparable accounting boundaries and constraint violations. Record missingness, uncertainty and error metrics. Do not publish operational inputs without permission. The historical weather file is public meteorological data; load and costs are synthetic, so the Canberra example is not industrial validation.</p>
+<h2>References for comparison and submission</h2>
+<ul>
+<li><a href="https://docs.pypsa.org/latest/user-guide/optimization/overview/">PyPSA optimization overview</a></li>
+<li><a href="https://pyomo.readthedocs.io/">Pyomo documentation</a></li>
+<li><a href="https://www.gams.com/latest/docs/UG_Tutorial.html">GAMS tutorial</a></li>
+<li><a href="https://people.brunel.ac.uk/~mastjjb/jeb/orlib/capinfo.html">OR-Library capacitated warehouse data</a></li>
+<li><a href="https://joss.readthedocs.io/en/latest/submitting.html">JOSS submission requirements</a></li>
+<li><a href="https://joss.readthedocs.io/en/latest/review_criteria.html">JOSS review criteria</a></li>
+<li><a href="https://power.larc.nasa.gov/docs/services/api/temporal/hourly/">NASA POWER</a></li>
+</ul>
+<footer>Version-specific academic material · RESCO Studio v2.0.4 · No industrial certification or peer-review claim.</footer></main></html>

@@ -1,0 +1,63 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>15 university laboratory exercises</title><style>*{box-sizing:border-box}body{margin:0;background:#eef3f1;color:#172e31;font-family:system-ui,"DejaVu Sans",Tahoma,sans-serif;line-height:1.75}main{max-width:980px;margin:32px auto;background:#fff;padding:44px 60px;border-top:8px solid #19755e;box-shadow:0 6px 26px #17372d18}header{border-bottom:1px solid #c5d6d1;padding-bottom:24px;margin-bottom:32px}.eyebrow{font-size:.82rem;letter-spacing:.08em;color:#19755e;font-weight:700}h1{font-size:2rem;line-height:1.35;color:#123e35}h2{border-top:1px solid #c8d8d1;padding-top:20px;margin-top:32px;color:#176450}h3{color:#234e56}a{color:#096450;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.92rem}th{background:#e2eee8;text-align:start}td,th{border-bottom:1px solid #d5e0dc;padding:8px;vertical-align:top}pre{white-space:pre-wrap;background:#eef3f1;padding:12px;direction:ltr;text-align:left}code{background:#eef3f1;padding:2px;unicode-bidi:isolate}blockquote{border-inline-start:4px solid #19755e;margin-inline:0;padding:8px 18px;background:#eff7f3}footer{margin-top:40px;border-top:1px solid #c8d8d1;color:#526960;font-size:.85rem}li{margin-block:5px}@media(max-width:700px){main{margin:0;padding:22px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0;box-shadow:none;border:0}h2,h3{break-after:avoid}tr{break-inside:avoid}a{text-decoration:none}header{break-after:avoid}}@media(max-width:700px){table{display:block;overflow-x:auto;max-width:100%}} </style><main><nav aria-label="Academy" style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap"><a href="../">Back to Academy</a><a href="../fa/">فارسی</a><a href="../../v2.0.4/">Launch software</a></nav><header><div class="eyebrow">RESCO STUDIO · ACADEMIC KIT · 2.0.4</div><h1>15 university laboratory exercises</h1><p>Amin Hosseini · 2026 · Teaching draft / نسخه آموزشی برای بازبینی</p><p><a href="https://doi.org/10.5281/zenodo.25009899">DOI 10.5281/zenodo.25009899</a></p></header><h2>Instructions</h2>
+<p>Work before opening the answer key. For material cases use Projects → Import file; for energy cases import the study JSON in Research Workbench. Select the specified mode, run and record status, objective, gap, audit and settings. Compare objectives with tolerance 0.001 model units; report all assumptions. Except the Canberra weather inputs, the cases are illustrative.</p>
+<h2>01. Facility location</h2>
+<p><a download href="../cases/benchmark.json"><code>../cases/benchmark.json</code></a> · <strong>Deterministic cost</strong></p>
+<p>Compare facilities A and B; report opening decisions, service and total cost.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>02. Biomass logistics</h2>
+<p><a download href="../cases/biomass.json"><code>../cases/biomass.json</code></a> · <strong>Deterministic cost</strong></p>
+<p>Trace feedstock through collection, conversion and market; explain transport versus capital/operating costs.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>03. Ethanol and coproducts</h2>
+<p><a download href="../cases/ethanol.json"><code>../cases/ethanol.json</code></a> · <strong>Deterministic cost</strong></p>
+<p>Find the coproduct disposal outlet and explain why it maintains mass balance.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>04. Sustainable aviation fuel</h2>
+<p><a download href="../cases/saf.json"><code>../cases/saf.json</code></a> · <strong>Deterministic cost</strong></p>
+<p>Identify oil and purchased hydrogen as explicit inputs; report installed capacity, service and model boundary.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>05. Capacity expansion</h2>
+<p><a download href="../cases/investment.json"><code>../cases/investment.json</code></a> · <strong>Deterministic cost</strong></p>
+<p>Identify when the additional module is installed; explain irreversibility.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>06. Expected-cost planning</h2>
+<p><a download href="../cases/uncertainty.json"><code>../cases/uncertainty.json</code></a> · <strong>Two-stage stochastic</strong></p>
+<p>Use supplied probabilities; compare shared design with independent decisions and explain EVPI.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>07. Worst-case design</h2>
+<p><a download href="../cases/uncertainty.json"><code>../cases/uncertainty.json</code></a> · <strong>Finite-scenario robust</strong></p>
+<p>Solve with shared investment and compare the objective with expected-cost mode.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>08. Information and adaptation</h2>
+<p><a download href="../cases/multistage.json"><code>../cases/multistage.json</code></a> · <strong>Multistage stochastic</strong></p>
+<p>Inspect Histories and explain which decisions must agree before branches separate.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>09. Budgeted uncertainty</h2>
+<p><a download href="../cases/budgeted.json"><code>../cases/budgeted.json</code></a> · <strong>Budgeted robust cost (default Γ=1)</strong></p>
+<p>Compare Γ=0 and Γ=1 and explain which exposures are protected.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>10. Solar plus storage</h2>
+<p><a download href="../cases/energy/solar-battery.json"><code>../cases/energy/solar-battery.json</code></a> · <strong>Energy solve</strong></p>
+<p>Explain why charging/discharging efficiency makes installed PV exceed 2 MW.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>11. Wind and line loss</h2>
+<p><a download href="../cases/energy/wind-line.json"><code>../cases/energy/wind-line.json</code></a> · <strong>Energy solve</strong></p>
+<p>Account for period duration, 0.5 availability and 10% line loss.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>12. Green hydrogen screening</h2>
+<p><a download href="../cases/energy/hydrogen.json"><code>../cases/energy/hydrogen.json</code></a> · <strong>Energy solve</strong></p>
+<p>Calculate production, electricity, transport losses and night demand.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>13. Ammonia synthesis</h2>
+<p><a download href="../cases/energy/ammonia.json"><code>../cases/energy/ammonia.json</code></a> · <strong>Energy solve</strong></p>
+<p>Inspect hydrogen, nitrogen and electricity coefficients and verify demand units.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>14. Historical weather case</h2>
+<p><a download href="../cases/energy/canberra.json"><code>../cases/energy/canberra.json</code></a> · <strong>Energy solve</strong></p>
+<p>Check 48 hourly records, 0.15 MWh per hour, then report capacity and cost; distinguish measured context from assumed economics.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<h2>15. Cost–GHG trade-off</h2>
+<p><a download href="../cases/pareto.json"><code>../cases/pareto.json</code></a> · <strong>Pareto sampling</strong></p>
+<p>Plot cost and GHG; identify both non-dominated anchors and discuss missing unsupported points.</p>
+<p>Deliver: input JSON, result JSON and one interpretation paragraph.</p>
+<footer>Version-specific academic material · RESCO Studio v2.0.4 · No industrial certification or peer-review claim.</footer></main></html>

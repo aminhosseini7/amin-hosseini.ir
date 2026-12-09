@@ -1,0 +1,20 @@
+PASS: scientific-regression
+PASS: analytical
+PASS: edge
+PASS: random
+PASS: engine-test
+PASS: ui-smoke
+PASS: worker-reliability
+PASS: offline-test
+PASS two failed engine chunks isolated; 137 retained
+PASS retry fetches only two missing files; 139/139 verified
+PASS corrupt cache entry rejected and replaced
+PASS worker plan/status, cached navigation and required asset reads with network blocked (VM shim)
+PASS: annual-weather
+PASS: published-examples
+PASS: data-hub
+PASS: gis
+PASS: risk-lab
+PASS: research-record
+PASS: local-wasm
+All 15 release-specific portable test groups passed; real browser and deployment are separate.

@@ -1,0 +1,160 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RESCO Studio | Research user guide</title><style>*{box-sizing:border-box}body{margin:0;background:#eef3f1;color:#172e31;font-family:system-ui,"DejaVu Sans",Tahoma,sans-serif;line-height:1.75}main{max-width:980px;margin:32px auto;background:#fff;padding:44px 60px;border-top:8px solid #19755e;box-shadow:0 6px 26px #17372d18}header{border-bottom:1px solid #c5d6d1;padding-bottom:24px;margin-bottom:32px}.eyebrow{font-size:.82rem;letter-spacing:.08em;color:#19755e;font-weight:700}h1{font-size:2rem;line-height:1.35;color:#123e35}h2{border-top:1px solid #c8d8d1;padding-top:20px;margin-top:32px;color:#176450}h3{color:#234e56}a{color:#096450;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.92rem}th{background:#e2eee8;text-align:start}td,th{border-bottom:1px solid #d5e0dc;padding:8px;vertical-align:top}pre{white-space:pre-wrap;background:#eef3f1;padding:12px;direction:ltr;text-align:left}code{background:#eef3f1;padding:2px;unicode-bidi:isolate}blockquote{border-inline-start:4px solid #19755e;margin-inline:0;padding:8px 18px;background:#eff7f3}footer{margin-top:40px;border-top:1px solid #c8d8d1;color:#526960;font-size:.85rem}li{margin-block:5px}@media(max-width:700px){main{margin:0;padding:22px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0;box-shadow:none;border:0}h2,h3{break-after:avoid}tr{break-inside:avoid}a{text-decoration:none}header{break-after:avoid}}@media(max-width:700px){table{display:block;overflow-x:auto;max-width:100%}} </style><main><nav aria-label="Academy" style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap"><a href="../">Back to Academy</a><a href="../fa/">فارسی</a><a href="../../v2.0.4/">Launch software</a></nav><header><div class="eyebrow">RESCO STUDIO · ACADEMIC KIT · 2.0.4</div><h1>RESCO Studio | Research user guide</h1><p>Amin Hosseini · 2026 · Teaching draft / نسخه آموزشی برای بازبینی</p><p><a href="https://doi.org/10.5281/zenodo.25009899">DOI 10.5281/zenodo.25009899</a></p></header><h2>1. Start here — the exact version</h2>
+<p>Open <a href="https://amin-hosseini.ir/tools/resco/v2.0.4/">RESCO Studio v2.0.4</a> online in a normal browser profile. Confirm the displayed release. The scientific archive is <a href="https://doi.org/10.5281/zenodo.25009899">Zenodo</a>; earlier experiments with 2.0.2 belong to its own DOI. Start with <code>cases/benchmark.json</code> (or Overview → Facility location). Select Run optimization. A correct run reports 260 CU, Facility A open, 80 units served and zero MIP gap. Record the solver status before interpreting costs.</p>
+<h2>2. The research workflow</h2>
+<ol>
+<li>Define the research question, system boundary, unit of each product, planning periods, currency/base year and source of every parameter.</li>
+<li>Create or import a project; use a copy when changing assumptions. Keep a baseline JSON plus source files.</li>
+<li>Validate input identifiers, references, capacity, demand and yields; run a deterministic case first.</li>
+<li>Review the audit, cost breakdown, flows, installed capacity and demand service. Export complete result JSON and exact LP model.</li>
+<li>Change only one input at a time for sensitivity, then move to scenarios, risk or environmental comparisons.</li>
+<li>Export a Research Report with the relevant inputs and provenance. Record release, solver, time/gap settings, scenario, and limitations; do not share confidential project data.</li>
+</ol>
+<h2>3. Offline operation and backups — updated for v2.0.4</h2>
+<p>In Documentation select <strong>Prepare / resume engine</strong>. Open Import, storage &amp; diagnostics and choose <strong>Save app for offline use</strong>. Keep the tab open; retry missing files without clearing storage. Wait for <code>Offline ready: all required files and engine chunks verified. (139/139)</code>. Request persistent storage (permission depends on browser). Save the project and export its JSON. Disconnect the network and press ordinary F5; do not use Ctrl+F5. Solve Facility Location, close the browser, reopen the exact version URL, and recover the saved project. The owner reported success in Edge on 9 December 2026. Other browsers/OSs have not all been tested. Cached files may be evicted; live data calls require a connection. Do not clear storage without backups.</p>
+<h2>4. Workspace map</h2>
+<table>
+<thead>
+<tr>
+  <th>Workspace</th>
+  <th>Main purpose</th>
+  <th>Evidence to save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Overview / Projects</td>
+  <td>Select examples, import and save</td>
+  <td>Input JSON</td>
+</tr>
+<tr>
+  <td>Network Designer</td>
+  <td>Edit schematic and geographic topology</td>
+  <td>Node and route inputs, distances</td>
+</tr>
+<tr>
+  <td>Data Manager</td>
+  <td>Enter typed tables and sources</td>
+  <td>JSON and source register</td>
+</tr>
+<tr>
+  <td>Optimization Studio</td>
+  <td>Objective, mode, gap and time limit</td>
+  <td>Settings, LP</td>
+</tr>
+<tr>
+  <td>Results / Scenarios &amp; Pareto</td>
+  <td>Audit decisions and trade-offs</td>
+  <td>Result JSON and detailed exports</td>
+</tr>
+<tr>
+  <td>Economic Analysis</td>
+  <td>Enter annual cash flows independently</td>
+  <td>Cash-flow inputs and results</td>
+</tr>
+<tr>
+  <td>Risk Lab</td>
+  <td>Seeded uncertainty experiments</td>
+  <td>Draws, statuses, results</td>
+</tr>
+<tr>
+  <td>Research Workbench</td>
+  <td>Chronological energy, environmental screening, data hub</td>
+  <td>Study JSON, registry, LP</td>
+</tr>
+<tr>
+  <td>Research Report</td>
+  <td>Collect separately scoped studies</td>
+  <td>Record JSON, digest, HTML</td>
+</tr>
+<tr>
+  <td>Documentation</td>
+  <td>Engine setup, offline storage, diagnostics</td>
+  <td>Diagnostics JSON</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Detailed material-network instructions</h2>
+<h2>Build a project</h2>
+<ol>
+<li>Open <strong>Projects → New project</strong> and enter a name, currency, price base year and dataset source. For emissions or energy studies, define the boundary and a functional product if you need intensity.</li>
+<li>In <strong>Data Manager</strong>, enter <strong>Periods</strong> in planning order and add <strong>Products</strong>. Define each quantity unit and kg per unit where appropriate. For example, one tonne has a mass conversion equal to 1,000 kg per tonne.</li>
+<li>Add <strong>Nodes</strong> with both coordinates when available. Configure existing or candidate <strong>Facilities</strong> at those IDs. Facility construction is a one-time cost and fixed operating cost recurs when open.</li>
+<li>Add <strong>Technologies</strong> at processing nodes. Enter maximum activity per period, the activity unit, any technology installation cost, capacity modules and operating factors. In <strong>Conversion recipes</strong>, enter a positive coefficient for each input and output. Each coefficient is product units per activity unit.</li>
+<li>Add mode-specific <strong>Routes</strong> by product and enter capacity, losses and operating factors. Enter road or other transport distance when known. Distance can use manually entered values, an imported measured road matrix, projected planar coordinates in km, or WGS84 great-circle distance.</li>
+<li>Add <strong>Supply</strong> and <strong>Demand</strong> by node, product and period. Enter <strong>Storage</strong> for carryover and <strong>Disposal</strong> for bounded waste outlets. If a coproduct has production, provide demand, stock capacity, a consuming process or a disposal outlet.</li>
+<li>Use <strong>Validate</strong>. Resolve duplicate IDs, invalid references, mis-scaled factors and recipe errors. Use <strong>Parameter sources</strong> to record assumptions, units, year and range by field.</li>
+</ol>
+<p>In <strong>Network Designer</strong>, add and edit nodes or routes, select elements for details, and filter by product, period, scenario and node type. Routes with dispatch are thicker and have a solid green line after a run. The network uses supplied coordinates when available and a schematic otherwise.</p>
+<h2>Spreadsheet and file exchange</h2>
+<p><strong>Projects → Import file</strong> accepts an exported RESCO JSON or the Excel template. The template opens with the known-answer teaching benchmark. Its <strong>Guide</strong> and <strong>Dictionary</strong> describe workbook fields. For your own study, replace sample rows, set the classification to <strong>User data</strong>, and keep the sheet names and first-row field keys. Enter plain values, with sheet keys and IDs as text. The project/schema version appears in the Project sheet. The app accepts decimal points, genuine numbers and boolean values. Paste spreadsheet formula results as values for import.</p>
+<p>Use <strong>Import CSV</strong> on a data table to replace that table after verification and confirmation. Use comma delimiters, double quotes for escaped text, and exact field-key headers. <strong>Export CSV</strong> supplies the proper headers. JSON is the most complete backup. Excel exports include typed, plain-value sheets. The maximum imported file is 8 MiB.</p>
+<p><strong>Save project</strong> writes to this site’s local browser database. Use <strong>Projects</strong> to reopen, copy or delete saved projects. A new deployment path or browser profile gets a separate workspace. Keep a JSON backup for portability and restoration after clearing browser data.</p>
+<h2>Optimization modes</h2>
+<table>
+<thead>
+<tr>
+  <th>Mode</th>
+  <th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Deterministic</td>
+  <td>Solve base data or one selected input scenario. Choose the objective.</td>
+</tr>
+<tr>
+  <td>Independent scenario comparison</td>
+  <td>Re-optimize the base and each case independently. Read the cost, emissions and status in <strong>Scenarios &amp; Pareto</strong>.</td>
+</tr>
+<tr>
+  <td>Two-stage stochastic</td>
+  <td>Use shared facility and capacity choices with scenario-specific operations. Probabilities must sum to one. For audited cost studies, optionally compute EVPI and VSS.</td>
+</tr>
+<tr>
+  <td>Multistage stochastic</td>
+  <td>Supply one Histories row for every scenario and period. Decisions and effective data are shared within each information node.</td>
+</tr>
+<tr>
+  <td>Budgeted robust cost</td>
+  <td>Set positive upward costDeviation values on supplies and routes. Set Γ, or turn on Full box.</td>
+</tr>
+<tr>
+  <td>One-at-a-time sensitivity</td>
+  <td>Sweep one demand, supply, dispatch-cost or carbon-price input with explicit multipliers.</td>
+</tr>
+<tr>
+  <td>Lexicographic cost and GHG</td>
+  <td>Minimize the primary axis, constrain its attained value within tolerance and minimize the secondary axis.</td>
+</tr>
+<tr>
+  <td>Finite-scenario robust</td>
+  <td>Minimize worst-case modeled cost with shared investment. Define the scenarios that the design should withstand.</td>
+</tr>
+<tr>
+  <td>Cost–GHG Pareto sampling</td>
+  <td>Add an inventory boundary, choose the number of grid points or optional ε endpoints, and read the audited points and rejected attempts.</td>
+</tr>
+<tr>
+  <td>Normalized weighted cost–GHG</td>
+  <td>In deterministic mode choose the weighted objective, with cost weight from 0 to 1. The other weight is its complement.</td>
+</tr>
+</tbody>
+</table>
+<p>Create named rows in <strong>Scenarios</strong>. In <strong>Scenario overrides</strong>, specify a target table, record ID, field and replacement value. Examples include <code>supplies/S1/limit</code>, <code>demands/D1/quantity</code>, <code>technologies/TA/cost</code> and <code>facilities/A/availability</code>. <strong>Project</strong> is the case-sensitive record ID for <code>settings/carbonPrice</code>. For data already tied to a period, leave the override period scope blank. See the technical reference for allowed fields.</p>
+<p>Keep the default hard demand where requirements are fixed. With <strong>Allow demand shortfall</strong>, use an explicit penalty or a service objective to express the cost or priority of unmet demand. Use the relative gap as a fraction, for example 0.01 for 1%. The time limit is shared by model passes. <strong>Cancel</strong> stops the dedicated worker. Save the project independently of a solver run.</p>
+<h2>Review and export</h2>
+<p>Check the run status before interpreting the results. <strong>Optimal within solver tolerances</strong> requires a verified feasible vector and a closed gap within numerical precision in MIP runs. <strong>Feasible within requested MIP gap</strong> includes a native gap-based stop with residual uncertainty. <strong>Feasible incumbent</strong> indicates an audited solution with optimality unproven. Compare the time limit, reported gap and bound if present. Inspect facility, expansion, inventory, demand and route output. In shared designs the scenario selector displays audited recourse for each trajectory.</p>
+<p>Use <strong>JSON</strong> for a complete analysis record, <strong>Excel</strong> for the summary and detail sheets, <strong>CSV</strong> for operations, <strong>Print report</strong> for a local HTML report, or <strong>Model LP</strong> for the exact selected pass. Open the HTML report in a browser and use its print dialog to save PDF. Comparison summaries and Pareto points appear in <strong>Scenarios &amp; Pareto</strong>. A single selected pass has a full operations dashboard and LP export.</p>
+<h2>Economic analysis</h2>
+<p>In <strong>Project settings</strong> specify the cost year, price basis and a decimal discount rate. Define the financial output product and choose a levelized indicator when justified by its quantity unit. In <strong>Cash flows</strong>, enter a complete schedule from year zero through the final year. Enter annual cost, revenue, tax, credits, net working-capital movements and saleable quantities. Use either total OPEX or separated fixed and variable OPEX on any one row. Set financing and reinvestment rates for MIRR if they differ from the discount rate. Then open <strong>Economic Analysis → Calculate</strong>. The module reads the entered schedule independently of the optimized planning periods. Add the applicable tax, inflation and credit assumptions to the project alongside the data.</p>
+<h2>Research Workbench</h2>
+<p>Open <strong>Research Workbench</strong> to run a separate chronological energy case or environmental screening inventory. The energy editor accepts the included JSON format and supports solar availability or irradiance, wind availability or speeds and a curve, conversion capacity, transfer and fixed per-period demand. Electricity flows are MWh and mass flows are kg. Use finite power and mass flow rates, hours for period duration, and well-defined opening and terminal stock. Check the original unit cost and data source assumptions. Choose <strong>Results JSON</strong> for the complete output or <strong>Model LP</strong> for the instantiated model. Save study inputs separately with <strong>Download study JSON</strong>.</p>
+<p>In <strong>Environmental screening</strong>, choose a system boundary, functional quantity, GWP factors and horizon, allocation and activity data. The workbook example uses synthetic factors and records the GWP source. The workflow provides an inventory calculation for screening. Returns include totals, intensity, renewable share and attributed activity stages.</p>
+<p>Use the <strong>فارسی</strong> or <strong>English</strong> switch. Most application controls and primary result labels are translated. Input identifiers, original example descriptions and some technical diagnostics retain their source language. Use the template Dictionary for interchange keys.</p>
+<h2>6. Geographic editor and data provenance</h2>
+<p>Choose Geographic map under Network Designer. Place/drag is a draft; Apply coordinates commits changes. WGS84 great-circle distance is not a road route. Import measured distances as <code>routeId,distanceKm</code>; review overrides after moving nodes. In Research Workbench → Data Hub select a provider and fetch explicitly; inspect response, date, missing values and units. Export registry JSON. World Bank indicators are national context, not plant demand. Open-Meteo terrain data are not engineering surveys. Do not silently substitute missing values with zero. ATB/EFDB records are manual reference entries, not automatic live cost feeds.</p>
+<h2>7. Risk Lab and Research Report</h2>
+<p>Risk Lab studies base data (not scenario overrides). Use fixed seed and 1–200 network samples; record the uniform ranges and optional route outage. Fixed design retains nominal investment, adaptive design reoptimizes with perfect information. Compare matched draws, report infeasible/timeout counts and only interpret cost statistics conditional on audited optima. Financial risk draws use a separate simplified discounted cash-flow model. Export inputs and results before closing. In Research Report, missing results are missing, not zero. Separate material, energy, environmental and financial results are not a coupled model. SHA-256 checks serialization integrity, not truth or authenticity.</p>
+<h2>8. Troubleshooting and study quality</h2>
+<p>If infeasible, inspect demand, supply, routes, conversion yields, period capacity, storage and caps; isolate scenarios. Do not treat a feasible incumbent as proven optimal. An LP may show no MIP gap. For a stalled offline download, retain verified files, reconnect, retry and save diagnostics. Use original data and code license terms; do not include private data in a public repo. For research publication, compare against an independently formulated oracle, not simply another solver on the same matrix. See the course and validation folder.</p>
+<footer>Version-specific academic material · RESCO Studio v2.0.4 · No industrial certification or peer-review claim.</footer></main></html>

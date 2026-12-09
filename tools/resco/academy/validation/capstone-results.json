@@ -1,0 +1,44 @@
+[
+  {
+    "demand": 30,
+    "status": "optimal",
+    "objective": 150,
+    "analytic": 150,
+    "design": "B"
+  },
+  {
+    "demand": 40,
+    "status": "optimal",
+    "objective": 180,
+    "analytic": 180,
+    "design": "A or B (tie)"
+  },
+  {
+    "demand": 60,
+    "status": "optimal",
+    "objective": 220,
+    "analytic": 220,
+    "design": "A"
+  },
+  {
+    "demand": 80,
+    "status": "optimal",
+    "objective": 260,
+    "analytic": 260,
+    "design": "A"
+  },
+  {
+    "demand": 100,
+    "status": "optimal",
+    "objective": 300,
+    "analytic": 300,
+    "design": "A"
+  },
+  {
+    "demand": 110,
+    "status": "infeasible",
+    "objective": null,
+    "analytic": null,
+    "design": "infeasible"
+  }
+]

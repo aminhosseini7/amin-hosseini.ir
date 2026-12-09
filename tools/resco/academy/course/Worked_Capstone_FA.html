@@ -1,0 +1,48 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>پروژه نهایی حل‌شده: حساسیت تقاضا</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:#eef3f1;color:#172e31;font-family:system-ui,"DejaVu Sans",Tahoma,sans-serif;line-height:1.75}main{max-width:980px;margin:32px auto;background:#fff;padding:44px 60px;border-top:8px solid #19755e;box-shadow:0 6px 26px #17372d18}header{border-bottom:1px solid #c5d6d1;padding-bottom:24px;margin-bottom:32px}.eyebrow{font-size:.82rem;letter-spacing:.08em;color:#19755e;font-weight:700}h1{font-size:2rem;line-height:1.35;color:#123e35}h2{border-top:1px solid #c8d8d1;padding-top:20px;margin-top:32px;color:#176450}h3{color:#234e56}a{color:#096450;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.92rem}th{background:#e2eee8;text-align:start}td,th{border-bottom:1px solid #d5e0dc;padding:8px;vertical-align:top}pre{white-space:pre-wrap;background:#eef3f1;padding:12px;direction:ltr;text-align:left}code{background:#eef3f1;padding:2px;unicode-bidi:isolate}blockquote{border-inline-start:4px solid #19755e;margin-inline:0;padding:8px 18px;background:#eff7f3}footer{margin-top:40px;border-top:1px solid #c8d8d1;color:#526960;font-size:.85rem}li{margin-block:5px}@media(max-width:700px){main{margin:0;padding:22px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0;box-shadow:none;border:0}h2,h3{break-after:avoid}tr{break-inside:avoid}a{text-decoration:none}header{break-after:avoid}}@media(max-width:700px){table{display:block;overflow-x:auto;max-width:100%}} </style><main><nav aria-label="Academy" style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap"><a href="../fa/">بازگشت به آکادمی</a><a href="../">English</a><a href="../../v2.0.4/">اجرای نرم‌افزار</a></nav><header><div class="eyebrow">RESCO STUDIO · 2.0.4</div><h1>پروژه نهایی حل‌شده: حساسیت تقاضا</h1><p>DOI 10.5281/zenodo.25009899</p></header><h2>پرسش پژوهشی</h2>
+<p>در چه سطح تقاضا انتخاب تسهیل از B به A تغییر می‌کند و چه زمانی شبکه ناممکن می‌شود؟ نمونه <code>benchmark.json</code> را وارد و برای هر مقدار تقاضا یک نسخه جداگانه ذخیره کنید. فقط quantity در ردیف D1 را تغییر دهید. عرضه ۱۰۰ واحد و ظرفیت هر فناوری ۱۰۰ واحد است. تقاضا سخت، تابع هدف هزینه و ضرایب دیگر ثابت بمانند.</p>
+<h2>محاسبه مستقل</h2>
+<p>هزینه A برابر 100+2D و هزینه B برابر 60+3D است. در D=40 دو هزینه مساوی‌اند؛ زیر ۴۰، B کم‌هزینه‌تر و بالای ۴۰، A کم‌هزینه‌تر است. ساخت هر دو به علت هزینه ثابت مثبت و امکان تأمین از یک تسهیل، بهینه نیست. بیش از ۱۰۰ واحد، عرضه کل ناکافی است. نتایج زیر در همین مرحله با موتور واقعی ۲٫۰٫۴ به دست آمده‌اند.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:right">تقاضا</th>
+  <th style="text-align:right">هزینه بهینه (CU)</th>
+  <th>وضعیت / تصمیم تحلیلی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">30</td>
+  <td style="text-align:right">150</td>
+  <td>بهینه؛ B</td>
+</tr>
+<tr>
+  <td style="text-align:right">40</td>
+  <td style="text-align:right">180</td>
+  <td>بهینه؛ تساوی A و B</td>
+</tr>
+<tr>
+  <td style="text-align:right">60</td>
+  <td style="text-align:right">220</td>
+  <td>بهینه؛ A</td>
+</tr>
+<tr>
+  <td style="text-align:right">80</td>
+  <td style="text-align:right">260</td>
+  <td>بهینه؛ A</td>
+</tr>
+<tr>
+  <td style="text-align:right">100</td>
+  <td style="text-align:right">300</td>
+  <td>بهینه؛ A</td>
+</tr>
+<tr>
+  <td style="text-align:right">110</td>
+  <td style="text-align:right">—</td>
+  <td>ناممکن</td>
+</tr>
+</tbody>
+</table>
+<h2>نتیجه و تحویل</h2>
+<p>تساوی به معنی ضرورت انتخاب یک طرح خاص نیست. جواب ناممکن را صفر هزینه فرض نکنید. برای هر حالت ورودی، خروجی، LP و وضعیت ممیزی را ذخیره کنید. این مدل فرضی است؛ نتیجه برای کارخانه واقعی تعمیم‌پذیر نیست. برای بازتولید از <code>validation/run_capstone.mjs</code> با مسیر src نسخه ۲٫۰٫۴ استفاده کنید؛ JSON واقعی در <code>validation/capstone-results.json</code> قرار دارد.</p>
+</main></html>
