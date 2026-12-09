@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 2,
+  "settings": {
+    "name": "Budgeted transport cost",
+    "description": "Positive upward unit-cost deviations apply on the two routes through facility A.",
+    "datasetKind": "Synthetic",
+    "source": "RESCO Studio illustrative dataset. All network, financial and impact inputs are synthetic.",
+    "currency": "CU",
+    "costYear": 2025,
+    "impactBoundary": "Modeled procurement, dispatch, conversion, stock holding and disposal. Excludes embodied capital and downstream product use.",
+    "functionalProduct": "fuel",
+    "budget": null,
+    "emissionCap": null,
+    "energyCap": null,
+    "carbonPrice": 0,
+    "discountRate": null,
+    "valuationBasis": "Real",
+    "inflation": null,
+    "financeMetric": "None",
+    "financeProduct": null,
+    "financeRate": null,
+    "reinvestmentRate": null
+  },
+  "periods": [
+    {
+      "id": "P1",
+      "name": "Period 1",
+      "budget": null,
+      "emissionCap": null,
+      "energyCap": null
+    }
+  ],
+  "products": [
+    {
+      "id": "feed",
+      "name": "Feedstock",
+      "unit": "unit",
+      "massKg": null
+    },
+    {
+      "id": "fuel",
+      "name": "Product",
+      "unit": "unit",
+      "massKg": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "S",
+      "name": "Supplier",
+      "kind": "Supplier",
+      "lat": 39.8,
+      "lon": -99.6,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "A",
+      "name": "Facility A",
+      "kind": "Process",
+      "lat": 40.15,
+      "lon": -98.8,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "B",
+      "name": "Facility B",
+      "kind": "Process",
+      "lat": 39.5,
+      "lon": -98.8,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "M",
+      "name": "Customer",
+      "kind": "Market",
+      "lat": 39.8,
+      "lon": -98,
+      "xKm": null,
+      "yKm": null
+    }
+  ],
+  "facilities": [
+    {
+      "id": "A",
+      "existing": false,
+      "buildCost": 100,
+      "fixedCost": 0,
+      "availability": 1
+    },
+    {
+      "id": "B",
+      "existing": false,
+      "buildCost": 60,
+      "fixedCost": 0,
+      "availability": 1
+    }
+  ],
+  "technologies": [
+    {
+      "id": "TA",
+      "node": "A",
+      "name": "Process A",
+      "activityUnit": "activity",
+      "capacity": 100,
+      "optional": false,
+      "installCost": 0,
+      "expansionSize": 0,
+      "maxExpansion": 0,
+      "expansionCost": 0,
+      "minUtil": 0,
+      "cost": 2,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    },
+    {
+      "id": "TB",
+      "node": "B",
+      "name": "Process B",
+      "activityUnit": "activity",
+      "capacity": 100,
+      "optional": false,
+      "installCost": 0,
+      "expansionSize": 0,
+      "maxExpansion": 0,
+      "expansionCost": 0,
+      "minUtil": 0,
+      "cost": 3,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    }
+  ],
+  "recipes": [
+    {
+      "id": "TA_in_feed",
+      "technology": "TA",
+      "product": "feed",
+      "side": "Input",
+      "quantity": 1
+    },
+    {
+      "id": "TA_out_fuel",
+      "technology": "TA",
+      "product": "fuel",
+      "side": "Output",
+      "quantity": 1
+    },
+    {
+      "id": "TB_in_feed",
+      "technology": "TB",
+      "product": "feed",
+      "side": "Input",
+      "quantity": 1
+    },
+    {
+      "id": "TB_out_fuel",
+      "technology": "TB",
+      "product": "fuel",
+      "side": "Output",
+      "quantity": 1
+    }
+  ],
+  "routes": [
+    {
+      "id": "SA",
+      "from": "S",
+      "to": "A",
+      "product": "feed",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 100,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 2,
+      "costPerKm": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "SB",
+      "from": "S",
+      "to": "B",
+      "product": "feed",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 100,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "AM",
+      "from": "A",
+      "to": "M",
+      "product": "fuel",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 100,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 1,
+      "costPerKm": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "BM",
+      "from": "B",
+      "to": "M",
+      "product": "fuel",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 100,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    }
+  ],
+  "supplies": [
+    {
+      "id": "S1",
+      "node": "S",
+      "product": "feed",
+      "period": "P1",
+      "limit": 100,
+      "cost": 0,
+      "costDeviation": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    }
+  ],
+  "demands": [
+    {
+      "id": "D1",
+      "node": "M",
+      "product": "fuel",
+      "period": "P1",
+      "quantity": 80,
+      "price": 0,
+      "penalty": 0,
+      "priority": 1
+    }
+  ],
+  "storage": [],
+  "disposals": [],
+  "scenarios": [],
+  "histories": [],
+  "overrides": [],
+  "provenance": [],
+  "cashFlows": []
+}

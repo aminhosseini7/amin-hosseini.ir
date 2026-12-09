@@ -1,0 +1,5 @@
+"id","from","to","product","mode","enabled","capacity","distance","distanceBasis","loss","cost","costDeviation","costPerKm","emissions","energy","renewable","water","emissionsPerKm","energyPerKm","renewablePerKm"
+"SA","S","A","feed","Road","true","100","","Geographic","0","0","0","0","0","0","0","0","0","0","0"
+"SB","S","B","feed","Road","true","100","","Geographic","0","0","0","0","0","0","0","0","0","0","0"
+"AM","A","M","fuel","Road","true","100","","Geographic","0","0","0","0","0","0","0","0","0","0","0"
+"BM","B","M","fuel","Road","true","100","","Geographic","0","0","0","0","0","0","0","0","0","0","0"

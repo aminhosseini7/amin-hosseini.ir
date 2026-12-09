@@ -1,0 +1,56 @@
+{
+  "format": "resco-energy-1",
+  "currency": "CU",
+  "classification": "Synthetic",
+  "name": "Solar and battery",
+  "source": "Synthetic two-hour storage calculation, including round-trip losses.",
+  "periods": [
+    {
+      "id": "Day",
+      "hours": 1
+    },
+    {
+      "id": "Night",
+      "hours": 1
+    }
+  ],
+  "buses": [
+    {
+      "id": "Bus",
+      "electricity": [
+        1,
+        1
+      ],
+      "landHa": 10
+    }
+  ],
+  "generators": [
+    {
+      "id": "Solar",
+      "bus": "Bus",
+      "kind": "solar",
+      "irradiance": [
+        1000,
+        0
+      ],
+      "performanceRatio": 1,
+      "maxNew": 4,
+      "capex": 100,
+      "haPerMW": 2
+    }
+  ],
+  "stores": [
+    {
+      "id": "Battery",
+      "bus": "Bus",
+      "carrier": "electricity",
+      "existing": 2,
+      "chargeRate": 2,
+      "dischargeRate": 2,
+      "etaIn": 0.9,
+      "etaOut": 0.9,
+      "initial": 0,
+      "terminal": 0
+    }
+  ]
+}

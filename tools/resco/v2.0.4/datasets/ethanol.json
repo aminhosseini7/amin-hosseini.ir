@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 2,
+  "settings": {
+    "name": "Bioethanol and coproduct",
+    "description": "Convert dry biomass into bioethanol and a recoverable solid coproduct using illustrative yields.",
+    "datasetKind": "Synthetic",
+    "source": "RESCO Studio illustrative dataset. All network, financial and impact inputs are synthetic.",
+    "currency": "USD",
+    "costYear": 2025,
+    "impactBoundary": "Modeled procurement, dispatch, conversion, stock holding and disposal. Excludes embodied capital and downstream product use.",
+    "functionalProduct": "ethanol",
+    "budget": null,
+    "emissionCap": null,
+    "energyCap": null,
+    "carbonPrice": 0,
+    "discountRate": null,
+    "valuationBasis": "Real",
+    "inflation": null,
+    "financeMetric": "None",
+    "financeProduct": null,
+    "financeRate": null,
+    "reinvestmentRate": null
+  },
+  "periods": [
+    {
+      "id": "P1",
+      "name": "Period 1",
+      "budget": null,
+      "emissionCap": null,
+      "energyCap": null
+    }
+  ],
+  "products": [
+    {
+      "id": "corn",
+      "name": "Biomass feed",
+      "unit": "t dry",
+      "massKg": 1000
+    },
+    {
+      "id": "ethanol",
+      "name": "Ethanol",
+      "unit": "L",
+      "massKg": 0.79
+    },
+    {
+      "id": "solid",
+      "name": "Solid coproduct",
+      "unit": "t",
+      "massKg": 1000
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Farm",
+      "name": "Feed collection",
+      "kind": "Supplier",
+      "lat": 41.4,
+      "lon": -98.7,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "Ref",
+      "name": "Biorefinery",
+      "kind": "Process",
+      "lat": 41.05,
+      "lon": -97.77,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "Blend",
+      "name": "Blending terminal",
+      "kind": "Terminal",
+      "lat": 40.72,
+      "lon": -96.72,
+      "xKm": null,
+      "yKm": null
+    },
+    {
+      "id": "Barn",
+      "name": "Coproduct customer",
+      "kind": "Market",
+      "lat": 41.45,
+      "lon": -97.1,
+      "xKm": null,
+      "yKm": null
+    }
+  ],
+  "facilities": [
+    {
+      "id": "Ref",
+      "existing": true,
+      "buildCost": 0,
+      "fixedCost": 1000,
+      "availability": 1
+    }
+  ],
+  "technologies": [
+    {
+      "id": "Ferment",
+      "node": "Ref",
+      "name": "Fermentation and separation",
+      "activityUnit": "t biomass input",
+      "capacity": 500,
+      "optional": false,
+      "installCost": 0,
+      "expansionSize": 0,
+      "maxExpansion": 0,
+      "expansionCost": 0,
+      "minUtil": 0,
+      "cost": 55,
+      "emissions": 160,
+      "energy": 710,
+      "renewable": 200,
+      "water": 2
+    }
+  ],
+  "recipes": [
+    {
+      "id": "Ferment_in_corn",
+      "technology": "Ferment",
+      "product": "corn",
+      "side": "Input",
+      "quantity": 1
+    },
+    {
+      "id": "Ferment_out_ethanol",
+      "technology": "Ferment",
+      "product": "ethanol",
+      "side": "Output",
+      "quantity": 350
+    },
+    {
+      "id": "Ferment_out_solid",
+      "technology": "Ferment",
+      "product": "solid",
+      "side": "Output",
+      "quantity": 0.4
+    }
+  ],
+  "routes": [
+    {
+      "id": "Feedstock",
+      "from": "Farm",
+      "to": "Ref",
+      "product": "corn",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 500,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.08,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "Ethanol",
+      "from": "Ref",
+      "to": "Blend",
+      "product": "ethanol",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 160000,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.00009,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    },
+    {
+      "id": "Coproduct",
+      "from": "Ref",
+      "to": "Barn",
+      "product": "solid",
+      "mode": "Road",
+      "enabled": true,
+      "capacity": 200,
+      "distance": null,
+      "distanceBasis": "Geographic",
+      "loss": 0,
+      "cost": 0,
+      "costDeviation": 0,
+      "costPerKm": 0.06,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0,
+      "emissionsPerKm": 0,
+      "energyPerKm": 0,
+      "renewablePerKm": 0
+    }
+  ],
+  "supplies": [
+    {
+      "id": "Corn",
+      "node": "Farm",
+      "product": "corn",
+      "period": "P1",
+      "limit": 500,
+      "cost": 80,
+      "costDeviation": 0,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    }
+  ],
+  "demands": [
+    {
+      "id": "Fuel",
+      "node": "Blend",
+      "product": "ethanol",
+      "period": "P1",
+      "quantity": 105000,
+      "price": 0.65,
+      "penalty": 0,
+      "priority": 1
+    },
+    {
+      "id": "Feed",
+      "node": "Barn",
+      "product": "solid",
+      "period": "P1",
+      "quantity": 118,
+      "price": 48,
+      "penalty": 0,
+      "priority": 1
+    }
+  ],
+  "storage": [],
+  "disposals": [
+    {
+      "id": "Waste",
+      "node": "Ref",
+      "product": "solid",
+      "period": "P1",
+      "limit": 25,
+      "cost": 15,
+      "emissions": 0,
+      "energy": 0,
+      "renewable": 0,
+      "water": 0
+    }
+  ],
+  "scenarios": [],
+  "histories": [],
+  "overrides": [],
+  "provenance": [],
+  "cashFlows": []
+}

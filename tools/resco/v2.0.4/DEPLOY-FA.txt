@@ -1,0 +1,6 @@
+RESCO Studio 2.0.4 — نسخه آزمایشی اصلاح دانلود آفلاین
+مسیر: https://amin-hosseini.ir/tools/resco/v2.0.4/
+فقط پوشه tools را با مخزن سایت ادغام کنید؛ نسخه‌های قبلی و داده مرورگر را پاک نکنید.
+Documentation > Import, storage & diagnostics > Save app for offline use
+پس از پیام Offline ready (139/139)، آزمون F5 و حل آفلاین را انجام دهید. در صورت خطا، Diagnostics JSON را ارسال کنید.
+آزمون مرورگر واقعی و استقرار آنلاین هنوز تأیید نشده است.
