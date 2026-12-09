@@ -14,71 +14,139 @@ const FILES={
   },
   "datasets/benchmark-csv/CashFlows.csv": {
     "bytes": 127,
-    "sha256": "ced6769c840a3de88d93331e4480bcef61add2424cc249d1966a4f398ccc29db"
+    "sha256": "ced6769c840a3de88d93331e4480bcef61add2424cc249d1966a4f398ccc29db",
+    "lf": {
+      "bytes": 126,
+      "sha256": "3c972995828f3f1ea9a33093f1e645f82640fdebafbf48f102592c9bb538e1e9"
+    }
   },
   "datasets/benchmark-csv/Demand.csv": {
     "bytes": 111,
-    "sha256": "4f8762da66e38b5a49007432c6679566b97304700ed3c494e848b25fd7f0c1c8"
+    "sha256": "4f8762da66e38b5a49007432c6679566b97304700ed3c494e848b25fd7f0c1c8",
+    "lf": {
+      "bytes": 109,
+      "sha256": "39c77bfec438cc642bfa169e109434eeb9b1b30ce59019e80f75ce83c3e9f195"
+    }
   },
   "datasets/benchmark-csv/Disposal.csv": {
     "bytes": 88,
-    "sha256": "ef202ccc3c8b7a931a12cd3e607a6146fef8b81527a2cb9378cb91fdb97b8c9c"
+    "sha256": "ef202ccc3c8b7a931a12cd3e607a6146fef8b81527a2cb9378cb91fdb97b8c9c",
+    "lf": {
+      "bytes": 87,
+      "sha256": "4c4bc015b30ee4ced6afc1b9134c74e635c70f81691701c983de5357918b719b"
+    }
   },
   "datasets/benchmark-csv/Facilities.csv": {
     "bytes": 109,
-    "sha256": "a91425984f9224216a28700fc2fca2de1b4f5d06171270b91d8a4b795bbd9306"
+    "sha256": "a91425984f9224216a28700fc2fca2de1b4f5d06171270b91d8a4b795bbd9306",
+    "lf": {
+      "bytes": 106,
+      "sha256": "7671917fece158da6bdec3b72443766fe0260a0935b6afec4bd9417adb05c8fd"
+    }
   },
   "datasets/benchmark-csv/Histories.csv": {
     "bytes": 36,
-    "sha256": "33438a015e3030eeb1f03266afc6cfb724cebb9a5596885cd26cc5be506ff39b"
+    "sha256": "33438a015e3030eeb1f03266afc6cfb724cebb9a5596885cd26cc5be506ff39b",
+    "lf": {
+      "bytes": 35,
+      "sha256": "410c986a377e79d84c635364ac78178e407deb05236f38eced25192901e1b7ec"
+    }
   },
   "datasets/benchmark-csv/Nodes.csv": {
     "bytes": 235,
-    "sha256": "31c0075d3e12bd3e8bc0e239122ba238330ae028a715cb88b502c6101b755b7e"
+    "sha256": "31c0075d3e12bd3e8bc0e239122ba238330ae028a715cb88b502c6101b755b7e",
+    "lf": {
+      "bytes": 230,
+      "sha256": "7e0903342a4551d213fabe9911ccaf1e594b5928ae69a48b47f23ec9b96e381d"
+    }
   },
   "datasets/benchmark-csv/Overrides.csv": {
     "bytes": 59,
-    "sha256": "e95299db0270e957eb8c5a6c32aadf39626ffe6e62b476e61947f3f69f4fac8c"
+    "sha256": "e95299db0270e957eb8c5a6c32aadf39626ffe6e62b476e61947f3f69f4fac8c",
+    "lf": {
+      "bytes": 58,
+      "sha256": "fdcbfa1bb2a239eaa5e4a0bc633768211218d5f5acaf5ebd1515a406cc1d7571"
+    }
   },
   "datasets/benchmark-csv/Periods.csv": {
     "bytes": 74,
-    "sha256": "f2fb4b0d8fd21232fe61d969d3484d6caf1b83adc0670fc19f88afb259ea47e0"
+    "sha256": "f2fb4b0d8fd21232fe61d969d3484d6caf1b83adc0670fc19f88afb259ea47e0",
+    "lf": {
+      "bytes": 72,
+      "sha256": "02b5e890cf05f58a47b1389dce6ef31baf511ee07bf5679ff7825ea5b04e971f"
+    }
   },
   "datasets/benchmark-csv/Products.csv": {
     "bytes": 87,
-    "sha256": "cd533fd4e8f4858cefcd0864369d64270f9e104cd1ead605637988b46d506b08"
+    "sha256": "cd533fd4e8f4858cefcd0864369d64270f9e104cd1ead605637988b46d506b08",
+    "lf": {
+      "bytes": 84,
+      "sha256": "fc3d939c5f42fd11e83d3fc560d86522a2ff078189dffe71138092f664d544de"
+    }
   },
   "datasets/benchmark-csv/Project.csv": {
     "bytes": 724,
-    "sha256": "05271d882d180069f91ba7c9370b170b7227ea69ef4622222b11bb69a027a41b"
+    "sha256": "05271d882d180069f91ba7c9370b170b7227ea69ef4622222b11bb69a027a41b",
+    "lf": {
+      "bytes": 703,
+      "sha256": "fa2efcc2c3b23e11decc61f4caada24845e4f16d53517a154b82a504afbc337b"
+    }
   },
   "datasets/benchmark-csv/Recipes.csv": {
     "bytes": 203,
-    "sha256": "32fe04cc298784bf7d79508a3c0a749a910ab0f95d35f3468cf47c46e2d144f9"
+    "sha256": "32fe04cc298784bf7d79508a3c0a749a910ab0f95d35f3468cf47c46e2d144f9",
+    "lf": {
+      "bytes": 198,
+      "sha256": "80fbea63085f14f0bbc4028cbc89487cc78ea002cf45d214628590195d9d6c29"
+    }
   },
   "datasets/benchmark-csv/Routes.csv": {
     "bytes": 618,
-    "sha256": "2d19e9e397f5f098bf9dae01e5533f624d68fe80538b7e747cfca0940bbe9017"
+    "sha256": "2d19e9e397f5f098bf9dae01e5533f624d68fe80538b7e747cfca0940bbe9017",
+    "lf": {
+      "bytes": 613,
+      "sha256": "9290e41baf104fbb13663c14f5d3c8317ed25d2633b3bbfdf9637661b9096c38"
+    }
   },
   "datasets/benchmark-csv/Scenarios.csv": {
     "bytes": 27,
-    "sha256": "7ac28c48688dd64e4e499aa6d81b2e84b65a73fd54098652446afb143ffd8fc7"
+    "sha256": "7ac28c48688dd64e4e499aa6d81b2e84b65a73fd54098652446afb143ffd8fc7",
+    "lf": {
+      "bytes": 26,
+      "sha256": "2f1a58aef1b60b35dbe5ffa3402eb6a8598afc75637e55b8a9aa17013ea97921"
+    }
   },
   "datasets/benchmark-csv/Sources.csv": {
     "bytes": 105,
-    "sha256": "b4f7de35b98b0f79c2910d7368eaf6f2592eb7e6a53f28ef7cfb5111c88e4d46"
+    "sha256": "b4f7de35b98b0f79c2910d7368eaf6f2592eb7e6a53f28ef7cfb5111c88e4d46",
+    "lf": {
+      "bytes": 104,
+      "sha256": "1802d95a39b7056043bc6e912f03dbd0a04a1b50d9bcfdf096095d54702ea083"
+    }
   },
   "datasets/benchmark-csv/Storage.csv": {
     "bytes": 110,
-    "sha256": "ea1cfd8f02485abb6ced380fd81103a90ab767c496fb7143a4c56f79add9c827"
+    "sha256": "ea1cfd8f02485abb6ced380fd81103a90ab767c496fb7143a4c56f79add9c827",
+    "lf": {
+      "bytes": 109,
+      "sha256": "98cdcd1cace73570e2e575af3d7770b6fc510f1f802b733bebfc75d90cc6b746"
+    }
   },
   "datasets/benchmark-csv/Supply.csv": {
     "bytes": 156,
-    "sha256": "dcd5f6f660363ed85f491c4760a029b93d1cc6eb5dd160fd6de595a3d468849e"
+    "sha256": "dcd5f6f660363ed85f491c4760a029b93d1cc6eb5dd160fd6de595a3d468849e",
+    "lf": {
+      "bytes": 154,
+      "sha256": "5b6f5fc8ff7b5301f6aa482146ae642a711ea48ca3f0a5e4c15dde76e4bf58da"
+    }
   },
   "datasets/benchmark-csv/Technologies.csv": {
     "bytes": 350,
-    "sha256": "6fdd99ca62eb34d36813781467b9567792b8d3758d5b786a4b86ff603becf926"
+    "sha256": "6fdd99ca62eb34d36813781467b9567792b8d3758d5b786a4b86ff603becf926",
+    "lf": {
+      "bytes": 347,
+      "sha256": "e7f2dfbd8f56260053da1d185bdf14b021c8d441e8a272ac46d682d258b05cfa"
+    }
   },
   "datasets/benchmark.json": {
     "bytes": 5915,
@@ -106,7 +174,11 @@ const FILES={
   },
   "datasets/energy/canberra-power.csv": {
     "bytes": 1105,
-    "sha256": "616787bc350522728ec4664e868c203de603d42f43dda824be7c271570b6b029"
+    "sha256": "616787bc350522728ec4664e868c203de603d42f43dda824be7c271570b6b029",
+    "lf": {
+      "bytes": 1056,
+      "sha256": "d99f1649b6f8959fd0cbb876a90a3aec763ed291b2463de1199770115f31de66"
+    }
   },
   "datasets/energy/canberra.json": {
     "bytes": 6555,
@@ -558,10 +630,18 @@ const CACHE='resco-offline-'+RELEASE+':'+SCOPE;
 const urls=new Map(Object.entries(FILES).map(([path,info])=>[new URL(path,SCOPE).href,{path,...info}]));
 const entry=new URL('index.html',SCOPE).href;
 const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
-async function valid(response,info){if(!response||!response.ok||response.type!=='basic')return false;const bytes=await response.clone().arrayBuffer();return bytes.byteLength===info.bytes&&await hash(bytes)===info.sha256;}
+// The only allowed alternative is the exact precomputed LF form of a CSV.
+// Do not accept arbitrary newline transformations or unverified content.
+async function valid(response,info){
+  if(!response||!response.ok||response.type!=='basic')return false;
+  const bytes=await response.clone().arrayBuffer();
+  const candidates=[info,...(info.lf?[info.lf]:[])].filter(x=>x.bytes===bytes.byteLength);
+  if(!candidates.length)return false;
+  const digest=await hash(bytes);return candidates.some(x=>x.sha256===digest);
+}
 async function download(url,info){
   const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),90000);
-  try{const response=await fetch(url,{cache:'reload',credentials:'same-origin',signal:ctl.signal,redirect:'error'});if(!response.ok)throw Error('HTTP '+response.status);if(!await valid(response,info))throw Error('SHA-256 / size mismatch');return response;}
+  try{const response=await fetch(url,{cache:'reload',credentials:'same-origin',signal:ctl.signal,redirect:'error'});if(!response.ok)throw Error('HTTP '+response.status);if(!await valid(response,info))throw Error('SHA-256 / size mismatch (received '+(await response.clone().arrayBuffer()).byteLength+' bytes; expected '+info.bytes+(info.lf?' or '+info.lf.bytes:'')+')');return response;}
   catch(e){throw Error(info.path+': '+(e.name==='AbortError'?'download timed out':e.message));}finally{clearTimeout(timer);}
 }
 self.addEventListener('install',event=>event.waitUntil(Promise.resolve()));
@@ -577,7 +657,7 @@ let preparation=null;
 async function scan(cache,notify){let done=0;for(const [url,info] of urls){if(await valid(await cache.match(url),info))done++;if(notify)notify(done,urls.size,info.path);}return done;}
 async function prepare(notify){
   const cache=await caches.open(CACHE);let done=0;const entries=[...urls];let next=0;let failure=null;
-  async function run(){while(!failure){const i=next++;if(i>=entries.length)return;const [url,info]=entries[i];try{if(!await valid(await cache.match(url),info)){const response=await download(url,info);await cache.put(url,response);}done++;notify(done,urls.size,info.path);}catch(e){failure??=Error(info.path+': '+e.message);}}}
+  async function run(){while(!failure){const i=next++;if(i>=entries.length)return;const [url,info]=entries[i];try{if(!await valid(await cache.match(url),info)){const response=await download(url,info);await cache.put(url,response);}done++;notify(done,urls.size,info.path);}catch(e){failure??=e;}}}
   await Promise.all(Array.from({length:4},()=>run()));if(failure)throw failure;
   notify(0,urls.size,'Verifying cached files');const verified=await scan(cache,notify);if(verified!==urls.size)throw Error('Cache readback incomplete');return verified;
 }
