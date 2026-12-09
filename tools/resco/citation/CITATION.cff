@@ -1,14 +1,15 @@
 cff-version: 1.2.0
-message: "If you use this software, cite the exact version and acknowledge the datasets."
+message: "If you use this software, cite the exact version and acknowledge the datasets. MIT applies to original software code; see LICENSE-SCOPE.md for exclusions."
 type: software
+license: MIT
 title: "RESCO Studio — Renewable Energy Supply Chain Optimizer"
-version: "2.0.2"
-date-released: "2026-12-08"
-doi: "10.5281/zenodo.24982147"
+version: "2.0.4"
+date-released: "2026-12-09"
+doi: "10.5281/zenodo.25009899"
 authors:
   - family-names: Hosseini
     given-names: Amin
-url: "https://amin-hosseini.ir/tools/resco/about/"
+url: "https://amin-hosseini.ir/tools/resco/v2.0.4/"
 repository-code: "https://github.com/aminhosseini7/resco-studio"
 abstract: "Browser-based LP and MILP for renewable material supply networks, uncertainty, and chronological energy planning."
 identifiers:

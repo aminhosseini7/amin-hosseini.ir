@@ -166,20 +166,21 @@
   "research_software": [
     {
       "title": "RESCO Studio",
-      "version": "2.0.2",
+      "version": "2.0.4",
       "type": "research software",
       "description": "Browser-based renewable energy supply chain optimization",
       "url": "https://amin-hosseini.ir/tools/resco/about/",
-      "app": "https://amin-hosseini.ir/tools/resco/launch-2.0.2.html",
+      "app": "https://amin-hosseini.ir/tools/resco/v2.0.4/",
       "author": "Amin Hosseini",
-      "publication_date": "2026-12-08",
+      "publication_date": "2026-12-09",
       "publisher": "Zenodo",
-      "doi": "10.5281/zenodo.24982147",
+      "doi": "10.5281/zenodo.25009899",
       "concept_doi": "10.5281/zenodo.24982146",
-      "archive": "https://doi.org/10.5281/zenodo.24982147",
+      "archive": "https://doi.org/10.5281/zenodo.25009899",
       "repository": "https://github.com/aminhosseini7/resco-studio",
-      "record_license": "CC-BY-4.0",
-      "source_license_status": "pending review"
+      "record_license": "MIT",
+      "source_license_status": "MIT for original code; see LICENSE-SCOPE.md",
+      "previous_version_doi": "10.5281/zenodo.24982147"
     }
   ]
 }
