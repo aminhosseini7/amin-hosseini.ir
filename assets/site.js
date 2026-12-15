@@ -4,7 +4,7 @@
   document.documentElement.classList.add('js');
   try { const t = localStorage.getItem('ah-theme'); if (['light','dark'].includes(t)) document.documentElement.dataset.theme = t; } catch (_) {}
   const theme = q('#theme');
-  function updateTheme(){ if(!theme)return; const dark=document.documentElement.dataset.theme==='dark';theme.textContent=dark?'☀':'☾';theme.setAttribute('aria-pressed',String(dark)); }
+  function updateTheme(){ if(!theme)return; const dark=document.documentElement.dataset.theme==='dark';theme.setAttribute('aria-pressed',String(dark)); }
   updateTheme();theme?.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ah-theme',t);}catch(_){}updateTheme();});
   const menu=q('#menu'),nav=q('#nav');
   function closeMenu(){nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');}

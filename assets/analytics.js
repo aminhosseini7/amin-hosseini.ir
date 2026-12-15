@@ -13,7 +13,7 @@
   let choice=read(), active=false;
   function save(v){choice=v;try{localStorage.setItem(KEY,JSON.stringify({choice:v,time:Date.now()}));}catch(_){}}
   function start(){
-    if(active || choice!=='yes')return;
+    if(!['amin-hosseini.ir','www.amin-hosseini.ir'].includes(location.hostname) || active || choice!=='yes')return;
     active=true;
     window['ga-disable-'+ID]=false;
     window.dataLayer=window.dataLayer||[];

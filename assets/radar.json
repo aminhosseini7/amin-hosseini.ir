@@ -1,0 +1,1385 @@
+{
+  "updated": "2026-12-15T17:36:48Z",
+  "sources": [
+    "OpenAlex",
+    "Crossref"
+  ],
+  "partial": false,
+  "papers": [
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/logistics10120303",
+      "title": "Sustainability Assessment of Woody Biomass Supply Chains: A Multi-Objective Linear Programming Approach",
+      "authors": [
+        "Zahra Vazifeh",
+        "Fereshteh Mafakheri"
+      ],
+      "journal": "Logistics",
+      "date": "2026-12-11",
+      "oa": true,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains",
+        "Optimization",
+        "Multi-objective",
+        "Sustainability"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Background: Sustainability assessment of woody biomass supply chains helps ensure that biomass is used in ways that advance environmental, economic, and social goals. Methods: We develop a multi-objective linear programming model for the wood pellet supply chain, from sawmill residues through pellet plants to export markets and remote northern communities. The model maximizes profit subject to limits on gross greenhouse gas emissions and a minimum social score, using the ε-constraint method and a planning dataset built from public sources. Results: Applied to Quebec, an emissions limit 17% below the profit-maximizing level lowers profit by 1.2%. About two-thirds of the cut comes from lower throughput and one-third from dropping long-haul supply arcs. A social requirement raises deliveries to remote communities from 5500 to about 8400 t/year for CAD 19,000/year at the base logistics cost (about CAD 309,000/year at CAD 650/t). The scenario combining both requirements is preferred under equal weights and in about half of 5000 random weightings. The export price dominates profit, followed by feedstock cost. Conclusions: Moderate emission cuts cost little, and community supply costs little only while remote logistics stay near CAD 550/t. Deeper cuts become expensive, and their size depends on the minimum export volume, which is not publicly reported. Scenario 4 stays top-ranked under every assumed input tested."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/biomass6060128",
+      "title": "Linking Facility Siting, Demand Forecasting, and Optimization for Forest and Biomass Supply Chains in the U.S. Mid-Atlantic",
+      "authors": [
+        "Jinghan Zhao",
+        "Jingxin Wang",
+        "Nathaniel Anderson"
+      ],
+      "journal": "Biomass",
+      "date": "2026-12-09",
+      "oa": true,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains",
+        "Facility location",
+        "Optimization"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "The effective utilization of biomass resources can support the development of a thriving bioeconomy while reducing dependence on fossil fuels. Forest and biomass supply chains (FBSCs) are complex systems that require systematic planning, coordination, and optimization. However, existing FBSC research remains fragmented across decision-making levels, optimization objectives, and methodological approaches. This study develops an integrated modeling and analytical framework incorporating machine learning (ML) to support forest and biomass supply chain management (FBSCM) in the Mid-Atlantic region of the United States. The framework links three analytical components: geographic information system (GIS)-based multi-criteria decision analysis (MCDA) for facility siting, ML-based biomass demand forecasting, and multi-objective mixed-integer linear programming (MILP) for supply chain optimization. The suitability analysis revealed spatial heterogeneity in biomass facility suitability and identified five representative candidate facility locations. Biomass demand projections for 2024–2033, based on state-level consumption data from 1960 to 2023, indicated that regional biomass demand may increase by approximately 9%, although growth patterns vary across states. The monthly optimization for a representative year, encompassing five candidate facilities supplied by 553 counties and based on the average projected demand for 2024–2033, yielded biomass utilization costs ranging from $86.90 to $107.23/dry Mg and associated carbon emissions ranging from 73.49 to 123.21 kg CO2e/dry Mg. Within the modeled system, pellets were selected over biomass-based electricity and biofuels as the final product under both economic and environmental objectives. The optimal compromise strategies for biomass utilization were primarily determined by feedstock selection and storage decisions. Overall, this study provides a decision-support framework for sustainable and data-informed FBSCM that links facility siting, demand forecasting, and optimization and can be adapted to other regions with comparable data."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.rineng.2026.114706",
+      "title": "Generative AI for green hydrogen logistics beyond cost: Risk assessment, eco-routing, and real-time operational control",
+      "authors": [
+        "Samuel Chukwujindu Nwokolo",
+        "Rita Orji",
+        "Theyab R. Alsenani",
+        "Mohammed Khalifa Abdelsalam",
+        "Edson L. Meyer",
+        "Chinedu Christian Ahia"
+      ],
+      "journal": "Results in Engineering",
+      "date": "2026-12-11",
+      "oa": true,
+      "topic": "hydrogen",
+      "keywords": [
+        "Logistics",
+        "Risk and resilience"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.egyr.2026.110004",
+      "title": "A novel quantitative criteria framework for evaluating hydrogen supply chain development under sustainability perspectives: Case study in Vietnam",
+      "authors": [
+        "Phap Vu Minh",
+        "Tu Le Tat",
+        "Nam Nguyen Hoai",
+        "Anh Nguyen Hong"
+      ],
+      "journal": "Energy Reports",
+      "date": "2026-12-11",
+      "oa": true,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.ijhydene.2026.159050",
+      "title": "Energy Efficiency Evaluation of Transportation Hydrogen Supply Chains: A Time-Normalized Framework Capturing Operating Cycle Dynamics",
+      "authors": [
+        "Guobin Zhang",
+        "Zijian Gao",
+        "Zhiguo Qu",
+        "Jiaqi Zhang",
+        "Bowen Wang",
+        "Jinqiao Liang"
+      ],
+      "journal": "International Journal of Hydrogen Energy",
+      "date": "2026-12-05",
+      "oa": false,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains",
+        "Logistics"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.jclepro.2026.150211",
+      "title": "Sustainable aviation fuel from power-to-liquid pathways: a comparative techno-economic and life cycle emission assessment",
+      "authors": [
+        "Yunfei Li",
+        "Ziyi Yuan",
+        "Kaiming Fan",
+        "Chengzhi Hu"
+      ],
+      "journal": "Journal of Cleaner Production",
+      "date": "2026-12-14",
+      "oa": false,
+      "topic": "aviation",
+      "keywords": [
+        "Techno-economics",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.rechem.2026.104111",
+      "title": "Hydrogen carriers for hydrogen transportation: a systematic review of logistics, release, sustainability, and deployment readiness",
+      "authors": [
+        "Samuel Chukwujindu Nwokolo",
+        "Theyab R. Alsenani",
+        "Mohammed Khalifa Abdelsalam",
+        "Edson L. Meyer",
+        "Chinedu Christian Ahia"
+      ],
+      "journal": "Results in Chemistry",
+      "date": "2026-11-30",
+      "oa": true,
+      "topic": "hydrogen",
+      "keywords": [
+        "Logistics",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.jclepro.2026.150042",
+      "title": "Towards decarbonized fertilizer supply chains: A multi-objective optimization framework for biomass-based green urea production in central-western Mexico",
+      "authors": [
+        "Victor Osvaldo Vega-Muratalla",
+        "Carlos Antonio Padilla-Esquivel",
+        "Sandra Cecilia Cerda-Flores",
+        "Luis Fernando Lira-Barragán",
+        "Fabricio Nápoles-Rivera",
+        "José María Ponce-Ortega"
+      ],
+      "journal": "Journal of Cleaner Production",
+      "date": "2026-11-25",
+      "oa": false,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains",
+        "Optimization",
+        "Multi-objective"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.biombioe.2026.110310",
+      "title": "Hierarchical supply chain optimization for multi-plant biorefineries with continuous digesters",
+      "authors": [
+        "Marcos Furlan",
+        "Adriana Cherri",
+        "Rafael Paiva",
+        "Reinaldo Morabito"
+      ],
+      "journal": "Biomass and Bioenergy",
+      "date": "2026-11-25",
+      "oa": true,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains",
+        "Optimization"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.jenvman.2026.131520",
+      "title": "Linking municipal solid waste feedstock properties and preprocessing strategies to pyrolytic product distribution for sustainable aviation fuel precursors",
+      "authors": [
+        "Emon Das",
+        "Yuxuan Zhang",
+        "Ahamed Ullah",
+        "Ling Ding",
+        "Eric Fillerup",
+        "Mikael C.F. Karlsson",
+        "Michael D. Montross",
+        "Jian Shi"
+      ],
+      "journal": "Journal of Environmental Management",
+      "date": "2026-12-11",
+      "oa": false,
+      "topic": "aviation",
+      "keywords": [
+        "Feedstocks",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.energy.2026.143150",
+      "title": "Supply chain optimization of sustainable aviation fuel with process-derived economies of scale",
+      "authors": [
+        "Ye Chan Lee",
+        "Seok Goo Lee",
+        "Tae Hoon Oh"
+      ],
+      "journal": "Energy",
+      "date": "2026-11-21",
+      "oa": false,
+      "topic": "aviation",
+      "keywords": [
+        "Supply chains",
+        "Optimization",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.apenergy.2026.129358",
+      "title": "Dynamic allocation of sustainable aviation fuel from a life-cycle emissions perspective: A co-optimization framework for route-aircraft operations",
+      "authors": [
+        "Yanhua Li",
+        "Yuechao Wang",
+        "Tao Wang",
+        "Zhaofeng Cao",
+        "Guangjian Ren",
+        "Chuangchuang Wang"
+      ],
+      "journal": "Applied Energy",
+      "date": "2026-12-04",
+      "oa": false,
+      "topic": "aviation",
+      "keywords": [
+        "Optimization",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "Crossref",
+      "doi": "10.1080/17597269.2026.2759436",
+      "title": "A game-theoretic approach for pricing of biomass and biofuel and determining the amount of carbon emission tax in the sustainable supply chain of biofuel",
+      "authors": [
+        "Mohammad Amin Nabi-Sarvestani",
+        "Morteza Rasti-Barzoki",
+        "Soroush Safarzadeh"
+      ],
+      "journal": "Biofuels",
+      "date": "2026-11-23",
+      "oa": false,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.compchemeng.2026.110004",
+      "title": "Superstructure optimization of power-to-X using solid oxide electrolysis cells (SOECs): a sustainable aviation fuel (SAF) case study",
+      "authors": [
+        "Zhengyang Song",
+        "Yu Wang",
+        "Xiaodong Zhang",
+        "Chengtian Cui",
+        "Mingqi Bai",
+        "Chen Yang",
+        "Meng Qi",
+        "Haoshui Yu",
+        "Wu Chen"
+      ],
+      "journal": "Computers & Chemical Engineering",
+      "date": "2026-11-30",
+      "oa": false,
+      "topic": "aviation",
+      "keywords": [
+        "Optimization",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.18686/cest965",
+      "title": "Delivered-cost competitiveness of green ammonia imports to Germany: An end-to-end techno-economic assessment of supply chains from Morocco, Chile, and Saudi Arabia",
+      "authors": [
+        "Asmaa Khourdifi",
+        "Yassine Eddouh",
+        "Rabie El Otmani",
+        "Khalid Kandoussi"
+      ],
+      "journal": "Clean Energy Science and Technology",
+      "date": "2026-11-18",
+      "oa": true,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains",
+        "Techno-economics"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.nexus.2026.100911",
+      "title": "Optimization for coordinated planning of hydrogen supply chain and downstream chains integrated with thermal power plant retrofitting",
+      "authors": [
+        "Reza Fallahifar",
+        "Mohsen Kalantar"
+      ],
+      "journal": "Energy Nexus",
+      "date": "2026-11-13",
+      "oa": true,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains",
+        "Optimization"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.trd.2026.105769",
+      "title": "Breaking sustainable aviation fuel supply–demand lock-in through coordinated policy",
+      "authors": [
+        "Yanhua Li",
+        "Keyan Zhao",
+        "Ye Zhao",
+        "Mingxuan Wang",
+        "Xinyi Huang",
+        "Junwei Zhang"
+      ],
+      "journal": "Transportation Research Part D: Transport and Environment",
+      "date": "2026-11-30",
+      "oa": false,
+      "topic": "aviation",
+      "keywords": [
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.egyr.2026.109890",
+      "title": "Systematic and critical review of optimization models for green hydrogen and ammonia supply chains",
+      "authors": [
+        "Asmaa Khourdifi",
+        "Yassine Eddouh",
+        "Rabie El Otmani",
+        "Khalid Kandoussi"
+      ],
+      "journal": "Energy Reports",
+      "date": "2026-11-10",
+      "oa": true,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains",
+        "Optimization"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1007/s41660-026-00897-5",
+      "title": "An Integrated m-Polar Fuzzy Decision-Making Framework with Swarm Intelligence for Green Hydrogen Supply Chain Optimization",
+      "authors": [
+        "Muhammad Tahir",
+        "Sami Ullah Khan",
+        "Tahira Bashir",
+        "Madiha Sana"
+      ],
+      "journal": "Process Integration and Optimization for Sustainability",
+      "date": "2026-11-10",
+      "oa": false,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains",
+        "Optimization",
+        "Uncertainty"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.biteb.2026.103248",
+      "title": "Sustainable aviation fuel precursor from wastewater-grown microalgae via hydrothermal liquefaction and catalytic upgrading: a techno-economic and environmental assessment",
+      "authors": [
+        "Bianca Barros Marangon",
+        "Maurino Magno de Jesus Júnior",
+        "Jackeline de Siqueira Castro",
+        "Amanda Santos Cheles da Silva",
+        "Fábio de Ávila Rodrigues",
+        "Maria Lúcia Calijuri"
+      ],
+      "journal": "Bioresource Technology Reports",
+      "date": "2026-11-27",
+      "oa": true,
+      "topic": "aviation",
+      "keywords": [
+        "Techno-economics",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/buildings16234854",
+      "title": "Low-Carbon Transformation of the Photovoltaic Building Material Supply Chain: An AI-Driven Carbon Reduction Study",
+      "authors": [
+        "Pingze Chen",
+        "Wanlin Zhang",
+        "Shi Yin"
+      ],
+      "journal": "Buildings",
+      "date": "2026-12-03",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Against the backdrop of the comprehensive phase-out of central government subsidies for China’s photovoltaic industry, the strategic interactions among the government, photovoltaic building material suppliers, and consumers in the low-carbon transition directly determine the effectiveness of policy implementation. Focusing on four key variables—the annual reduction rate of government subsidies, the proportion by which AI technology reduces carbon capture costs, the premium coefficient of corporate carbon environmental benefits enabled by AI technology, and the green premium compensation rate—this paper constructs a tripartite evolutionary game model and conducts numerical simulations to examine the differential impacts of these parameters on the direction and speed of strategy convergence among the three parties. The findings show that although changes in the values of five key parameters affect the evolutionary paths of strategies, all three parties ultimately converge on the positive equilibrium of “strict government supervision–AI-enabled low-carbon production by photovoltaic building material suppliers–green purchasing by consumers.” The phase-out of subsidies itself does not alter the long-term stable direction of the system. (1) An increase in the annual reduction rate of government subsidies accelerates the government’s own convergence toward the strict supervision strategy, while slightly delaying convergence among suppliers and consumers. Its sensitivity to the evolutionary speed of the three parties is relatively weak, meaning that the pace of subsidy phase-out is controllable and need not come at the expense of enthusiasm on both the supply and demand sides. Although an increase in the cost of strict supervision also does not change the direction of convergence, it slows the overall convergence of the three parties toward positive strategies. Among them, the constraint on the government’s own pace is the most direct, while the delay imposed on the supply and demand sides is relatively mild. This indicates that regulatory costs are an important factor constraining policy implementation efficiency and can complement subsidy phase-out. (2) Cost reduction through AI technology and carbon environmental benefit premiums mainly affect the supplier side, while green premium compensation mainly affects the consumer side. Among these, the cost-reduction effect has the most significant impact on the evolutionary speed of suppliers, exhibiting a pattern of initial suppression followed by acceleration: in the early stage of the transformation, sunk costs cause a temporary decline in suppliers’ willingness to participate, after which convergence accelerates once the benefits of cost reduction are realized. On the demand side, an increase in the green premium compensation rate can accelerate consumers’ strategy convergence, but it also increases the burden of profit concessions on suppliers, thereby delaying suppliers’ convergence toward AI-enabled low-carbon strategies. This suggests that there is an appropriate range for the intensity of compensation, and relying solely on price concessions makes it difficult to maintain momentum on both the supply and demand sides. (3) The system is generally robust under parameter perturbations, and in most scenarios, it still converges on the positive strategies of all three parties. However, when the extent of AI-driven cost reduction exceeds a critical threshold, equilibrium differentiation occurs, indicating that there is an effective boundary to technological cost reduction and that higher is not necessarily better."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.compchemeng.2026.109996",
+      "title": "A national-scale optimization framework for sustainable aviation fuel deployment in the United States",
+      "authors": [
+        "Seulki Han",
+        "Marianthi G. Ierapetritou"
+      ],
+      "journal": "Computers & Chemical Engineering",
+      "date": "2026-11-22",
+      "oa": false,
+      "topic": "aviation",
+      "keywords": [
+        "Optimization",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.ecmx.2026.102460",
+      "title": "Multi-agent game-theoretic analysis of offshore wind-to-hydrogen supply chains in China",
+      "authors": [
+        "Yikai Lin",
+        "Cen Zhang",
+        "Yuqi Zhang",
+        "Zixin Hong",
+        "Jianliang Wang"
+      ],
+      "journal": "Energy Conversion and Management: X",
+      "date": "2026-11-12",
+      "oa": true,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.34874/prsm.gig-vol7iss3.70259",
+      "title": "Critical Minerals Geopolitics and the Energy Transition: A Review of Cobalt, Lithium, and Rare-Earth Supply Chain Dependencies",
+      "authors": [
+        "Liadi, Kafayat",
+        "Anene, Uchechukwu Nkechinyere",
+        "Obukadata, Valentina Ochuko",
+        "Agboada, Priscilla"
+      ],
+      "journal": "Geopolitic and Geostrategic Intelligence",
+      "date": "2026-12-02",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains",
+        "Energy transition"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1021/acsomega.6c10504",
+      "title": "Unraveling SAF Supply Chains: A Global Assessment of CORSIA-Certified Lipid-Based Biomass",
+      "authors": [
+        "Thays L. Lemos",
+        "Elon F. Silva",
+        "Marcos F. de A. Maciel",
+        "Karoline S. Castro",
+        "Rafaela B.F. dos Santos",
+        "Edjane F. B. da Silva",
+        "Amanda D. Gondim",
+        "Lívia N. Cavalcanti"
+      ],
+      "journal": "ACS Omega",
+      "date": "2026-11-11",
+      "oa": true,
+      "topic": "aviation",
+      "keywords": [
+        "Supply chains"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Abstract The decarbonization of civil aviation remains one of the most complex challenges in the global energy transition, given the sector’s reliance on high-energy-density liquid fuels and the limited prospects for large-scale electrification. Within this context, Sustainable Aviation Fuel (SAF) represents the most immediately deployable mitigation option. However, the scalability of SAF is strongly constrained by feedstock availability, sustainability certification, and technological maturity. This review provides a critical and integrated assessment of lipid-based biomass certified under the Carbon Offsetting and Reduction Scheme for International Aviation (CORSIA), focusing on their chemical composition, technological conversion routes, greenhouse gas mitigation potential, and global production capacity. Eighteen oleaginous feedstocks, including vegetable oils, animal fats, processing residues, and waste-derived lipids, are systematically evaluated by correlating compositional attributes, impurity levels, seasonality, and logistics with conversion performance and Technology Readiness Levels. Particular emphasis is placed on the dominance of the hydroprocessed esters and fatty acids pathway, which currently represents the most mature and commercially viable route for SAF production. The analysis demonstrates that second-generation feedstocks, especially residual and waste lipids, consistently outperform dedicated crops, achieving life-cycle greenhouse gas reductions of up to 80–90% relative to fossil jet fuel while minimizing land-use change impacts."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.egyr.2026.109925",
+      "title": "Toward net-zero semiconductor supply chains in Taiwan: A techno-economic study of hydrogen trucks",
+      "authors": [
+        "Chi-Chang Lin",
+        "Ke-Wei Lin",
+        "Yu-Chan Hung"
+      ],
+      "journal": "Energy Reports",
+      "date": "2026-11-11",
+      "oa": true,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains",
+        "Techno-economics"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/pr14233759",
+      "title": "Optimal Design of Renewable Methanol Production System Considering Operating Windows Constraints and Reactor–Separator Reconfiguration",
+      "authors": [
+        "Li Zhang",
+        "Ruqian Fan",
+        "Lixia Kang",
+        "Yongzhong Liu"
+      ],
+      "journal": "Processes",
+      "date": "2026-11-23",
+      "oa": true,
+      "topic": "efuels",
+      "keywords": [
+        "Process design"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "This paper addresses an optimal design method for a renewable methanol production system based on reactor–separator reconfiguration. Thirteen reactor–separator structures in methanol production systems are classified into series, parallel, and hybrid ones according to the connections between the reactors. The optimization is performed over five time periods. The feed ranges and the relationships of material, energy, and cost flows and the feed flowrate of these systems were first elucidated through process simulations. A multi-period mixed-integer nonlinear programming (MINLP) optimization model incorporating operating window constraints and priority-based reconfiguration rules is developed to determine the optimal design scheme and the corresponding reactor–separator reconfiguration strategy. The priority of structural selections and the combination and reconfiguration mechanism were established via a practical industrial case. The results showed that the optimized methanol production system can efficiently address feed fluctuations by reconfiguring and combining the reactor–separator structures. Specifically, within the investigated feed flow range of 138–720 kg·h−1, the series structure has the highest priority, followed by the hybrid structure, and the parallel structure has the lowest priority. The reactor–separator structures selected in the methanol production system will converge toward “n × 3RS” if there are no restrictions on structure selection. When combination production mode is adopted, the principle of flowrate distribution for reactor–separator structures in the methanol production system is to ensure that the structures with higher priority are as much as possible at the upper bounds of their feed flowrates while ensuring that all structures reach their lower bounds of flowrates. Such a design scheme and flowrate distribution scheme ensure both the economic operation of the production process under multi-period conditions and high utilization efficiency of the reactor and separator in a methanol production system."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.jenvman.2026.131330",
+      "title": "Challenges and enabling mechanisms in sustainable biofuel supply chains: A comparative systematic review and global evidence synthesis of manufacturing and supply chain dynamics",
+      "authors": [
+        "Javad Pakdel",
+        "Ismail Erol"
+      ],
+      "journal": "Journal of Environmental Management",
+      "date": "2026-11-09",
+      "oa": false,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.biombioe.2026.110252",
+      "title": "Techno-economic analysis and optimization of agricultural waste to the bioenergy smart supply chain with carbon tax and inflation",
+      "authors": [
+        "Anjali",
+        "Anand Chauhan",
+        "Abhinav Goel"
+      ],
+      "journal": "Biomass and Bioenergy",
+      "date": "2026-11-05",
+      "oa": false,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains",
+        "Optimization",
+        "Techno-economics"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.sftr.2026.102313",
+      "title": "Potential alternative sustainable feedstocks for sustainable aviation fuel (SAF) in Indonesia",
+      "authors": [
+        "Yeti Widyawati",
+        "Puspa Widyarini",
+        "Aden Budi",
+        "Refina Muthia Sundari",
+        "Bintang Prima",
+        "Fuji Ardi Kartono",
+        "Tommy Ardian Pratama",
+        "Sudar yadi",
+        "Lumiel Fritz Manurung"
+      ],
+      "journal": "Sustainable Futures",
+      "date": "2026-11-22",
+      "oa": true,
+      "topic": "aviation",
+      "keywords": [
+        "Feedstocks",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.biombioe.2026.110333",
+      "title": "Techno-economic analysis and life cycle assessment of hydroprocessed esters and fatty acids processes for sustainable aviation fuel production from used cooking oil and microalgae oil",
+      "authors": [
+        "Semie Kim",
+        "Pyeong-Gon Jung",
+        "Young-Il Lim",
+        "Jaedong Kim",
+        "Shin Kim"
+      ],
+      "journal": "Biomass and Bioenergy",
+      "date": "2026-11-22",
+      "oa": true,
+      "topic": "aviation",
+      "keywords": [
+        "Techno-economics",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1021/acs.iecr.6c04448",
+      "title": "Multiobjective Optimization of Integrated Green Hydrogen and Biomass Supply Networks for Vacuum Gas Oil and Bio–Oil Coprocessing in Refinery Hydrocracking Units",
+      "authors": [
+        "Kang Qin",
+        "Sishi Ye",
+        "Hao Wu",
+        "Mingfeng Li"
+      ],
+      "journal": "Industrial & Engineering Chemistry Research",
+      "date": "2026-11-04",
+      "oa": false,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains",
+        "Optimization",
+        "Multi-objective"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1002/bbb.70237",
+      "title": "Theoretical georeferenced potential for biomethane production in Brazil from organic waste, including logistics and cost aspects",
+      "authors": [
+        "Andreza Nascimento Vaz",
+        "Electo Eduardo Silva Lora",
+        "Ana Paula Mattos",
+        "Leonardo Peña Pupo",
+        "Matheus Siqueira Barros",
+        "Olasunkanmi Opeoluwa Adeoye"
+      ],
+      "journal": "Biofuels, Bioproducts and Biorefining",
+      "date": "2026-11-07",
+      "oa": true,
+      "topic": "bioenergy",
+      "keywords": [
+        "Logistics"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Abstract One of the challenges for biomethane production in Brazil, as well as its use, is related to transportation logistics, owing to the lack of detailed studies of the entire supply chain at a national level, which includes all the stages from waste collection to transportation for its final use. In addition, the lack of adequate logistics and infrastructure for biomethane can make its production economically unfeasible. Given this, this article aims to present a study of the potential for producing biomethane from animal manure, sewage sludge, and vinasse from sugar cane and corn, considering its end use, biogas production costs, and purification technologies, using the Geographic Information Systems method for georeferencing. ArcGIS Pro 3.7 software was used to study logistics and create biomethane potential and cost maps. Amine scrubbing was the most efficient technology, at around 97.02%. With this technology, a biomethane production potential of 1.101 billion m 3 per year was estimated from the total waste studied in Brazil. However, water scrubbing had the lowest specific production cost for plants with capacities greater than 500 m 3 h −1 , around 29.97 US$ MWh −1 for a 2000 m 3 h −1 plant, considering transportation by truck and 33.97 US$ MWh −1 considering the same size plant and direct injection into the natural gas network. Considering the average price of natural gas in Brazil in 2024 of 68.87 US$ MWh −1 , biomethane proved to be economically viable from a capacity of 500 m 3 h −1 using water scrubbing, pressure swing adsorption, and membrane separation technologies, and from 700 m 3 h −1 with amine scrubbing technology. This shows that it is economically possible to produce biomethane in some regions of Brazil when the logistics are adequately exploited."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.biombioe.2026.110197",
+      "title": "Port-oriented green methanol supply-chain optimization under biomass resource constraints: A case study in Liaoning Province, China",
+      "authors": [
+        "Xinghui Wu",
+        "Qingbo Li",
+        "Jiaochan Hu",
+        "Yanfei Zhang"
+      ],
+      "journal": "Biomass and Bioenergy",
+      "date": "2026-11-03",
+      "oa": false,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains",
+        "Optimization"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/cleantechnol8060182",
+      "title": "Supply-Chain Social Profiles of Solvent Substitution and Resource Integration in an Avocado Oil Biorefinery",
+      "authors": [
+        "Anibal Alviz-Meza",
+        "Samir Meramo",
+        "Ángel D. González-Delgado"
+      ],
+      "journal": "Clean Technologies",
+      "date": "2026-11-05",
+      "oa": true,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "This study evaluates how solvent substitution, heat integration, and water integration change potential supply-chain social exposure in an avocado oil biorefinery. An attributional social life cycle assessment applies the Social Impacts Weighting Method per kilogram of oil. Indicators are assessed separately. Relative to the baseline, isopropanol substitution increases four risk indicators by 23.6–92.1% and the economic-development opportunity indicator by 24.1%. Heat and water integration reduce the risk indicators by 15.3–29.1% and 9.8–22.8%, respectively. Both also reduce opportunity-related activity. These directions persist across the tested multifunctionality approaches with the specified inventories and supplier profiles. Resource-efficiency strategies, therefore, produce different social indicator profiles. Lower opportunity-related activity does not establish a social loss, and no net social ranking follows. The findings support supplier and process screening rather than claims about observed employment, welfare, or statistical superiority."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/biomass6060107",
+      "title": "Environmental and Economic Impact Assessment of Syngas Supply Chains from Residual Biomass in Central Italy: An LCA and LCC Scenario Analysis",
+      "authors": [
+        "Alessandro Suardi",
+        "Giulio Sperandio"
+      ],
+      "journal": "Biomass",
+      "date": "2026-11-04",
+      "oa": true,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Environmental and economic assessments of syngas chains from residual woody biomass are rarely integrated in Mediterranean regions. Attributional life cycle assessment and life cycle costing were combined for three prospective configurations in the Lazio Region, central Italy: a regional feedstock mix (S1), residues from widespread coppicing (S2) and a pruning hub (S3). Impacts were characterized with Environmental Footprint 3.1; costs were discounted over 15 years at a pre-tax rate of 6.75%. In deterministic terms, S2 was lowest in fifteen of sixteen midpoint categories; its single score (an illustrative aggregate) was 0.47 µPt MJ−1, 18% below S1. Quicklime for syngas cleaning was the largest contributor among the inventoried flows (65–80%). The advantage of S2 rests on cut-off allocation and, on the single score, passes to S3 once more than 18% of upstream forest burdens are attributed to residues. With delivered heat valued at 0.20 € kWh−1 and a conversion efficiency of 0.90, S2 and S3 were profitable, and S1 was not (break-even 0.221, 0.171 and 0.182 € kWh−1). Profitability was sensitive to both: S3 became unprofitable at an efficiency of 0.80 or with feedstock-specific conversion. Forest-residue chains required at least 100 kg h−1 and the pruning hub 250 kg h−1, and procurement cost outweighed transport distance almost fourfold."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1007/s12597-026-01324-6",
+      "title": "An analysis of renewable energy cost sharing in sustainable supply chains under uncertain conditions",
+      "authors": [
+        "Sarat Kumar Jena",
+        "Chinmaya Behera"
+      ],
+      "journal": "OPSEARCH",
+      "date": "2026-11-24",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains",
+        "Uncertainty",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.seta.2026.105529",
+      "title": "Marginal carbon impacts and energy contributions of low-grade wood biomass in optimized supply chains",
+      "authors": [
+        "YangYu You",
+        "Takuyuki Yoshioka",
+        "Hyun Bae Kim"
+      ],
+      "journal": "Sustainable Energy Technologies and Assessments",
+      "date": "2026-10-30",
+      "oa": false,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains",
+        "Optimization"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.egyr.2026.109861",
+      "title": "Renewable energy exports logistics: Evaluating green hydrogen delivery and HVDC power transmission",
+      "authors": [
+        "Mojtaba Hajihosseini",
+        "Zahra Khajehsaeidi",
+        "Maziar Yazdani",
+        "Saman A. Gorji"
+      ],
+      "journal": "Energy Reports",
+      "date": "2026-11-01",
+      "oa": true,
+      "topic": "hydrogen",
+      "keywords": [
+        "Logistics"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.apenergy.2026.129191",
+      "title": "System-level impacts of aeroponics in the bioenergy supply chain: biomass allocation and socio-economic effects",
+      "authors": [
+        "Linqi Sun",
+        "Xiaogui Zheng",
+        "Fan He",
+        "Xinyao Liu",
+        "Xinli Xu",
+        "Huan Huang",
+        "Zoe M. Harris",
+        "Lirong Liu"
+      ],
+      "journal": "Applied Energy",
+      "date": "2026-11-01",
+      "oa": false,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/systems14111505",
+      "title": "Decisions in Photovoltaic Power Supply Chains Considering Energy Storage Modes and Subsidies",
+      "authors": [
+        "Anbo Wu",
+        "Xiaofei Wu",
+        "Ronglin Zhang",
+        "Linhui Sun",
+        "Xinping Wang"
+      ],
+      "journal": "Systems",
+      "date": "2026-11-20",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "The intermittency and volatility of photovoltaic (PV) power generation are key challenges that constrain renewable energy consumption and undermine the efficiency and economic performance of power system operations. To alleviate PV curtailment and the supply–demand imbalance, this paper introduces two energy storage modes—self-built energy storage and energy storage leasing—and incorporates government subsidy policies for energy storage. It aims to determine the optimal time-of-use pricing and energy storage capacity decisions in a PV power supply chain, to compare the self-built and leasing modes, and to examine how government subsidies affect these modes. A multi-agent game model comprising power generators, electricity retailers, energy storage operators, and power users is developed to analyze the coordinated decision-making of retail prices during PV-available and PV-unavailable periods and energy storage capacity. Specifically, it addresses three questions: (1) How are time-of-use pricing and energy storage capacity jointly determined under the self-built and leasing modes? (2) How do power generators choose between the two modes? (3) How do government energy storage subsidies differentially affect different modes? The main findings are as follows: (1) When investment subsidies are not considered, the electricity demand corresponding to the energy storage self-built model is higher than that of the energy storage leasing model. (2) The incentive effects of subsidy policies have structural differences; when the leasing cost is high, directly subsidizing the self-built energy storage of power generation companies can amplify the policy effect more than subsidizing leasing operators. (3) Enhancing the cycle efficiency of energy storage leads to a contraction in power demand and a reduction in the producer’s profit. These findings can provide theoretical support for the design of pricing and subsidy policies in new energy power systems incorporating energy storage."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/en19225632",
+      "title": "The Energy Transition Paradox: Decarbonization and Supply Chain Vulnerability in Critical Mineral Systems",
+      "authors": [
+        "Syed Umair Anwar",
+        "Esam M. H. Ismaeil",
+        "Junxin Shen",
+        "Fahim Ullah",
+        "Abu Elnasr E. Sobaih",
+        "Hossam Said Shehata",
+        "Shafique Ur Rehman",
+        "Ahmed Hassan Abdou"
+      ],
+      "journal": "Energies",
+      "date": "2026-11-20",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains",
+        "Energy transition"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "The energy transition replaces globally distributed fossil fuels with geologically concentrated critical minerals, raising the question of whether decarbonization reduces or reshapes supply chain vulnerability (SCV), and it is called the Energy Transition Paradox (ETP). This study builds on the Energy Transition Trade-off (ETT) framework, which sees the relationship between energy and water as a function of structural exposure and contextual moderation. Using a balanced panel of 20 economies from 2010 to 2023 (280 country-year observations), compiled from the World Bank, the New York Federal Reserve, the Notre Dame Global Adaptation Initiative (ND-GAIN), and the United Nations (UN) Comtrade database, we measure SCV as a multidimensional formative index. The two-way fixed-effects estimates indicate that the share of renewable electricity negatively affects SCV (β = −0.0024, p < 0.001). However, this relationship is restricted to an annual renewable energy threshold of approximately 25% (95% bootstrap CI: [20–35%]; in-sample grid search estimate). The moderation effect of governance is significant at p = 0.014, and climate risk is significant at p = 0.071. Still, neither moderation effect is statistically significant when computed using a PCA-weighted index, so the moderation results should be treated with caution. Moreover, export partner diversification shows no significant association with SCV. Because the instrumental variable test was weak, all the results are associations, not causal effects. Therefore, decarbonization policy should be supported by measures to diversify mineral sources, strengthen supply chain governance, and support climate adaptation."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3897/silvabalcanica.27.e212548",
+      "title": "Web-based dashboard for integrating bio-hub and biomass supply chain case studies: a global SWOT-based review",
+      "authors": [
+        "Mohammad Reza Ghaffariyan",
+        "Saskia de Klerk",
+        "Sanjeev Kumar Srivastava"
+      ],
+      "journal": "Silva Balcanica",
+      "date": "2026-10-30",
+      "oa": true,
+      "topic": "bioenergy",
+      "keywords": [
+        "Supply chains"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Biomass supply chains and bio-hubs play a key role in facilitating the mobilisation, pre-processing, and valorisation of biomass from agricultural and forestry systems into higher-value bio-based products. To improve accessibility and comparability of international case studies, a web-based dashboard was developed to integrate Strengths, Weaknesses, Opportunities, and Threats (SWOT) from multiple bio-hub and biomass supply chain studies. The platform consolidates case studies from Europe, North and South America, Asia, and Australia, enabling spatial visualisation and comparative analysis of sustainability and operational characteristics. The dashboard was developed using ArcGIS Online and ArcGIS Pro, combining geospatial data with structured SWOT datasets derived from published IEA Bioenergy Task 43 activities and associated international case studies. A total of 27 case studies across two project phases were integrated into the system, including both bio-hub-specific and broader biomass supply chain systems. The results demonstrate that while biomass availability and infrastructure represent key strengths across regions, major constraints include financial risks, organisational complexity, and policy uncertainty. Opportunities are largely associated with value addition, market expansion, and the development of a circu-lar bioeconomy, whereas threats are linked to environmental sustainability risks, market instability, and governance challenges. The dashboard provides a single-access platform for researchers, planners, and industry stakeholders to compare biomass systems globally and supports evidence-based decision-making for sustainable bioeconomy development."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.energy.2026.142759",
+      "title": "A techno-economic analysis of compressed and liquefied hydrogen supply chains for heavy-duty hydrogen refueling stations",
+      "authors": [
+        "Qian Xun",
+        "Yuzhen Tang",
+        "Hengzhao Yang"
+      ],
+      "journal": "Energy",
+      "date": "2026-10-29",
+      "oa": false,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains",
+        "Techno-economics"
+      ]
+    },
+    {
+      "source": "Crossref",
+      "doi": "10.56201/rjpst.v7.no6.2024.pg141.173",
+      "title": "A Conceptual Framework for Integrating Renewable Energy into Automotive Supply Chain Operations",
+      "authors": [
+        "David Adedayo Akokodaripon"
+      ],
+      "journal": "RESEARCH JOURNAL OF PURE SCIENCE AND TECHNOLOGY",
+      "date": "2026-11-18",
+      "oa": null,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.biombioe.2026.110283",
+      "title": "Biomass as a transportable biogenic carbon carrier for e-methanol production: Techno-economic comparison with CO2 transport and direct air capture",
+      "authors": [
+        "Sina Namdarpour Naghani",
+        "Tansu Galimova",
+        "Theophilus Nii Odai Mensah",
+        "Tuomas Koiranen",
+        "Christian Breyer"
+      ],
+      "journal": "Biomass and Bioenergy",
+      "date": "2026-11-10",
+      "oa": true,
+      "topic": "efuels",
+      "keywords": [
+        "Techno-economics"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.ijhydene.2026.158240",
+      "title": "Designing and planning sustainable hydrogen supply chains: A multiobjective approach",
+      "authors": [
+        "Leonardo Santana",
+        "Fernando Pessoa",
+        "Ana Barbosa-Póvoa"
+      ],
+      "journal": "International Journal of Hydrogen Energy",
+      "date": "2026-10-23",
+      "oa": true,
+      "topic": "hydrogen",
+      "keywords": [
+        "Supply chains",
+        "Multi-objective",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1108/mscra-04-2026-0047",
+      "title": "Post-lithium energy storage selection for the extended sustainable supply chain: a conceptual AHP-based framework illustrated on the Moroccan logistics–energy nexus",
+      "authors": [
+        "Badr Touzi"
+      ],
+      "journal": "Modern Supply Chain Research and Applications",
+      "date": "2026-11-09",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains",
+        "Logistics",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1002/cite.70182",
+      "title": "Sustainable Aviation Fuel—An Innovative Approach for Developing an Optimized Methanol‐Based Production Pathway",
+      "authors": [
+        "Thomas Streich",
+        "Harald Kömpel",
+        "Tobias Kimpel",
+        "Simone Bettinger",
+        "Michael Roth"
+      ],
+      "journal": "Chemie Ingenieur Technik",
+      "date": "2026-10-29",
+      "oa": true,
+      "topic": "aviation",
+      "keywords": [
+        "Optimization",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.eiar.2026.108797",
+      "title": "Regional-specific deployment strategies for sustainable aviation fuel in China: A dynamic life cycle and multi-objective optimization",
+      "authors": [
+        "Yixuan Zhang",
+        "Mingxing Sun",
+        "Guangxin Liu",
+        "Xuechun Yang",
+        "Zhiwei Li",
+        "Yang Li",
+        "Yi Man",
+        "Linxiu Zhang"
+      ],
+      "journal": "Environmental Impact Assessment Review",
+      "date": "2026-10-28",
+      "oa": false,
+      "topic": "aviation",
+      "keywords": [
+        "Optimization",
+        "Multi-objective",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.egyr.2026.109867",
+      "title": "Battery Energy Storage System carbon footprint: Mode-of-operation and supply-chain influence",
+      "authors": [
+        "Luka Smajila",
+        "Farzin Golzar",
+        "Ketan Vaidya",
+        "Rafael Guedez"
+      ],
+      "journal": "Energy Reports",
+      "date": "2026-11-06",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1021/acs.energyfuels.6c03176",
+      "title": "HEFA-Derived Sustainable Aviation Fuel: A Review of Catalytic Upgrading, Techno-economic Viability, and Machine Learning-Guided Optimization",
+      "authors": [
+        "Md. Rubel",
+        "Sasipa Boonyubol",
+        "A. H. Ahmad",
+        "Cries Avian",
+        "A. S. M. Bakibillah",
+        "Muhammad Aziz",
+        "Jeffrey S. Cross"
+      ],
+      "journal": "Energy & Fuels",
+      "date": "2026-10-26",
+      "oa": true,
+      "topic": "aviation",
+      "keywords": [
+        "Optimization",
+        "Techno-economics",
+        "Sustainability"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Abstract Commercial aviation contributes approximately 2% of global anthropogenic CO2 emissions, while non-CO2 effects, including nitrogen oxides (NOx), soot/black carbon particles, and contrail-induced cirrus formation, substantially increase the total climate impact. Hydroprocessed esters and fatty acids synthetic paraffinic kerosene (HEFA-SPK) remains the most commercially deployed ASTM-certified sustainable aviation fuel (SAF) pathway, reducing life-cycle greenhouse gas (GHG) emissions by approximately 55–92% on a CO2-equivalent basis relative to conventional Jet A-1, with variations driven by feedstock type, hydrogen source, and life-cycle assessment methodology and assumptions. However, large-scale HEFA-SAF deployment remains constrained by catalyst deactivation, limited jet-range selectivity, high hydrogen demand, and volatile lipid feedstock costs. Unlike previous HEFA-SAF reviews that evaluated catalyst development, process conversion, and economic assessment in isolation, this work provides a multiscale integration framework that systematically links molecular-level catalyst mechanisms with techno-economic performance and machine learning (ML) optimization. Within this framework, catalyst selectivity among the “hydrodeoxygenation” (HDO), “decarboxylation” (DCX), and “decarbonylation” (DCN) pathways is directly connected to hydrogen consumption and the feedstock-dependent minimum jet fuel selling price (MJFSP), whereas “hydrocracking” and “hydroisomerization” efficiency are linked to hydrogen costs and process configurations. Drawing on the literature from 2017 to June 2026, this review critically evaluates the opportunities and limitations of ML across the HEFA-SAF value chain, emphasizing that ML-guided catalyst discovery requires rigorous experimental validation before industrial implementation. To address data fragmentation across the published literature, a standardized, integrated HEFA data set framework─combining catalyst-level descriptors, process-level parameters, techno-economic indicators and a 2025–2030 research roadmap─is introduced as the primary contribution. The roadmap identifies four critical priorities: extending catalyst lifetime under realistic feeds, reducing external hydrogen dependence, establishing reliable low-cost feedstock supply chains, and developing validated data sets for ML-driven optimization. By establishing explicit linkages across catalytic science, process engineering, techno-economic analysis, and data-driven tools, this review accelerates cost-competitive and scalable HEFA-SAF deployment."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.geosus.2026.100566",
+      "title": "Assessing virtual ecosystem services in the global metacoupled renewable energy supply chains",
+      "authors": [
+        "Zounachuan Sun",
+        "Bolin Yu",
+        "Yanni Cao",
+        "Yingjie Li",
+        "Zhenci Xu"
+      ],
+      "journal": "Geography and Sustainability",
+      "date": "2026-11-03",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.rineng.2026.113793",
+      "title": "Energy-logistics collaborative optimization for green ports incorporating Harbor transportation scheduling and multiple renewable energy sources",
+      "authors": [
+        "Ning Gao",
+        "Shuyao Ji",
+        "Hao Chen",
+        "Lixun Zhu",
+        "Abdelhakim Saim",
+        "Mohamed Benbouzid"
+      ],
+      "journal": "Results in Engineering",
+      "date": "2026-10-27",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Logistics",
+        "Optimization"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1108/aeat-05-2026-0150",
+      "title": "Balanced-lift wing-assisted hybrid airships for ultra-heavy wind turbine logistics",
+      "authors": [
+        "Luis Eduardo Juanicó"
+      ],
+      "journal": "Aircraft Engineering and Aerospace Technology",
+      "date": "2026-10-30",
+      "oa": false,
+      "topic": "renewables",
+      "keywords": [
+        "Logistics"
+      ]
+    },
+    {
+      "source": "Crossref",
+      "doi": "10.3390/su182110961",
+      "title": "Renewable Energy Integration in Mining: A Systematic Review of Technology Maturity, Cost–Emissions Trade-Offs, and Supply-Chain Sustainability",
+      "authors": [
+        "Nana Yaa Damtewaa Anti",
+        "Justina Senam Lotsu",
+        "Gilbert Yaw Bimpong",
+        "Kwaku Boakye"
+      ],
+      "journal": "Sustainability",
+      "date": "2026-10-28",
+      "oa": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Mining remains highly energy-intensive. Most sites still rely on diesel because of remote locations and continuous power needs. This dependence is expected to increase as mineral demand rises and ore grades decline. The sector contributes 4–7% of global greenhouse gas emissions. Research on renewable energy integration in mining has expanded but remains fragmented across power systems, mining engineering, life cycle assessment, and social science. This review synthesizes 120 studies spanning solar PV, onshore wind, hybrid microgrids, hydrogen and fuel cells, battery and mechanical storage, and haulage electrification. The review makes three contributions. First, it links operational sustainability outcomes to the upstream social and environmental impacts of mineral supply chains, a connection largely absent from the reviewed literature. Second, it presents a stratified maturity assessment of eleven technology families; solar PV, wind, and electrified haulage prove mature, while hydrogen, redox flow batteries, and pumped hydro remain largely confined to Arctic case studies. Third, it synthesizes cost and emissions outcomes across case studies, identifying a consistent trade-off between low-cost partial diesel offset and high-cost full site decarbonization. The review closes by defining the research frontier: integrated multi-source system design, long-duration storage validation, and unified operational and supply chain sustainability assessment.",
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1002/jci3.70053",
+      "title": "Critical Mineral Supply Chain Dependence and Carbon Decoupling: Global Policy Implications for the Energy Transition",
+      "authors": [
+        "Mojawir Ahmad Sadat",
+        "Deyi Xu"
+      ],
+      "journal": "Journal of Critical Infrastructure Policy",
+      "date": "2026-10-27",
+      "oa": false,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains",
+        "Energy transition"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.36948/ijfmr.2026.v08i05.89030",
+      "title": "Optimization of Superheating and Subcooling in the Production of Synthetic Fuels “Comparison Between a System Integrating a Refrigeration Machine and a System Without a Refrigeration Machine”",
+      "authors": [
+        "Jules NYEKE",
+        "Jacques KABWE",
+        "Alain KANONI",
+        "NARCISSE BABAKIDI"
+      ],
+      "journal": "International Journal For Multidisciplinary Research",
+      "date": "2026-10-10",
+      "oa": true,
+      "topic": "efuels",
+      "keywords": [
+        "Optimization"
+      ]
+    },
+    {
+      "source": "Crossref",
+      "doi": "10.1007/s12351-026-01104-6",
+      "title": "Scenario-based robust optimization for the design of a resilient and sustainable power supply chain network using energy storage system",
+      "authors": [
+        "Elyas Nemati"
+      ],
+      "journal": "Operational Research",
+      "date": "2026-10-16",
+      "oa": false,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains",
+        "Optimization",
+        "Uncertainty",
+        "Risk and resilience",
+        "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/bioengineering13101183",
+      "title": "CO2 Self-Sufficiency in Renewable Methanol Production from Biomethane and Biohydrogen: Techno-Economic Assessment for Spain",
+      "authors": [
+        "Arantza Rascón",
+        "José Ignacio Linares",
+        "Ana María Santos-Montes",
+        "Eva Arenas"
+      ],
+      "journal": "Bioengineering",
+      "date": "2026-10-11",
+      "oa": true,
+      "topic": "efuels",
+      "keywords": [
+        "Techno-economics"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Renewable methanol is commonly proposed either as biomethanol from biomass or biomethane reforming, or as e-methanol from CO2 hydrogenation using electrolytic hydrogen. This work proposes a third concept: CO2-self-sufficient biomethanol from biomethane, where biohydrogen and biogenic CO2 are internally produced through biomethane reforming with carbon capture and utilisation. Four process routes are assessed for Spain, combining conventional CO/H2 methanol synthesis and CO2/H2 hydrogenation. The proposed routes use biohydrogen rather than electrolytic hydrogen. In route 1 (baseline case), fossil methane and CO2 in conventional methanol production are replaced by renewable alternatives. Route 2 produces hydrogen and CO2 through steam biomethane reforming with carbon capture and utilisation, generating a CO2 surplus. Route 3 uses a fraction of biomethane to produce CO2 and biohydrogen, supplying the CO2 required by route 1 and yielding excess hydrogen. Finally, route 4 integrates routes 1 and 2, using the CO2 surplus from route 2 as feedstock for route 1. Routes 1 and 4 produce exclusively methanol and achieve the highest yields (108.6 t and 102.7 t per GWh-HHV of biomethane, respectively). All routes except route 1 are CO2 self-sufficient. A detailed techno-economic assessment of routes 1 and 4 gives methanol costs of 403–817 €/t and 496–933 €/t, respectively."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.cherd.2026.09.058",
+      "title": "Cost analysis of e-methanol production using possibilistic uncertainty model",
+      "authors": [
+        "Viet Hung Nguyen",
+        "Emma Laasonen",
+        "Tuomas Koiranen"
+      ],
+      "journal": "Chemical Engineering Research and Design",
+      "date": "2026-10-01",
+      "oa": true,
+      "topic": "efuels",
+      "keywords": [
+        "Uncertainty",
+        "Techno-economics"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.biombioe.2026.110138",
+      "title": "Assessing the potential of an integrated bio-/e-methanol production pathway from Saudi date palm fruit and its residues using process modelling, techno-economic analysis and life-cycle assessment",
+      "authors": [
+        "Renston Jake Fernandes",
+        "Mohammad Raghib Shakeel",
+        "Ducduy Nguyen",
+        "Hong G. Im",
+        "James W.G. Turner"
+      ],
+      "journal": "Biomass and Bioenergy",
+      "date": "2026-09-28",
+      "oa": true,
+      "topic": "efuels",
+      "keywords": [
+        "Techno-economics"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.energy.2026.142472",
+      "title": "Dynamic techno-economic assessment of carbon capture and utilisation for E-methanol production integrated in a local Danish energy system",
+      "authors": [
+        "Katinka Maack",
+        "Reza Shirmohammadi",
+        "Ciprian Cimpan",
+        "Hossein Nami"
+      ],
+      "journal": "Energy",
+      "date": "2026-09-17",
+      "oa": true,
+      "topic": "efuels",
+      "keywords": [
+        "Techno-economics"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.fuel.2026.141247",
+      "title": "Yield optimization of power-to-liquid kerosene via Fischer-Tropsch synthesis",
+      "authors": [
+        "Mohammed Owais Khokar",
+        "Simil Shajan",
+        "Simon Maier",
+        "Nathanael Heimann",
+        "Ralph-Uwe Dietrich"
+      ],
+      "journal": "Fuel",
+      "date": "2026-09-08",
+      "oa": true,
+      "topic": "efuels",
+      "keywords": [
+        "Optimization"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/eng7080426",
+      "title": "Intelligent On-Demand Green Hydrogen Production for Synthetic Fuels via PSO- and GA-Optimized Inverse Neural Controllers",
+      "authors": [
+        "Marisol Coba-Martínez",
+        "Jarniel García-Morales",
+        "Gerardo-Vicente Guerrero-Ramírez",
+        "Marisol Cervantes-Bobadilla",
+        "Esteban-Osvaldo Guerrero-Ramírez",
+        "Ivetteh-Viginia Medina-Medina",
+        "Manuel Adam-Medina"
+      ],
+      "journal": "Eng",
+      "date": "2026-08-21",
+      "oa": true,
+      "topic": "efuels",
+      "keywords": [
+        "Optimization"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Green hydrogen is a key energy carrier in Power-to-Liquid (PtL) pathways for the production of sustainable synthetic fuels, contributing to the decarbonization of the industrial and transport sectors. However, the intermittent nature of renewable energy sources and the variable hydrogen requirements needed to maintain the appropriate stoichiometric ratio for synthesis processes necessitate regulating hydrogen production according to process demand, rather than maximizing its generation. This article proposes an intelligent control strategy for alkaline water electrolysis, in which the hydrogen production target is determined from the stoichiometric requirements of synthetic methanol production, based on available carbon dioxide. ANN models were developed using the experimental data, incorporating both classical and conformable activation functions in the hidden layer. Based on the selected models, the ANNi was formulated, and PSO and GA were used to determine the required feed current according to hydrogen demand. The proposed methodology was evaluated under a dynamic hydrogen-demand profile derived from the stoichiometric requirements of methanol synthesis. The results show that the proposed controllers closely track changes in hydrogen demand. After each change in the setpoint, the H2/CO2 ratio returned to a ±2% band around the stoichiometric setpoint in approximately 0.98 s for ICANNi-PSO and 0.96 s for ICANNi-GA. Furthermore, some conformable activation functions achieved performance comparable to that of classical activation functions while using fewer neurons in the hidden layer. Both optimization algorithms provided comparable tracking performance under the evaluated conditions."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/en19153544",
+      "title": "Optimal Pathways for E-Fuel Production from Renewable Sources: A Techno-Economic Comparison of Green Hydrogen and Synthetic Methane",
+      "authors": [
+        "Christian Trovò",
+        "Vito Introna",
+        "Annalisa Santolamazza",
+        "Stefano Mazzoni"
+      ],
+      "journal": "Energies",
+      "date": "2026-07-28",
+      "oa": true,
+      "topic": "efuels",
+      "keywords": [
+        "Techno-economics"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "The present work proposes a holistic techno-economic framework for the production of green hydrogen and synthetic methane from a dedicated 18.8 MW renewable park (13.8 MW wind and 5 MW photovoltaic) in southern Italy. A Mixed-Integer Linear Programme optimises the hourly dispatch of the electrolyser, the battery, and the bi-directional grid connection over a full-year horizon (8760 h) while meeting an annual target of 600,000 kgH2. Two downstream pathways are compared: compressed-hydrogen transport by tube trailer at 200, 400, and 600 km, and on-site catalytic methanation via the Sabatier reaction. The assessment is deliberately restricted to the cost side, so that the two carriers are compared on a robust, price-agnostic levelised cost basis. Operated in an import-free mode to guarantee hydrogen with zero operational carbon emissions, the optimisation co-determines a cost-optimal battery capacity of 18 MWh. The levelised cost of hydrogen (LCOH) ranges between 9.55 and 10.27 €/kgH2 at the gate, rising to 11.17–12.33 €/kgH2 with transport, whereas the levelised cost of synthetic methane is 5.67 €/kgCH4. On an energy basis, hydrogen is more competitive (0.335–0.370 €/kWh) compared to methane (0.409 €/kWh). A structured sensitivity analysis shows that a grid connection of 10 MW or more renders the battery unnecessary and lowers the gate LCOH to 8.26 €/kg, and ranks the renewable CAPEX and the discount rate as the dominant cost drivers. The produced hydrogen is essentially carbon-free at the gate, with the only residual emissions (0.014–0.041 kgCO2/kWh) arising from its diesel trucking."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.cjche.2026.06.021",
+      "title": "A two-step design approach for renewable methanol-ammonia co-production systems under multiscale temporal fluctuations in supply and demand",
+      "authors": [
+        "Jianping Tang",
+        "Jing Wang",
+        "Le Wu",
+        "Lixia Kang",
+        "Yongzhong Liu"
+      ],
+      "journal": "Chinese Journal of Chemical Engineering",
+      "date": "2026-07-25",
+      "oa": false,
+      "topic": "efuels",
+      "keywords": [
+        "Process design"
+      ]
+    },
+    {
+      "source": "Crossref",
+      "doi": "10.1080/00207543.2026.2688945",
+      "title": "Simulation-based planning system for a power to methanol supply chain",
+      "authors": [
+        "Yohanes Kristianto",
+        "Niels Gorm Malý Rytter",
+        "Rui Goncalves",
+        "Melika Sadat Taslimi",
+        "Ali Khosravi"
+      ],
+      "journal": "International Journal of Production Research",
+      "date": "2026-07-09",
+      "oa": null,
+      "topic": "efuels",
+      "keywords": [
+        "Supply chains"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.nexres.2026.102125",
+      "title": "Design and simulation of a smart microgrid for e-methanol production unit in morocco",
+      "authors": [
+        "Yahya El Kamouss",
+        "Azzouz Loukdache",
+        "Tasnime Bouanou",
+        "Omrane Derhy",
+        "Ayoub Hirt"
+      ],
+      "journal": "Next Research",
+      "date": "2026-07-09",
+      "oa": false,
+      "topic": "efuels",
+      "keywords": []
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.ces.2026.124367",
+      "title": "Optimal design of a renewable methanol-ammonia co-production system under carbon emission and resource utilization constraints",
+      "authors": [
+        "Jianping Tang",
+        "Le Wu",
+        "Jing Wang",
+        "Lixia Kang",
+        "Yongzhong Liu"
+      ],
+      "journal": "Chemical Engineering Science",
+      "date": "2026-06-04",
+      "oa": false,
+      "topic": "efuels",
+      "keywords": [
+        "Process design"
+      ]
+    }
+  ]
+}
