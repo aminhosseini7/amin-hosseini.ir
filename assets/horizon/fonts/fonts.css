@@ -16,6 +16,16 @@
   src: url("./serif-italic.woff2") format("woff2");
 }
 
+/* The English homepage tagline uses the 500 instance of Libre Baskerville. */
+@font-face {
+  font-family: "Libre Baskerville";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./serif-italic-500.woff2") format("woff2");
+  unicode-range: U+0020-007E;
+}
+
 @font-face {
   font-family: "DM Sans";
   font-style: normal;

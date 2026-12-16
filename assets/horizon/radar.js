@@ -172,16 +172,38 @@
       results.children[index]?.querySelector('a')?.focus({preventScroll:true});
     });
   }
-  const editions = [read('/assets/radar.json')];
-  // GitHub Pages may not rebuild on a scheduled bot commit. Request the validated default-branch edition too.
-  if (['amin-hosseini.ir','www.amin-hosseini.ir','aminhosseini7.github.io'].includes(location.hostname)) {
-    editions.push(read('https://raw.githubusercontent.com/aminhosseini7/amin-hosseini.ir/main/assets/radar.json'));
-  }
-  Promise.allSettled(editions).then(() => {
+  async function loadRadar() {
+    const hosted = ['amin-hosseini.ir','www.amin-hosseini.ir','aminhosseini7.github.io'].includes(location.hostname);
+    const editions = [read('/assets/radar.json')];
+    // Let the full radar check for newer records immediately. The homepage
+    // only needs the mirror if the last daily edition is late or unavailable.
+    if (preview) {
+      await Promise.allSettled(editions);
+      const maxAge = 26 * 60 * 60 * 1000;
+      if (!hosted || (active && Date.now() - Date.parse(active.updated) < maxAge)) return;
+    }
+    if (hosted) {
+      editions.push(read('https://raw.githubusercontent.com/aminhosseini7/amin-hosseini.ir/main/assets/radar.json'));
+    }
+    await Promise.allSettled(editions);
     if (active || preview) return;
     status.textContent = t('The research feed is temporarily unavailable. ','فهرست مقاله‌ها موقتاً در دسترس نیست. ');
     const retry = element('button',t('Retry','تلاش دوباره'),'btn');
     retry.addEventListener('click',() => location.reload());
     status.append(retry);
-  });
+  }
+
+  function watchPreview() {
+    if (!('IntersectionObserver' in window)) return loadRadar();
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      loadRadar();
+    }, {rootMargin:'400px 0px'});
+    observer.observe(preview);
+  }
+
+  if (!preview) loadRadar();
+  else if (document.readyState === 'complete') watchPreview();
+  else window.addEventListener('load',watchPreview,{once:true});
 })();
