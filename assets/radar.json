@@ -1,11 +1,31 @@
 {
-  "updated": "2026-12-16T07:02:35Z",
+  "updated": "2026-12-17T10:08:38Z",
   "sources": [
     "OpenAlex",
     "Crossref"
   ],
   "partial": false,
   "papers": [
+    {
+      "source": "OpenAlex",
+      "doi": "10.30988/jmil.v10i2.1808",
+      "title": "Fuzzy Logic Based Decision Support for Logistics in Biogas Value Chains under Input Quality Variability",
+      "authors": [
+        "Irna Ekawati",
+        "Feri Afrinaldi",
+        "Syamsul Anwar",
+        "Amin Safwan Alikasturi",
+        "Alizar Hasan"
+      ],
+      "journal": "Jurnal Manajemen Industri dan Logistik",
+      "date": "2026-12-16",
+      "oa": true,
+      "topic": "bioenergy",
+      "keywords": [
+        "Logistics",
+        "Uncertainty"
+      ]
+    },
     {
       "source": "OpenAlex",
       "doi": "10.3390/logistics10120303",
@@ -111,6 +131,28 @@
     },
     {
       "source": "OpenAlex",
+      "doi": "10.3390/en19246143",
+      "title": "Advances and Challenges in Process Development for Sustainable Aviation Fuels from Biogenic Feedstocks",
+      "authors": [
+        "Aristide Giuliano",
+        "Nicola Pierro",
+        "Pietro Garzone",
+        "Antonio Caporusso",
+        "Isabella De Bari"
+      ],
+      "journal": "Energies",
+      "date": "2026-12-15",
+      "oa": true,
+      "topic": "aviation",
+      "keywords": [
+        "Feedstocks",
+        "Sustainability"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "This review assessed the valorization of different feedstocks for liquid biofuel production, with particular emphasis on sustainable aviation fuel (SAF). Triglycerides, carbohydrate-rich materials, lignocellulosic biomass, biowastes, digestates, lignin, and biogenic CO2 were compared in terms of conversion potential, energy efficiency, carbon yield, production cost, carbon intensity, and technology readiness level. Feedstock quality strongly influenced process performance and fuel quality. Triglyceride-based pathways showed the best performance, with useful carbon yields often exceeding 80% and energy efficiencies approaching 80% for mature HEFA-SPK routes. Conversely, lignocellulosic and wet residues required more severe processing and greater external energy inputs, with energy efficiencies frequently below 40% for carbohydrate-rich biomass and net efficiencies below 60% for several hydrogen-intensive routes. Hydrogen plays a crucial role in upgrading oxygen-rich intermediates into drop-in fuels; consequently, gross energy efficiency can be misleading when hydrogen and other external energy inputs are excluded. For ethanol-to-jet SAF, carbon intensity ranged from about 20 kgCO2/GJ for lignocellulosic ethanol to more than 80 kgCO2/GJ for first-generation ethanol, while only the latter was currently economically competitive, at approximately €60/GJ compared with €40–50/GJ for fossil aviation fuel. Fischer–Tropsch SAF achieved low emissions (20–30 kgCO2/GJ) but remained expensive, at roughly €100–140/GJ. HEFA-SPK was economically competitive (€20–60/GJ), but low carbon intensity was restricted to limited-availability used cooking oil; other lipid feedstocks could exceed 50 kgCO2/GJ. A combined assessment of carbon intensity and production cost therefore confirms that no single pathway simultaneously minimizes both emissions and cost, highlighting the need for feedstock diversification, low-carbon hydrogen, and improved process integration."
+    },
+    {
+      "source": "OpenAlex",
       "doi": "10.1016/j.jclepro.2026.150211",
       "title": "Sustainable aviation fuel from power-to-liquid pathways: a comparative techno-economic and life cycle emission assessment",
       "authors": [
@@ -210,6 +252,26 @@
       "keywords": [
         "Feedstocks",
         "Sustainability"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.jenvman.2026.131616",
+      "title": "Supply chain disruptions and renewable energy demand: Implications for energy transition",
+      "authors": [
+        "Riazullah Shinwari",
+        "Junyi Feng",
+        "Giray Gozgor",
+        "Irfan Saleem"
+      ],
+      "journal": "Journal of Environmental Management",
+      "date": "2026-12-16",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains",
+        "Risk and resilience",
+        "Energy transition"
       ]
     },
     {
@@ -848,25 +910,6 @@
     },
     {
       "source": "OpenAlex",
-      "doi": "10.3897/silvabalcanica.27.e212548",
-      "title": "Web-based dashboard for integrating bio-hub and biomass supply chain case studies: a global SWOT-based review",
-      "authors": [
-        "Mohammad Reza Ghaffariyan",
-        "Saskia de Klerk",
-        "Sanjeev Kumar Srivastava"
-      ],
-      "journal": "Silva Balcanica",
-      "date": "2026-10-30",
-      "oa": true,
-      "topic": "bioenergy",
-      "keywords": [
-        "Supply chains"
-      ],
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "abstract": "Biomass supply chains and bio-hubs play a key role in facilitating the mobilisation, pre-processing, and valorisation of biomass from agricultural and forestry systems into higher-value bio-based products. To improve accessibility and comparability of international case studies, a web-based dashboard was developed to integrate Strengths, Weaknesses, Opportunities, and Threats (SWOT) from multiple bio-hub and biomass supply chain studies. The platform consolidates case studies from Europe, North and South America, Asia, and Australia, enabling spatial visualisation and comparative analysis of sustainability and operational characteristics. The dashboard was developed using ArcGIS Online and ArcGIS Pro, combining geospatial data with structured SWOT datasets derived from published IEA Bioenergy Task 43 activities and associated international case studies. A total of 27 case studies across two project phases were integrated into the system, including both bio-hub-specific and broader biomass supply chain systems. The results demonstrate that while biomass availability and infrastructure represent key strengths across regions, major constraints include financial risks, organisational complexity, and policy uncertainty. Opportunities are largely associated with value addition, market expansion, and the development of a circu-lar bioeconomy, whereas threats are linked to environmental sustainability risks, market instability, and governance challenges. The dashboard provides a single-access platform for researchers, planners, and industry stakeholders to compare biomass systems globally and supports evidence-based decision-making for sustainable bioeconomy development."
-    },
-    {
-      "source": "OpenAlex",
       "doi": "10.1016/j.energy.2026.142759",
       "title": "A techno-economic analysis of compressed and liquefied hydrogen supply chains for heavy-duty hydrogen refueling stations",
       "authors": [
@@ -1017,31 +1060,6 @@
     },
     {
       "source": "OpenAlex",
-      "doi": "10.1021/acs.energyfuels.6c03176",
-      "title": "HEFA-Derived Sustainable Aviation Fuel: A Review of Catalytic Upgrading, Techno-economic Viability, and Machine Learning-Guided Optimization",
-      "authors": [
-        "Md. Rubel",
-        "Sasipa Boonyubol",
-        "A. H. Ahmad",
-        "Cries Avian",
-        "A. S. M. Bakibillah",
-        "Muhammad Aziz",
-        "Jeffrey S. Cross"
-      ],
-      "journal": "Energy & Fuels",
-      "date": "2026-10-26",
-      "oa": true,
-      "topic": "aviation",
-      "keywords": [
-        "Optimization",
-        "Techno-economics",
-        "Sustainability"
-      ],
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "abstract": "Abstract Commercial aviation contributes approximately 2% of global anthropogenic CO2 emissions, while non-CO2 effects, including nitrogen oxides (NOx), soot/black carbon particles, and contrail-induced cirrus formation, substantially increase the total climate impact. Hydroprocessed esters and fatty acids synthetic paraffinic kerosene (HEFA-SPK) remains the most commercially deployed ASTM-certified sustainable aviation fuel (SAF) pathway, reducing life-cycle greenhouse gas (GHG) emissions by approximately 55–92% on a CO2-equivalent basis relative to conventional Jet A-1, with variations driven by feedstock type, hydrogen source, and life-cycle assessment methodology and assumptions. However, large-scale HEFA-SAF deployment remains constrained by catalyst deactivation, limited jet-range selectivity, high hydrogen demand, and volatile lipid feedstock costs. Unlike previous HEFA-SAF reviews that evaluated catalyst development, process conversion, and economic assessment in isolation, this work provides a multiscale integration framework that systematically links molecular-level catalyst mechanisms with techno-economic performance and machine learning (ML) optimization. Within this framework, catalyst selectivity among the “hydrodeoxygenation” (HDO), “decarboxylation” (DCX), and “decarbonylation” (DCN) pathways is directly connected to hydrogen consumption and the feedstock-dependent minimum jet fuel selling price (MJFSP), whereas “hydrocracking” and “hydroisomerization” efficiency are linked to hydrogen costs and process configurations. Drawing on the literature from 2017 to June 2026, this review critically evaluates the opportunities and limitations of ML across the HEFA-SAF value chain, emphasizing that ML-guided catalyst discovery requires rigorous experimental validation before industrial implementation. To address data fragmentation across the published literature, a standardized, integrated HEFA data set framework─combining catalyst-level descriptors, process-level parameters, techno-economic indicators and a 2025–2030 research roadmap─is introduced as the primary contribution. The roadmap identifies four critical priorities: extending catalyst lifetime under realistic feeds, reducing external hydrogen dependence, establishing reliable low-cost feedstock supply chains, and developing validated data sets for ML-driven optimization. By establishing explicit linkages across catalytic science, process engineering, techno-economic analysis, and data-driven tools, this review accelerates cost-competitive and scalable HEFA-SAF deployment."
-    },
-    {
-      "source": "OpenAlex",
       "doi": "10.1016/j.geosus.2026.100566",
       "title": "Assessing virtual ecosystem services in the global metacoupled renewable energy supply chains",
       "authors": [
@@ -1149,25 +1167,6 @@
       "topic": "efuels",
       "keywords": [
         "Optimization"
-      ]
-    },
-    {
-      "source": "Crossref",
-      "doi": "10.1007/s12351-026-01104-6",
-      "title": "Scenario-based robust optimization for the design of a resilient and sustainable power supply chain network using energy storage system",
-      "authors": [
-        "Elyas Nemati"
-      ],
-      "journal": "Operational Research",
-      "date": "2026-10-16",
-      "oa": false,
-      "topic": "renewables",
-      "keywords": [
-        "Supply chains",
-        "Optimization",
-        "Uncertainty",
-        "Risk and resilience",
-        "Sustainability"
       ]
     },
     {
