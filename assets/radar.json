@@ -1,11 +1,30 @@
 {
-  "updated": "2026-12-17T10:08:38Z",
+  "updated": "2026-12-18T09:51:55Z",
   "sources": [
     "OpenAlex",
     "Crossref"
   ],
   "partial": false,
   "papers": [
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.rtbm.2026.101994",
+      "title": "Policy-driven decarbonization strategies for air cargo logistics integrating carbon trading and sustainable aviation fuel adoption",
+      "authors": [
+        "Junhao Wen",
+        "Ji Chen",
+        "Yuzhou Ren",
+        "Rui Qiu"
+      ],
+      "journal": "Research in Transportation Business & Management",
+      "date": "2026-12-18",
+      "oa": false,
+      "topic": "aviation",
+      "keywords": [
+        "Logistics",
+        "Sustainability"
+      ]
+    },
     {
       "source": "OpenAlex",
       "doi": "10.30988/jmil.v10i2.1808",
@@ -253,6 +272,48 @@
         "Feedstocks",
         "Sustainability"
       ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1007/s44438-026-00050-2",
+      "title": "Rare earth elements and the finance of the energy transition: market connectedness, supply chain risk and investment flows",
+      "authors": [
+        "Gayithri Kuruppu",
+        "Nimila Dushyantha"
+      ],
+      "journal": "Carbon Neutral Systems",
+      "date": "2026-12-17",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains",
+        "Risk and resilience",
+        "Energy transition"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Abstract Rare earth elements (REEs) are used in the permanent magnets of many wind turbine and electric vehicle drive designs, and their refining and magnet manufacturing are concentrated in China. REE supply risk therefore has financial consequences for investors and public budgets, with potential implications for project financing. This structured narrative review assessed 71 full-text studies from a database search, synthesised 60 of them (26 core and 34 contextual) and appraised each core study against five quality criteria. The evidence is organised by transmission link, from material exposure to the actor that bears the risk, the financial variable affected and the deployment outcome. Evidence is strongest for listed equities. REE equity series are positively connected with clean energy indices and act mainly as net receivers of shocks in multivariate models. In one 2015–2024 study, the REMX exchange-traded fund reduced clean energy portfolio variance by about 6–36%, against 63–82% for gold, and failed hedge and safe-haven tests. In one study using a Bayesian structural vector autoregression, a news-based REE uncertainty shock was followed by lower expected decarbonisation investment, a financial-market indicator rather than observed deployment. In the reviewed cases, public REE finance reflects strategic rather than commercial valuation. Eight Australian projects hold A$8.6 billion in public financing commitments, not disbursements. Separately, a simulated 0.5 t/year South Korean midstream pathway reduced a modelled shortage by 0.056%. The cost-of-capital model reviewed omits critical-material risk, and the links from magnet shortages to project cash flows and financing costs remain untested."
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/en19246173",
+      "title": "Sustainability Drivers of Electric Vehicle Battery Supply Chains in the Renewable Energy Transition: An Integrated Fuzzy AHP–DEMATEL Framework",
+      "authors": [
+        "Muhammad Mansoor",
+        "Muhammet Enis Bulak",
+        "Orkun Kozanoglu"
+      ],
+      "journal": "Energies",
+      "date": "2026-12-16",
+      "oa": true,
+      "topic": "renewables",
+      "keywords": [
+        "Supply chains",
+        "Uncertainty",
+        "Sustainability",
+        "Energy transition"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Sustainability assessment in electric vehicle (EV) battery supply chains requires prioritizing competing environmental, economic, and social criteria while accounting for uncertainty and perceived interdependencies. This study applies a consistency-screened Fuzzy AHP–Fuzzy DEMATEL framework to nine Triple Bottom Line (TBL) criteria in the Turkish EV battery supply-chain context. Fuzzy AHP estimates criterion importance, while Fuzzy DEMATEL characterizes expert-perceived directional influence. Renewable Energy Utilization (C2) has the highest importance weight (0.1578) and strongest positive net influence (R−C = 0.3023), and Carbon Emission Reduction (C1) ranks second by weight (0.1463), but its net influence is close to zero (0.0057). A supplementary TOPSIS preference-optimization comparison ranks C2 first under three weighting scenarios. Output-level weight perturbations and DEMATEL threshold tests likewise support the stability of C2 within the examined assumptions. The contribution is a transparent, two-dimensional strategic classification that distinguishes high-priority potential leverage factors from important dependent outcomes."
     },
     {
       "source": "OpenAlex",
@@ -1018,30 +1079,6 @@
     },
     {
       "source": "OpenAlex",
-      "doi": "10.1016/j.eiar.2026.108797",
-      "title": "Regional-specific deployment strategies for sustainable aviation fuel in China: A dynamic life cycle and multi-objective optimization",
-      "authors": [
-        "Yixuan Zhang",
-        "Mingxing Sun",
-        "Guangxin Liu",
-        "Xuechun Yang",
-        "Zhiwei Li",
-        "Yang Li",
-        "Yi Man",
-        "Linxiu Zhang"
-      ],
-      "journal": "Environmental Impact Assessment Review",
-      "date": "2026-10-28",
-      "oa": false,
-      "topic": "aviation",
-      "keywords": [
-        "Optimization",
-        "Multi-objective",
-        "Sustainability"
-      ]
-    },
-    {
-      "source": "OpenAlex",
       "doi": "10.1016/j.egyr.2026.109867",
       "title": "Battery Energy Storage System carbon footprint: Mode-of-operation and supply-chain influence",
       "authors": [
@@ -1111,44 +1148,6 @@
       "topic": "renewables",
       "keywords": [
         "Logistics"
-      ]
-    },
-    {
-      "source": "Crossref",
-      "doi": "10.3390/su182110961",
-      "title": "Renewable Energy Integration in Mining: A Systematic Review of Technology Maturity, Cost–Emissions Trade-Offs, and Supply-Chain Sustainability",
-      "authors": [
-        "Nana Yaa Damtewaa Anti",
-        "Justina Senam Lotsu",
-        "Gilbert Yaw Bimpong",
-        "Kwaku Boakye"
-      ],
-      "journal": "Sustainability",
-      "date": "2026-10-28",
-      "oa": true,
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "abstract": "Mining remains highly energy-intensive. Most sites still rely on diesel because of remote locations and continuous power needs. This dependence is expected to increase as mineral demand rises and ore grades decline. The sector contributes 4–7% of global greenhouse gas emissions. Research on renewable energy integration in mining has expanded but remains fragmented across power systems, mining engineering, life cycle assessment, and social science. This review synthesizes 120 studies spanning solar PV, onshore wind, hybrid microgrids, hydrogen and fuel cells, battery and mechanical storage, and haulage electrification. The review makes three contributions. First, it links operational sustainability outcomes to the upstream social and environmental impacts of mineral supply chains, a connection largely absent from the reviewed literature. Second, it presents a stratified maturity assessment of eleven technology families; solar PV, wind, and electrified haulage prove mature, while hydrogen, redox flow batteries, and pumped hydro remain largely confined to Arctic case studies. Third, it synthesizes cost and emissions outcomes across case studies, identifying a consistent trade-off between low-cost partial diesel offset and high-cost full site decarbonization. The review closes by defining the research frontier: integrated multi-source system design, long-duration storage validation, and unified operational and supply chain sustainability assessment.",
-      "topic": "renewables",
-      "keywords": [
-        "Supply chains",
-        "Sustainability"
-      ]
-    },
-    {
-      "source": "OpenAlex",
-      "doi": "10.1002/jci3.70053",
-      "title": "Critical Mineral Supply Chain Dependence and Carbon Decoupling: Global Policy Implications for the Energy Transition",
-      "authors": [
-        "Mojawir Ahmad Sadat",
-        "Deyi Xu"
-      ],
-      "journal": "Journal of Critical Infrastructure Policy",
-      "date": "2026-10-27",
-      "oa": false,
-      "topic": "renewables",
-      "keywords": [
-        "Supply chains",
-        "Energy transition"
       ]
     },
     {
