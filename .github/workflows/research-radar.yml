@@ -19,13 +19,17 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - name: Read and validate journal metadata
         run: python3 scripts/refresh_radar.py
-      - name: Commit only the validated radar feed
+      - name: Refresh sitemap from Git history
+        run: python3 scripts/update_sitemap.py
+      - name: Commit validated radar feed and sitemap
         run: |
-          git add -- assets/radar.json
+          git add -- assets/radar.json sitemap.xml
           if git diff --cached --quiet; then
             exit 0
           fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh Global Research Radar' -- assets/radar.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh Global Research Radar' -- assets/radar.json sitemap.xml
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

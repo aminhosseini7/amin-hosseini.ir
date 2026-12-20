@@ -65,6 +65,11 @@
     title.href = sourceLink(paper);
     heading.append(title);
     const meta = [topics[paper.topic][0], calendar.format(new Date(paper.date))];
+    const relevance = paper.relevance || (paper.topic !== "renewables" && /supply[ -]?(?:chain|network)|logistic|facility (?:location|siting)|network design|feedstock (?:sourcing|supply)/i.test(paper.title) ? "core" : "related");
+    if (relevance) meta.push(relevance === "core" ? t("Fuel supply networks","شبکه تأمین سوخت") : t("Related research","پژوهش مرتبط"));
+    if (paper.date_basis === 'published-online') meta.push(t('Online publication','انتشار آنلاین'));
+    if (paper.date_basis === 'published-print') meta.push(t('Print publication','انتشار چاپی'));
+    if (paper.doi_status === 'unverified') meta.push(t('DOI not verified','DOI تأییدنشده'));
     if (paper.oa === true) meta.push(t('Open access','دسترسی آزاد'));
     if (paper.oa === false) meta.push(t('Restricted access','دسترسی محدود'));
     body.append(element('p',meta.join(' · '),'radar-meta'),heading);
@@ -107,11 +112,13 @@
       : t('No matching papers.','مقاله‌ای با این مشخصات پیدا نشد.');
   }
   function filter() {
+    if (!active) return;
     const fields = form.elements;
     const query = clean(fields.q.value.trim()).split(/\s+/);
     const topic = fields.topic.value;
     matching = active.papers.filter(paper => {
       if (topic && topic !== paper.topic) return false;
+      if (fields.scope?.value === "core" && (paper.relevance || (paper.topic !== "renewables" && /supply[ -]?(?:chain|network)|logistic|facility (?:location|siting)|network design|feedstock (?:sourcing|supply)/i.test(paper.title) ? "core" : "related")) !== "core") return false;
       if (fields.open.checked && paper.oa !== true) return false;
       const corpus = clean([paper.title,paper.journal,paper.doi,...paper.authors,...paper.keywords,...topics[paper.topic]].join(' '));
       return query.every(word => corpus.includes(word));
@@ -125,8 +132,9 @@
     if (active && active.updated >= feed.updated) return;
     active = feed;
     if (preview) {
-      const [first, second] = feed.papers;
-      const different = feed.papers.find(paper => paper.topic !== first.topic);
+      const latest = [...feed.papers].sort((a,b) => b.date.localeCompare(a.date));
+      const [first, second] = latest;
+      const different = latest.find(paper => paper.topic !== first.topic);
       preview.replaceChildren(...[first, different || second].filter(Boolean).map(previewEntry));
       return;
     }
@@ -150,7 +158,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 9000);
     try {
-      const response = await fetch(url,{signal:controller.signal, referrerPolicy:'no-referrer', credentials:'omit'});
+      const response = await fetch(url,{signal:controller.signal, referrerPolicy:'no-referrer', credentials:'omit', cache:'no-cache'});
       if (!response.ok) throw new Error('Missing edition');
       const feed = await response.json();
       if (!feed.papers?.length || !Array.isArray(feed.sources) || !feed.papers.every(valid)
@@ -173,19 +181,9 @@
     });
   }
   async function loadRadar() {
-    const hosted = ['amin-hosseini.ir','www.amin-hosseini.ir','aminhosseini7.github.io'].includes(location.hostname);
-    const editions = [read('/assets/radar.json')];
-    // Let the full radar check for newer records immediately. The homepage
-    // only needs the mirror if the last daily edition is late or unavailable.
-    if (preview) {
-      await Promise.allSettled(editions);
-      const maxAge = 26 * 60 * 60 * 1000;
-      if (!hosted || (active && Date.now() - Date.parse(active.updated) < maxAge)) return;
-    }
-    if (hosted) {
-      editions.push(read('https://raw.githubusercontent.com/aminhosseini7/amin-hosseini.ir/main/assets/radar.json'));
-    }
-    await Promise.allSettled(editions);
+    // The hosting cron already synchronizes this edition. Never require GitHub
+    // access from a visitor's browser.
+    await Promise.allSettled([read('/assets/radar.json')]);
     if (active || preview) return;
     status.textContent = t('The research feed is temporarily unavailable. ','فهرست مقاله‌ها موقتاً در دسترس نیست. ');
     const retry = element('button',t('Retry','تلاش دوباره'),'btn');

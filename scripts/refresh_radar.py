@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / "assets/radar.json"
 USER_AGENT = "GlobalResearchRadar/1.0 (https://amin-hosseini.ir/)"
 WINDOW = timedelta(days=210)
-PER_TOPIC = 14
+PER_TOPIC = 30
+MAX_PAPERS = 120
 
 # A title match in both topic and decision context keeps broad energy queries on topic.
 NETWORK = r"supply[ -]?(?:chain|network)|logistic|facility (?:location|siting)|network design|feedstock (?:sourcing|supply)"
@@ -144,6 +145,7 @@ def crossref(row, today):
         "authors": authors,
         "journal": text(row["container-title"][0]),
         "date": crossref_date(row),
+        "date_basis": next((field for field in ("published-online", "published", "published-print") if len(row.get(field, {}).get("date-parts", [[]])[0]) == 3), "unknown"),
         "oa": None,
         **licensed_abstract(row, today),
     }
@@ -167,6 +169,7 @@ def openalex(row):
         "authors": [name for name in names if name],
         "journal": name,
         "date": row["publication_date"],
+        "date_basis": "openalex-publication-date",
         "oa": (row.get("open_access") or {}).get("is_oa"),
     }
 
@@ -193,6 +196,8 @@ def classify(paper, today, owner_dois):
         ):
             return None
     paper["topic"] = topic
+    # Keep adjacent energy research discoverable, without treating it as core fuel-network design.
+    paper["relevance"] = "core" if topic != "renewables" and re.search(NETWORK, title) else "related"
     paper["keywords"] = [label for label, pattern in TAGS.items() if re.search(pattern, title)]
     return paper
 
@@ -231,7 +236,7 @@ def read_sources(today, owner_dois):
             except (OSError, HTTPException, ValueError, KeyError, TypeError) as error:
                 print(f"::warning::{source} query failed ({type(error).__name__}). Using available records.")
                 incomplete = True
-                break
+                continue
             for item in batch:
                 try:
                     candidate = openalex(item) if source == "OpenAlex" else crossref(item, today)
@@ -255,8 +260,8 @@ def read_sources(today, owner_dois):
 def ranking(paper):
     # The bonuses are days of recency. Strong relevance cannot hide newer work indefinitely.
     score = date.fromisoformat(paper["date"]).toordinal()
-    if paper["topic"] != "renewables":
-        score += 21
+    if paper.get("relevance") == "core":
+        score += 35
     if re.search(NETWORK, paper["title"], re.I):
         score += 14
     if {"Optimization", "Facility location", "Network design"}.intersection(paper["keywords"]):
@@ -271,6 +276,8 @@ def select(papers):
         topic = paper["topic"]
         if title_id in titles or totals[topic] >= PER_TOPIC:
             continue
+        if len(result) >= MAX_PAPERS:
+            break
         totals[topic] += 1
         titles.add(title_id)
         result.append(paper)
@@ -281,6 +288,8 @@ def enrich(papers, today):
     """Verify OpenAlex hits in small DOI batches and add strictly licensed Crossref abstracts."""
     candidates = {p["doi"]: p for p in papers if p["source"] == "OpenAlex"}
     ids = list(candidates)
+    unavailable = set()
+    complete = True
     for offset in range(0, len(ids), 20):
         batch = ids[offset:offset+20]
         params = {
@@ -289,14 +298,39 @@ def enrich(papers, today):
         }
         try:
             rows = fetch("https://api.crossref.org/works", params)["message"]["items"]
+            matched = set()
             for row in rows:
                 doi = doi_id(row["DOI"])
-                if doi in candidates and not row.get("update-to"):
-                    candidates[doi].update(licensed_abstract(row, today))
+                if doi not in candidates:
+                    continue
+                matched.add(doi)
+                if row.get("update-to"):
+                    unavailable.add(doi)
+                    continue
+                candidates[doi].update(licensed_abstract(row, today))
+                candidates[doi]["doi_status"] = "registered-crossref"
+            for doi in set(batch) - matched:
+                # A DOI may be registered outside Crossref. Only a definitive
+                # DOI resolver 404 removes it; timeouts are not proof of invalidity.
+                request = Request("https://doi.org/" + doi, headers={"User-Agent": USER_AGENT}, method="HEAD")
+                try:
+                    with urlopen(request, timeout=8) as response:
+                        candidates[doi]["doi_status"] = "resolved"
+                except HTTPError as error:
+                    # A publisher can itself return 404 after a successful redirect.
+                    if error.code == 404 and error.url.startswith("https://doi.org/"):
+                        unavailable.add(doi)
+                    else:
+                        candidates[doi]["doi_status"] = "unverified"
+                        complete = False
+                except (OSError, HTTPException, ValueError):
+                    candidates[doi]["doi_status"] = "unverified"
+                    complete = False
         except (OSError, HTTPException, ValueError, TypeError, KeyError, AttributeError, IndexError):
             print("::warning::Supplementary Crossref metadata unavailable. Retaining journal records.")
-            return False
-    return True
+            complete = False
+    papers[:] = [paper for paper in papers if paper["doi"] not in unavailable]
+    return complete
 
 
 def main():
@@ -313,8 +347,9 @@ def main():
             if classify(cached, today, owner_dois):
                 papers.setdefault(cached["doi"], cached)
     chosen = select(papers)
-    if not incomplete:
-        incomplete = not enrich(chosen, today)
+    incomplete = not enrich(chosen, today) or incomplete
+    if not chosen:
+        raise SystemExit("No usable records after validation. Keeping the last good snapshot.")
     result = {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sources": sources, "partial": incomplete, "papers": chosen,

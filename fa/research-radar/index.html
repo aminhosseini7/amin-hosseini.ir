@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/assets/horizon/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/horizon/horizon.css">
 <script defer src="/assets/horizon/horizon.js"></script>
-<script defer src="/assets/horizon/radar.js"></script>
+<script defer src="/assets/horizon/radar.js?v=3"></script>
 </head><body><a class="skip" href="#main">رفتن به محتوا</a><header class="masthead">
   <div class="mast-inner">
     <a class="signature" href="/fa/"><img src="/assets/horizon/monogram.svg" alt="" width="48" height="38"><span>امین حسینی</span>
@@ -48,18 +48,19 @@
     </div>
     <div class="radar-note"><p id="last-update"></p>
     <details><summary>شیوه انتخاب مقاله‌ها</summary>
-    <p>جست‌وجوی روزانه در Crossref و OpenAlex به پژوهش‌های جدید درباره شبکه تأمین سوخت‌های تجدیدپذیر اولویت می‌دهد. برچسب‌ها از اطلاعات مقاله استخراج می‌شوند. تاریخ‌ها بر اساس اطلاعات انتشار هستند. پیوند DOI نسخه ناشر را باز می‌کند.</p></details></div>
+    <p>جست‌وجوی روزانه در Crossref و OpenAlex به پژوهش‌های جدید درباره شبکه تأمین سوخت‌های تجدیدپذیر اولویت می‌دهد. برچسب‌ها از اطلاعات مقاله استخراج می‌شوند. تاریخ‌ها بر اساس اطلاعات انتشار هستند. پژوهش‌های محوری و مرتبط تفکیک می‌شوند؛ فهرست گزینشی است و پوشش جامع همه مقالات را تضمین نمی‌کند. پیوند DOI نسخه ناشر را باز می‌کند.</p></details></div>
     <form id="radar-tools" hidden>
       <label>جست‌وجوی مقاله<input type="search" name="q" placeholder="عنوان، مجله، نویسنده یا DOI"></label>
       <label>موضوع<select name="topic"><option value="">همه موضوعات</option></select></label>
       <label>چیدمان<select name="sort"><option value="best">ارتباط و تاریخ</option><option value="date">جدیدترین</option></select></label>
+      <label>دامنه پژوهش<select name="scope"><option value="">همه پژوهش‌ها</option><option value="core">شبکه تأمین سوخت</option></select></label>
       <label class="open-only"><input name="open" type="checkbox">دسترسی آزاد</label>
     </form>
     <div class="result-line"><p role="status" id="radar-state"></p>
       <button type="reset" id="reset-radar" form="radar-tools" hidden>پاک کردن فیلترها</button></div>
     <div id="papers"></div>
     <button class="btn" id="more-papers" hidden>نمایش مقاله‌های بیشتر</button>
-    <noscript><p>برای جست‌وجو جاوااسکریپت را فعال کنید یا داده‌ها را دریافت کنید.</p><a href="/assets/radar.json">JSON</a></noscript></main><footer class="endcap"><div class="end-inner">
+    <noscript><p>برای جست‌وجو جاوااسکریپت را فعال کنید یا داده‌ها را دریافت کنید.</p><a href="/assets/radar.js?v=3on">JSON</a></noscript></main><footer class="endcap"><div class="end-inner">
     <div><strong>امین حسینی</strong><a dir="ltr" href="mailto:amin.hosseini@eng.ui.ac.ir">amin.hosseini@eng.ui.ac.ir</a></div>
     <nav aria-label="دسترسی بیشتر"><a href="/fa/about/">درباره من</a><a href="/fa/cv/">رزومه علمی</a><a href="/fa/experience/">سوابق صنعتی</a><a href="/fa/skills/">مهارت‌ها</a><a href="/fa/insights/">یادداشت‌های پژوهشی</a><a href="/fa/contact/">تماس و همکاری</a><a href="/fa/privacy/">حریم خصوصی</a></nav>
     <small dir="ltr">© 2026 Amin Hosseini</small></div></footer></body></html>
