@@ -1,11 +1,30 @@
 {
-  "updated": "2026-12-20T09:35:12Z",
+  "updated": "2026-12-21T10:54:45Z",
   "sources": [
     "OpenAlex",
     "Crossref"
   ],
   "partial": false,
   "papers": [
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.ijhydene.2026.159334",
+      "title": "Milestones, Trends, and Future Directions in Hydrogen Logistics and Supply Chain Research: A Bibliometric Analysis",
+      "authors": [
+        "Ramazan Yıldız"
+      ],
+      "journal": "International Journal of Hydrogen Energy",
+      "date": "2026-12-20",
+      "date_basis": "openalex-publication-date",
+      "oa": false,
+      "topic": "hydrogen",
+      "relevance": "core",
+      "keywords": [
+        "Supply chains",
+        "Logistics"
+      ],
+      "doi_status": "registered-crossref"
+    },
     {
       "source": "OpenAlex",
       "doi": "10.1016/j.rtbm.2026.101994",
@@ -2649,33 +2668,6 @@
       "keywords": [
         "Uncertainty",
         "Techno-economics"
-      ],
-      "doi_status": "registered-crossref"
-    },
-    {
-      "source": "OpenAlex",
-      "doi": "10.1016/j.algal.2026.104993",
-      "title": "Conversion and upgrading of microalgal lipids as a potential feedstock for sustainable aviation fuel production",
-      "authors": [
-        "Jeremy Khai Jie Kou",
-        "Mun Yuen Chang",
-        "Wail Gourich",
-        "Sheau Chien Chee",
-        "Azima Syafaini Japar",
-        "Tg M Uzaini Tg Mat",
-        "M. Syazwan M. Shukor",
-        "Cher Pin Song",
-        "Eng-Seng Chan"
-      ],
-      "journal": "Algal Research",
-      "date": "2026-09-30",
-      "date_basis": "openalex-publication-date",
-      "oa": true,
-      "topic": "aviation",
-      "relevance": "related",
-      "keywords": [
-        "Feedstocks",
-        "Sustainability"
       ],
       "doi_status": "registered-crossref"
     }
