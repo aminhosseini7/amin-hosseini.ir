@@ -1,10 +1,9 @@
 {
-  "updated": "2026-12-21T10:54:45Z",
+  "updated": "2026-12-22T10:31:39Z",
   "sources": [
-    "OpenAlex",
     "Crossref"
   ],
-  "partial": false,
+  "partial": true,
   "papers": [
     {
       "source": "OpenAlex",
@@ -292,7 +291,7 @@
       "journal": "Biofuels",
       "date": "2026-11-23",
       "date_basis": "published-online",
-      "oa": false,
+      "oa": null,
       "topic": "bioenergy",
       "relevance": "core",
       "keywords": [
@@ -1243,7 +1242,7 @@
       "journal": "Engineering Optimization",
       "date": "2026-10-05",
       "date_basis": "published-online",
-      "oa": false,
+      "oa": null,
       "topic": "bioenergy",
       "relevance": "core",
       "keywords": [
@@ -1547,7 +1546,7 @@
       "journal": "ACS Sustainable Chemistry & Engineering",
       "date": "2026-09-25",
       "date_basis": "published-online",
-      "oa": false,
+      "oa": null,
       "topic": "aviation",
       "relevance": "core",
       "keywords": [
@@ -1736,7 +1735,7 @@
       "journal": "Operational Research",
       "date": "2026-10-16",
       "date_basis": "published-online",
-      "oa": false,
+      "oa": null,
       "topic": "renewables",
       "relevance": "related",
       "keywords": [
@@ -2086,7 +2085,7 @@
       "journal": "Natural Resources for Human Health",
       "date": "2026-09-01",
       "date_basis": "published-online",
-      "oa": false,
+      "oa": null,
       "topic": "bioenergy",
       "relevance": "core",
       "keywords": [
@@ -2267,7 +2266,7 @@
       "journal": "Journal of Forest Science",
       "date": "2026-08-31",
       "date_basis": "published",
-      "oa": true,
+      "oa": null,
       "topic": "bioenergy",
       "relevance": "core",
       "keywords": [
@@ -2287,7 +2286,7 @@
       "journal": "International Journal of Production Research",
       "date": "2026-08-31",
       "date_basis": "published-online",
-      "oa": false,
+      "oa": null,
       "topic": "hydrogen",
       "relevance": "core",
       "keywords": [
@@ -2351,7 +2350,7 @@
       "journal": "OPSEARCH",
       "date": "2026-08-22",
       "date_basis": "published-online",
-      "oa": false,
+      "oa": null,
       "topic": "bioenergy",
       "relevance": "core",
       "keywords": [
@@ -2670,6 +2669,28 @@
         "Techno-economics"
       ],
       "doi_status": "registered-crossref"
+    },
+    {
+      "source": "Crossref",
+      "doi": "10.1177/18479790261466003",
+      "title": "Digital twins and resilience as mediators of climate change adaptation: Evidence from the non-renewable energy supply chain in India",
+      "authors": [
+        "Ashish Dwivedi",
+        "Shefali Srivastava",
+        "Lakshmi Shetty",
+        "Peter Kilbourn",
+        "Anchal Patil"
+      ],
+      "journal": "International Journal of Engineering Business Management",
+      "date": "2026-09-15",
+      "date_basis": "published-online",
+      "oa": null,
+      "topic": "renewables",
+      "relevance": "related",
+      "keywords": [
+        "Supply chains",
+        "Risk and resilience"
+      ]
     }
   ]
 }
