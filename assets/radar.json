@@ -1,10 +1,57 @@
 {
-  "updated": "2026-12-22T10:31:39Z",
+  "updated": "2026-12-23T10:30:34Z",
   "sources": [
+    "OpenAlex",
     "Crossref"
   ],
-  "partial": true,
+  "partial": false,
   "papers": [
+    {
+      "source": "Crossref",
+      "doi": "10.3390/hydrogen0004702120",
+      "title": "Energy and CO2 Impact of Hydrogen Use in a PEM Fuel Cell: A Comprehensive Hydrogen Supply Chain Study Case in Colombia",
+      "authors": [
+        "Andrés F. Uribe",
+        "Juan C. Castillo",
+        "Juan E. Tibaquirá",
+        "Daniela Garcia",
+        "Michael Giraldo"
+      ],
+      "journal": "Hydrogen",
+      "date": "2026-12-22",
+      "date_basis": "published-online",
+      "oa": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "Policies and incentives have been developed to promote the use of clean energy and low-carbon technologies, particularly in the industrial and transport sectors, such as hydrogen and fuel cells. However, it is necessary to assess energy consumption and emissions, in order to make informed decisions based on technical criteria. This study presents a methodology to analyze energy consumption and CO2 emissions associated with the use of hydrogen in a PEM fuel cell to generate electricity, considering the hydrogen value chain in Colombia. The energy consumption and CO2 emissions related to the different hydrogen production method, storage and transport of hydrogen from the production site to the fuel cell location are quantified. The energy and environmental impact of generating electricity at the fuel cell is then evaluated in relation to the hydrogen obtained through each method. It was found that water electrolysis using solar energy results in emissions of 0.29 kgCO2/kWh and energy consumption of 4.31 kWh per-kWh of electricity, while water electrolysis using wind energy results in emissions of 0.18 kgCO2/kWh and a consumption of 4.39 kWh for every kWh of electricity generated. Hydrogen produced using these methods has the lowest energy consumption and emissions of all methods evaluated.",
+      "topic": "hydrogen",
+      "relevance": "core",
+      "keywords": [
+        "Supply chains"
+      ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.apenergy.2026.129636",
+      "title": "Reactor-informed techno-economic assessment of a transoceanic power-to-chemical-to-power supply chain via a liquid organic hydrogen carrier: A multi-energy integrated framework",
+      "authors": [
+        "Zhi-Qi Lin",
+        "Chong Wei Ong",
+        "Chun-Cheng Li",
+        "Wei-Jyun Wang",
+        "Cheng-Liang Chen"
+      ],
+      "journal": "Applied Energy",
+      "date": "2026-12-22",
+      "date_basis": "openalex-publication-date",
+      "oa": false,
+      "topic": "hydrogen",
+      "relevance": "core",
+      "keywords": [
+        "Supply chains",
+        "Techno-economics"
+      ],
+      "doi_status": "registered-crossref"
+    },
     {
       "source": "OpenAlex",
       "doi": "10.1016/j.ijhydene.2026.159334",
@@ -291,7 +338,7 @@
       "journal": "Biofuels",
       "date": "2026-11-23",
       "date_basis": "published-online",
-      "oa": null,
+      "oa": false,
       "topic": "bioenergy",
       "relevance": "core",
       "keywords": [
@@ -339,6 +386,29 @@
         "Supply chains",
         "Optimization"
       ],
+      "doi_status": "registered-crossref"
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.3390/en19246250",
+      "title": "Cross-Layer Supply Risk and Resilience in the Manganese Supply Chain: Implications for Mineral Security in the Energy Transition",
+      "authors": [
+        "You Wang",
+        "Zhihua Chen"
+      ],
+      "journal": "Energies",
+      "date": "2026-12-19",
+      "date_basis": "openalex-publication-date",
+      "oa": true,
+      "topic": "renewables",
+      "relevance": "related",
+      "keywords": [
+        "Supply chains",
+        "Risk and resilience",
+        "Energy transition"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "abstract": "The delivery of suitable manganese materials is a supply-security concern for the energy transition. We develop a cross-layer cascade model for six trade categories over 2014–2024. The model combines end-use allocation, manganese-content conversion, finite export allowances, and price feedback on fixed trade links without rerouting. Across 365 baseline disruption scenarios, all 173 initially affected ore scenarios record an aggregate shortfall below 5% for three consecutive periods. However, 159 scenarios still contain an initially affected importer with a delivery shortfall of at least 5% at aggregate recovery. Manganese dioxide primary batteries (HS 850610) have the largest mean net trade shortfall over 100 model periods in the main specification (7.07%). In 98 scenarios initially affecting all three alloys and primary batteries, battery recovery (38/98) is close to silicomanganese recovery (37/98), while other ferromanganese has the greatest mean shortfall. Allocation, capacity and network tests further qualify these outcomes: constrained expansion delays adjustment, while finite stocks can buffer shortages temporarily. For the modeled ore, alloy, metal, and primary-battery networks, supply security depends on both total volumes and delivery to affected importers.",
       "doi_status": "registered-crossref"
     },
     {
@@ -684,6 +754,26 @@
     },
     {
       "source": "OpenAlex",
+      "doi": "10.1080/17597269.2026.2781845",
+      "title": "From biomass to sustainable aviation fuel: comparative assessment of thermochemical and biochemical pathways through techno-economic and life cycle perspectives",
+      "authors": [
+        "Ashraf Dawar",
+        "Yang Bai"
+      ],
+      "journal": "Biofuels",
+      "date": "2026-12-22",
+      "date_basis": "openalex-publication-date",
+      "oa": false,
+      "topic": "aviation",
+      "relevance": "related",
+      "keywords": [
+        "Techno-economics",
+        "Sustainability"
+      ],
+      "doi_status": "registered-crossref"
+    },
+    {
+      "source": "OpenAlex",
       "doi": "10.1016/j.seta.2026.105529",
       "title": "Marginal carbon impacts and energy contributions of low-grade wood biomass in optimized supply chains",
       "authors": [
@@ -700,6 +790,28 @@
       "keywords": [
         "Supply chains",
         "Optimization"
+      ],
+      "doi_status": "registered-crossref"
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1021/acs.energyfuels.6c04541",
+      "title": "Microalgae to Sustainable Aviation Fuel (SAF): Decarbonization Assessment, Process Design, and Heat Integration",
+      "authors": [
+        "Debayan Mazumdar",
+        "Liang-Yu Liu",
+        "Wei Wu",
+        "Jo-Shu Chang"
+      ],
+      "journal": "Energy & Fuels",
+      "date": "2026-12-21",
+      "date_basis": "openalex-publication-date",
+      "oa": false,
+      "topic": "aviation",
+      "relevance": "related",
+      "keywords": [
+        "Process design",
+        "Sustainability"
       ],
       "doi_status": "registered-crossref"
     },
@@ -1242,7 +1354,7 @@
       "journal": "Engineering Optimization",
       "date": "2026-10-05",
       "date_basis": "published-online",
-      "oa": null,
+      "oa": false,
       "topic": "bioenergy",
       "relevance": "core",
       "keywords": [
@@ -1546,7 +1658,7 @@
       "journal": "ACS Sustainable Chemistry & Engineering",
       "date": "2026-09-25",
       "date_basis": "published-online",
-      "oa": null,
+      "oa": false,
       "topic": "aviation",
       "relevance": "core",
       "keywords": [
@@ -1661,6 +1773,28 @@
     },
     {
       "source": "OpenAlex",
+      "doi": "10.1016/j.jer.2026.09.033",
+      "title": "Machine learning-driven robust optimization of multi-feedstock biofuel supply chains with endogenous pricing",
+      "authors": [
+        "He Ping",
+        "Alireza Goli"
+      ],
+      "journal": "Journal of Engineering Research",
+      "date": "2026-09-17",
+      "date_basis": "openalex-publication-date",
+      "oa": true,
+      "topic": "bioenergy",
+      "relevance": "core",
+      "keywords": [
+        "Supply chains",
+        "Feedstocks",
+        "Optimization",
+        "Uncertainty"
+      ],
+      "doi_status": "registered-crossref"
+    },
+    {
+      "source": "OpenAlex",
       "doi": "10.1016/j.est.2026.124695",
       "title": "Mobile and swappable battery and hydrogen storage with centralized logistics: A capsule-based network for resilience enhancement",
       "authors": [
@@ -1735,7 +1869,7 @@
       "journal": "Operational Research",
       "date": "2026-10-16",
       "date_basis": "published-online",
-      "oa": null,
+      "oa": false,
       "topic": "renewables",
       "relevance": "related",
       "keywords": [
@@ -2085,7 +2219,7 @@
       "journal": "Natural Resources for Human Health",
       "date": "2026-09-01",
       "date_basis": "published-online",
-      "oa": null,
+      "oa": false,
       "topic": "bioenergy",
       "relevance": "core",
       "keywords": [
@@ -2266,55 +2400,12 @@
       "journal": "Journal of Forest Science",
       "date": "2026-08-31",
       "date_basis": "published",
-      "oa": null,
+      "oa": true,
       "topic": "bioenergy",
       "relevance": "core",
       "keywords": [
         "Supply chains"
       ]
-    },
-    {
-      "source": "Crossref",
-      "doi": "10.1080/00207543.2026.2722302",
-      "title": "A robust design of renewable hydrogen supply chain networks under demand uncertainty: a multi-period approach for the transport sector",
-      "authors": [
-        "Jasashwi Mandal",
-        "Mirco Peron",
-        "Fabio Sgarbossa",
-        "Manoj K. Tiwari"
-      ],
-      "journal": "International Journal of Production Research",
-      "date": "2026-08-31",
-      "date_basis": "published-online",
-      "oa": null,
-      "topic": "hydrogen",
-      "relevance": "core",
-      "keywords": [
-        "Supply chains",
-        "Uncertainty"
-      ]
-    },
-    {
-      "source": "OpenAlex",
-      "doi": "10.53941/eem.2026.100014",
-      "title": "Hydrogen Fuel Cell Vehicles and the Green Logistics Transition in the Beijing-Tianjin-Hebei Urban Agglomeration",
-      "authors": [
-        "Junhua Fan",
-        "Xu Zhao",
-        "Ziang Wang",
-        "Jiacheng Cai",
-        "Jinsong Zhao"
-      ],
-      "journal": "Ecological Economics and Management",
-      "date": "2026-08-28",
-      "date_basis": "openalex-publication-date",
-      "oa": true,
-      "topic": "hydrogen",
-      "relevance": "core",
-      "keywords": [
-        "Logistics"
-      ],
-      "doi_status": "registered-crossref"
     },
     {
       "source": "OpenAlex",
@@ -2350,7 +2441,7 @@
       "journal": "OPSEARCH",
       "date": "2026-08-22",
       "date_basis": "published-online",
-      "oa": null,
+      "oa": false,
       "topic": "bioenergy",
       "relevance": "core",
       "keywords": [
@@ -2502,27 +2593,6 @@
     },
     {
       "source": "OpenAlex",
-      "doi": "10.1016/j.envc.2026.101628",
-      "title": "System-Level Decarbonization of Rice Milling through Solar PV, Biomass, and Electrified Logistics: A Case Study in Thailand",
-      "authors": [
-        "Kanokkon Vorraapinyaporn",
-        "Prapita Thanarak",
-        "Unchittha Prasatsap",
-        "Nipon Ketjoy"
-      ],
-      "journal": "Environmental Challenges",
-      "date": "2026-08-21",
-      "date_basis": "openalex-publication-date",
-      "oa": true,
-      "topic": "bioenergy",
-      "relevance": "core",
-      "keywords": [
-        "Logistics"
-      ],
-      "doi_status": "registered-crossref"
-    },
-    {
-      "source": "OpenAlex",
       "doi": "10.62836/emi.v5i3.0021",
       "title": "Driving Mechanisms and Industrial Outcomes of Inward Chinese FDI in Vietnam’s High-Tech Sectors under RCEP: Evidence from Electronics Manufacturing and Solar-Photovoltaic Supply Chains",
       "authors": [
@@ -2609,88 +2679,6 @@
         "Supply chains"
       ],
       "doi_status": "registered-crossref"
-    },
-    {
-      "source": "OpenAlex",
-      "doi": "10.1016/j.psep.2026.109655",
-      "title": "Optimal catalytic distillation design for intensified alcohol-to-jet sustainable aviation fuel production: A hybrid parallel optimization approach",
-      "authors": [
-        "Taylor Roth",
-        "Luis Ricardez-Sandoval"
-      ],
-      "journal": "Process Safety and Environmental Protection",
-      "date": "2026-09-29",
-      "date_basis": "openalex-publication-date",
-      "oa": true,
-      "topic": "aviation",
-      "relevance": "related",
-      "keywords": [
-        "Optimization",
-        "Sustainability"
-      ],
-      "doi_status": "registered-crossref"
-    },
-    {
-      "source": "OpenAlex",
-      "doi": "10.1080/21650020.2026.2702716",
-      "title": "Does green logistics encourage energy security and energy transition? Evidence from the worldwide database",
-      "authors": [
-        "Le Thanh Ha"
-      ],
-      "journal": "Urban, Planning and Transport Research",
-      "date": "2026-09-19",
-      "date_basis": "openalex-publication-date",
-      "oa": true,
-      "topic": "renewables",
-      "relevance": "related",
-      "keywords": [
-        "Logistics",
-        "Energy transition"
-      ],
-      "doi_status": "registered-crossref"
-    },
-    {
-      "source": "OpenAlex",
-      "doi": "10.1016/j.cherd.2026.09.058",
-      "title": "Cost analysis of e-methanol production using possibilistic uncertainty model",
-      "authors": [
-        "Viet Hung Nguyen",
-        "Emma Laasonen",
-        "Tuomas Koiranen"
-      ],
-      "journal": "Chemical Engineering Research and Design",
-      "date": "2026-10-01",
-      "date_basis": "openalex-publication-date",
-      "oa": true,
-      "topic": "efuels",
-      "relevance": "related",
-      "keywords": [
-        "Uncertainty",
-        "Techno-economics"
-      ],
-      "doi_status": "registered-crossref"
-    },
-    {
-      "source": "Crossref",
-      "doi": "10.1177/18479790261466003",
-      "title": "Digital twins and resilience as mediators of climate change adaptation: Evidence from the non-renewable energy supply chain in India",
-      "authors": [
-        "Ashish Dwivedi",
-        "Shefali Srivastava",
-        "Lakshmi Shetty",
-        "Peter Kilbourn",
-        "Anchal Patil"
-      ],
-      "journal": "International Journal of Engineering Business Management",
-      "date": "2026-09-15",
-      "date_basis": "published-online",
-      "oa": null,
-      "topic": "renewables",
-      "relevance": "related",
-      "keywords": [
-        "Supply chains",
-        "Risk and resilience"
-      ]
     }
   ]
 }
