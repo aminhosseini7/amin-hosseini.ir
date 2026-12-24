@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T10:30:34Z",
+  "updated": "2026-12-24T10:43:29Z",
   "sources": [
     "OpenAlex",
     "Crossref"
@@ -733,6 +733,28 @@
     },
     {
       "source": "OpenAlex",
+      "doi": "10.1021/acs.energyfuels.6c04541",
+      "title": "Microalgae to Sustainable Aviation Fuel (SAF): Decarbonization Assessment, Process Design, and Heat Integration",
+      "authors": [
+        "Debayan Mazumdar",
+        "Liang-Yu Liu",
+        "Wei Wu",
+        "Jo-Shu Chang"
+      ],
+      "journal": "Energy & Fuels",
+      "date": "2026-12-23",
+      "date_basis": "openalex-publication-date",
+      "oa": false,
+      "topic": "aviation",
+      "relevance": "related",
+      "keywords": [
+        "Process design",
+        "Sustainability"
+      ],
+      "doi_status": "registered-crossref"
+    },
+    {
+      "source": "OpenAlex",
       "doi": "10.3390/biomass6060107",
       "title": "Environmental and Economic Impact Assessment of Syngas Supply Chains from Residual Biomass in Central Italy: An LCA and LCC Scenario Analysis",
       "authors": [
@@ -790,28 +812,6 @@
       "keywords": [
         "Supply chains",
         "Optimization"
-      ],
-      "doi_status": "registered-crossref"
-    },
-    {
-      "source": "OpenAlex",
-      "doi": "10.1021/acs.energyfuels.6c04541",
-      "title": "Microalgae to Sustainable Aviation Fuel (SAF): Decarbonization Assessment, Process Design, and Heat Integration",
-      "authors": [
-        "Debayan Mazumdar",
-        "Liang-Yu Liu",
-        "Wei Wu",
-        "Jo-Shu Chang"
-      ],
-      "journal": "Energy & Fuels",
-      "date": "2026-12-21",
-      "date_basis": "openalex-publication-date",
-      "oa": false,
-      "topic": "aviation",
-      "relevance": "related",
-      "keywords": [
-        "Process design",
-        "Sustainability"
       ],
       "doi_status": "registered-crossref"
     },
