@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T10:43:29Z",
+  "updated": "2026-12-25T10:50:28Z",
   "sources": [
     "OpenAlex",
     "Crossref"
@@ -706,6 +706,32 @@
       "keywords": [
         "Supply chains",
         "Optimization"
+      ],
+      "doi_status": "registered-crossref"
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1016/j.jclepro.2026.150277",
+      "title": "Integrated life cycle assessment and techno-economic analysis of sustainable aviation fuel production via Arundo donax gasification and Fischer-Tropsch synthesis",
+      "authors": [
+        "Xiang Guo",
+        "Hao Li",
+        "Chunting Liu",
+        "Tian Li",
+        "Meng Zhang",
+        "Jixing Lv",
+        "Hongli Liu",
+        "Xiaojun Yang"
+      ],
+      "journal": "Journal of Cleaner Production",
+      "date": "2026-12-24",
+      "date_basis": "openalex-publication-date",
+      "oa": false,
+      "topic": "aviation",
+      "relevance": "related",
+      "keywords": [
+        "Techno-economics",
+        "Sustainability"
       ],
       "doi_status": "registered-crossref"
     },
@@ -2657,26 +2683,6 @@
       "relevance": "related",
       "keywords": [
         "Logistics"
-      ],
-      "doi_status": "registered-crossref"
-    },
-    {
-      "source": "OpenAlex",
-      "doi": "10.1016/j.ijrefrig.2026.107132",
-      "title": "Decarbonising micro cold rooms in food supply chains through renewable energy and low-GWP refrigerants",
-      "authors": [
-        "Prosenjit Singha",
-        "Santosh Kumar Saini",
-        "Kristina Norne Widell"
-      ],
-      "journal": "International Journal of Refrigeration",
-      "date": "2026-09-21",
-      "date_basis": "openalex-publication-date",
-      "oa": true,
-      "topic": "renewables",
-      "relevance": "related",
-      "keywords": [
-        "Supply chains"
       ],
       "doi_status": "registered-crossref"
     }
