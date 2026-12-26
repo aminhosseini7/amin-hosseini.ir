@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T10:50:28Z",
+  "updated": "2026-12-26T10:21:25Z",
   "sources": [
     "OpenAlex",
     "Crossref"
@@ -212,6 +212,27 @@
     },
     {
       "source": "OpenAlex",
+      "doi": "10.1007/s43615-026-01247-w",
+      "title": "From Waste to Fuel: A Closed-Loop Supply Chain Model for Perishable Food Waste Recovery and Biogas Recirculation in a Developing Economy",
+      "authors": [
+        "Hasibul Islam Ashik",
+        "Safayet Bin Siddik Shakhar",
+        "Md. Mushiur Rahman",
+        "Md. Limonur Rahman Lingkon"
+      ],
+      "journal": "Circular Economy and Sustainability",
+      "date": "2026-12-07",
+      "date_basis": "openalex-publication-date",
+      "oa": false,
+      "topic": "bioenergy",
+      "relevance": "core",
+      "keywords": [
+        "Supply chains"
+      ],
+      "doi_status": "registered-crossref"
+    },
+    {
+      "source": "OpenAlex",
       "doi": "10.1016/j.ijhydene.2026.159050",
       "title": "Energy Efficiency Evaluation of Transportation Hydrogen Supply Chains: A Time-Normalized Framework Capturing Operating Cycle Dynamics",
       "authors": [
@@ -345,6 +366,25 @@
         "Supply chains",
         "Sustainability"
       ]
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.53941/esrs.2027.100002",
+      "title": "Energy Digital Twins, Energy Poverty, and Supply Chain Resilience: Policy Implications for Solar PV Systems toward SDG 7",
+      "authors": [
+        "Muhammad Irfan Latif"
+      ],
+      "journal": "Earth Systems, Resources, and Sustainability",
+      "date": "2026-12-25",
+      "date_basis": "openalex-publication-date",
+      "oa": true,
+      "topic": "renewables",
+      "relevance": "related",
+      "keywords": [
+        "Supply chains",
+        "Risk and resilience"
+      ],
+      "doi_status": "registered-crossref"
     },
     {
       "source": "OpenAlex",
@@ -1283,6 +1323,28 @@
       "doi_status": "registered-crossref"
     },
     {
+      "source": "OpenAlex",
+      "doi": "10.1007/s43615-026-01163-z",
+      "title": "From Carbon Cycling to Climate Benefit: Leveraging Biogenic CO₂ Utilization and Hydrogen Carrier Systems for Sustainable Industrial Supply Chains",
+      "authors": [
+        "Janmejai Kumar Shah",
+        "Manu Sharma",
+        "Sudhanshu Joshi",
+        "Priyanka Gupta"
+      ],
+      "journal": "Circular Economy and Sustainability",
+      "date": "2026-10-15",
+      "date_basis": "openalex-publication-date",
+      "oa": false,
+      "topic": "hydrogen",
+      "relevance": "core",
+      "keywords": [
+        "Supply chains",
+        "Sustainability"
+      ],
+      "doi_status": "registered-crossref"
+    },
+    {
       "source": "Crossref",
       "doi": "10.56201/rjpst.v7.no6.2024.pg141.173",
       "title": "A Conceptual Framework for Integrating Renewable Energy into Automotive Supply Chain Operations",
@@ -1430,6 +1492,27 @@
       "relevance": "core",
       "keywords": [
         "Logistics"
+      ],
+      "doi_status": "registered-crossref"
+    },
+    {
+      "source": "OpenAlex",
+      "doi": "10.1007/s43615-026-01153-1",
+      "title": "Closing the Organic Waste Loop: A Life Cycle Assessment of Indonesian Circular Biogas Supply Chains for Energy Recovery and Fertilizer Substitution",
+      "authors": [
+        "Ilyas Masudin",
+        "Bisma Dewangga",
+        "Putri Aurelia Retno Wati",
+        "Salman Alfarisi"
+      ],
+      "journal": "Circular Economy and Sustainability",
+      "date": "2026-10-07",
+      "date_basis": "openalex-publication-date",
+      "oa": false,
+      "topic": "bioenergy",
+      "relevance": "core",
+      "keywords": [
+        "Supply chains"
       ],
       "doi_status": "registered-crossref"
     },
@@ -2345,28 +2428,6 @@
       "doi_status": "registered-crossref"
     },
     {
-      "source": "Crossref",
-      "doi": "10.3390/environments13090494",
-      "title": "Assessing the Hydrogen Supply Chain from an Eco-Design Perspective: Challenges and Opportunities for Sustainability",
-      "authors": [
-        "Michelle Andrea Gonzalez Monroy",
-        "Adalgisa Sinicropi",
-        "Maria Laura Parisi"
-      ],
-      "journal": "Environments",
-      "date": "2026-09-03",
-      "date_basis": "published-online",
-      "oa": true,
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "abstract": "Hydrogen (H2) is widely regarded as a key energy vector for the transition to a low-carbon energy economy, yet its production, storage, and distribution remain associated with significant environmental burdens. This review analyses the entire low-emission H2 value chain from an eco-design perspective, synthesising recent life cycle assessment (LCA) literature on water-splitting technologies (electrolysis, thermochemical cycles, and photocatalysis), biomass-based thermochemical and biological routes, and the emerging exploitation of natural (geological) hydrogen. Environmental performance is benchmarked against conventional steam methane reforming and coal gasification across multiple indicators, including global warming potential (GWP), terrestrial acidification, water scarcity, mineral resource scarcity, and human toxicity. The results demonstrate that no single pathway is universally sustainable. Electrolysis remains strongly dependent on the electricity grid mix, while biomass gasification coupled with carbon capture and storage (CCS) achieves deep carbon mitigation but exacerbates acidification concerns. Furthermore, photocatalysis and biological routes show theoretically low carbon footprints but remain severely constrained by low technology readiness levels (TRLs). Downstream, physical compression showed lower life cycle burdens than chemical carriers, and pipeline networks outperformed other transportation modes, in the studies reviewed; both findings are conditional on the distance, scale, pressure and utilisation assumptions adopted. Finally, the integrated economic overview reveals that environmental hotspots correlate directly to financial penalties, ultimately dictating the levelised cost of hydrogen (LCOH). This review consolidates critical technological gaps, highlights the necessity for harmonised LCA boundaries, multi-indicator reporting, and primary industrial data, and proposes strategic research directions to enable a truly sustainable H2 economy where eco-design choices are matched to localised energy, water, and material realities.",
-      "topic": "hydrogen",
-      "relevance": "core",
-      "keywords": [
-        "Supply chains",
-        "Sustainability"
-      ]
-    },
-    {
       "source": "OpenAlex",
       "doi": "10.1021/acs.est.6c09393",
       "title": "Global Supply Chains Reduce the Cost of Achieving Paris Agreement Solar PV Targets by More Than Previously Estimated",
@@ -2455,28 +2516,6 @@
       "doi_status": "registered-crossref"
     },
     {
-      "source": "Crossref",
-      "doi": "10.1007/s12597-026-01255-2",
-      "title": "Multi objective optimization with triple-bottom-line of banana rachis based biofuel supply chain",
-      "authors": [
-        "Ankit Agrawal",
-        "Anubhav Pratap Singh",
-        "Aanand Chauhan",
-        "Rashi Bhargava"
-      ],
-      "journal": "OPSEARCH",
-      "date": "2026-08-22",
-      "date_basis": "published-online",
-      "oa": false,
-      "topic": "bioenergy",
-      "relevance": "core",
-      "keywords": [
-        "Supply chains",
-        "Optimization",
-        "Multi-objective"
-      ]
-    },
-    {
       "source": "OpenAlex",
       "doi": "10.1016/j.biombioe.2026.110174",
       "title": "Production Potential of Sustainable Aviation Fuel in EU-27 by 2050: detailed spatial mapping of biowaste-based feedstocks and assessment of the fast pyrolysis pathway",
@@ -2495,31 +2534,6 @@
       "relevance": "related",
       "keywords": [
         "Feedstocks",
-        "Sustainability"
-      ],
-      "doi_status": "registered-crossref"
-    },
-    {
-      "source": "OpenAlex",
-      "doi": "10.1016/j.rineng.2026.112611",
-      "title": "A hybrid robust model to design a sustainable and resilient biofuel supply chain: A data-driven approach",
-      "authors": [
-        "Hirbod Gazori",
-        "Ali Asgari",
-        "Arian Gerami",
-        "Adel Aazami",
-        "Mohammad Mahdi Nasiri"
-      ],
-      "journal": "Results in Engineering",
-      "date": "2026-08-24",
-      "date_basis": "openalex-publication-date",
-      "oa": true,
-      "topic": "bioenergy",
-      "relevance": "core",
-      "keywords": [
-        "Supply chains",
-        "Uncertainty",
-        "Risk and resilience",
         "Sustainability"
       ],
       "doi_status": "registered-crossref"
@@ -2661,28 +2675,6 @@
       "keywords": [
         "Techno-economics",
         "Sustainability"
-      ],
-      "doi_status": "registered-crossref"
-    },
-    {
-      "source": "OpenAlex",
-      "doi": "10.1108/dts-05-2025-0133",
-      "title": "Designing a cloud logistics mathematical model for photovoltaic systems using a metaheuristic algorithm",
-      "authors": [
-        "Rana Danadoust Masouleh",
-        "Seyed Ahmad Shayannia",
-        "Amir Daneshvar",
-        "Maryam Rahmaty",
-        "Fariba Salahi"
-      ],
-      "journal": "Digital Transformation and Society",
-      "date": "2026-09-21",
-      "date_basis": "openalex-publication-date",
-      "oa": true,
-      "topic": "renewables",
-      "relevance": "related",
-      "keywords": [
-        "Logistics"
       ],
       "doi_status": "registered-crossref"
     }
