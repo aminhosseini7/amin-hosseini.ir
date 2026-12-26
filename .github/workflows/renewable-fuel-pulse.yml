@@ -1,0 +1,65 @@
+name: Renewable Fuel Pulse
+
+on:
+  schedule:
+    # Stagger away from the top of the hour and the daily research-radar job.
+    - cron: "13 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: renewable-fuel-pulse
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # same pinned release as the existing radar
+        with:
+          fetch-depth: 0
+      - name: Test feed processing
+        run: python3 -B tests/test_pulse.py
+      - name: Refresh public feeds
+        run: python3 -B scripts/refresh_pulse.py
+      - name: Validate new edition
+        run: |
+          python3 -B tests/test_pulse.py
+          node --check assets/horizon/pulse.js
+      - name: Commit only validated Pulse data
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- assets/fuel-pulse.json assets/fuel-pulse-preview.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh Renewable Fuel Pulse' -- assets/fuel-pulse.json assets/fuel-pulse-preview.json
+          # Normal fast-forward only. Rebase disjoint concurrent changes from
+          # the existing Research Radar or an owner commit, never force-push.
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase FETCH_HEAD
+            sleep 2
+          done
+          echo "Push did not succeed after three attempts."
+          exit 1
+      - name: Request GitHub Pages branch build
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Branch-based Pages deployments are not guaranteed to trigger from
+          # a push made using GITHUB_TOKEN. Request a build explicitly.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
