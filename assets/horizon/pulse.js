@@ -73,10 +73,10 @@
       && feed.items.length>0 && feed.items.length<=360 && Object.entries(feed.sources).every(([k,v])=>validSource(v,k))
       && feed.items.every(x=>validItem(x,feed)) && new Set(feed.items.map(x=>x.id)).size===feed.items.length;
   }
-  async function load(path) {
-    const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),10000);
+  async function load(path, cache='no-cache', timeout=12000) {
+    const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),timeout);
     try {
-      const res=await fetch(path,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal});
+      const res=await fetch(path,{cache,credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal});
       if (!res.ok) throw new Error('Unavailable edition');
       const feed=await res.json();
       if (!validFeed(feed)) throw new Error('Invalid edition');
@@ -111,7 +111,7 @@
     const article=el('article',undefined,'pulse-card');
     const top=el('div',undefined,'pulse-card-meta');
     top.append(el('span',category[item.category],'pulse-pill'),el('span',kinds[src.kind],'pulse-source-kind'));
-    const h=el('h2'); h.lang='en';h.dir='ltr';
+    const h=el('h3'); h.lang='en';h.dir='ltr';
     h.append(external(item.title,item.url));
     const meta=el('p',undefined,'pulse-byline');
     const source=el('bdi',src.name), time=el('time',dates.format(new Date(item.published)));
@@ -133,15 +133,15 @@
   function addOptions(select,values) {
     for(const [key,label] of Object.entries(values)) select.add(new Option(label,key));
   }
-  function initPage(feed) {
+  function initPage(feed, backup=false) {
     const form=document.querySelector('#pulse-filters'), status=document.querySelector('#pulse-status'),
       list=document.querySelector('#pulse-results'), more=document.querySelector('#pulse-more'),
       reset=document.querySelector('#pulse-reset'), details=document.querySelector('#pulse-source-list');
     const fields=form.elements;
     addOptions(fields.fuel,topic);addOptions(fields.category,category);addOptions(fields.source,kinds);
-    document.querySelector('#pulse-checked').textContent=updateLine(feed);
+    document.querySelector('#pulse-checked').textContent=(backup?t('Backup headlines only — full archive unavailable. ','فقط خبرهای نسخه پشتیبان — آرشیو کامل در دسترس نیست. '):'')+updateLine(feed);
     document.querySelector('#pulse-total').textContent=number.format(feed.items.length);
-    document.querySelector('#pulse-sources').textContent=number.format(Object.values(feed.sources).filter(s=>s.status==='ok').length)+' / '+number.format(Object.keys(feed.sources).length);
+    document.querySelector('#pulse-sources').textContent=backup?'—':number.format(Object.values(feed.sources).filter(s=>s.status==='ok').length)+' / '+number.format(Object.keys(feed.sources).length);
     document.querySelector('#pulse-newest').textContent=dates.format(new Date(Math.max(...feed.items.map(x=>Date.parse(x.published)))));
     for (const src of Object.values(feed.sources)) {
       const line=el('li'), name=external(src.name,src.homepage);name.dir='ltr';
@@ -151,7 +151,7 @@
       if (dateValid(src.last_success)) line.append(el('small',t('Last success: ','آخرین دریافت موفق: ')+times.format(new Date(src.last_success))+' UTC'));
       details.append(line);
     }
-    const q=new URLSearchParams(location.search).get('q');
+    const q=new URLSearchParams(location.search).get('news-q');
     if(q) fields.q.value=q.slice(0,180);
     const batch=12;
     let matches=[],shown=0;
@@ -182,7 +182,7 @@
     form.addEventListener('submit',e=>e.preventDefault());
     form.addEventListener('input',filter);
     form.addEventListener('reset',()=>setTimeout(filter,0));
-    more.addEventListener('click',()=>{const start=next();list.children[start]?.querySelector('h2 a')?.focus({preventScroll:true});});
+    more.addEventListener('click',()=>{const start=next();list.children[start]?.querySelector('h3 a')?.focus({preventScroll:true});});
     filter();
   }
   function initTicker(feed) {
@@ -211,7 +211,20 @@
     show();
   }
   if(page) {
-    load('/assets/fuel-pulse.json').then(initPage).catch(()=>{
+    // All requests are same-origin. Keep a small, dated backup if deployment
+    // or a transient connection prevents loading the complete archive.
+    async function edition() {
+      try { return {feed:await load('/assets/fuel-pulse.json')}; } catch {}
+      try { return {feed:await load('/assets/fuel-pulse.json','default',14000)}; } catch {}
+      try { return {feed:await load('/assets/fuel-pulse-preview.json','default',10000),backup:true}; } catch {}
+      const embedded=document.querySelector('#pulse-backup');
+      if(embedded) {
+        const feed=JSON.parse(embedded.textContent);
+        if(validFeed(feed)) return {feed,backup:true};
+      }
+      throw new Error('No valid edition');
+    }
+    edition().then(({feed,backup})=>initPage(feed,backup)).catch(()=>{
       const state=document.querySelector('#pulse-status');
       state.textContent=t('The news edition is temporarily unavailable. Please retry or open a source directly.','نسخه خبری موقتاً در دسترس نیست. دوباره تلاش کنید یا به منبع اصلی مراجعه کنید.');
       const retry=el('button',t('Retry','تلاش دوباره'),'btn');retry.type='button';retry.addEventListener('click',()=>location.reload());state.append(document.createTextNode(' '),retry);

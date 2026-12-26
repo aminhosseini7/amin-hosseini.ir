@@ -46,6 +46,6 @@ Amin Hosseini holds an MSc in Industrial Engineering (University of Isfahan, 202
 - [Contact and research collaboration](https://amin-hosseini.ir/contact/): Public academic contact details.
 
 ## Industry and policy news
-- [Renewable Fuel Pulse](https://amin-hosseini.ir/renewable-fuel-pulse/): External source-attributed renewable fuel headlines; rule-based topical reading notes, not new publications by Amin Hosseini or independent verification of claims.
-- [Persian interface](https://amin-hosseini.ir/fa/renewable-fuel-pulse/): Persian controls and reading notes with original English headlines.
+- [Renewable Fuel Pulse](https://amin-hosseini.ir/research-radar/#fuel-pulse): External source-attributed renewable fuel headlines; rule-based topical reading notes, not new publications by Amin Hosseini or independent verification of claims.
+- [Persian interface](https://amin-hosseini.ir/fa/research-radar/#fuel-pulse): Persian controls and reading notes with original English headlines.
 - [News data](https://amin-hosseini.ir/assets/fuel-pulse.json): Source metadata, headline links, feed dates, topic labels and source availability.
