@@ -5,6 +5,10 @@
 Amin Hosseini holds an MSc in Industrial Engineering (University of Isfahan, 2024). Design and optimization of renewable energy supply chain networks, including renewable fuels, is a future research direction, not a completed body of work. Cite the original publications and their DOI or official records.
 
 ## Research identity
+- [ORCID](https://orcid.org/0009-0006-7547-6611): Verified public researcher identifier, cross-matched with the published article and RESCO software records.
+- [Google Scholar](https://scholar.google.com/citations?user=_Oo2D6oAAAAJ&hl=en): Publication profile.
+- [LinkedIn](https://www.linkedin.com/in/amin-hosseini1997): Professional profile.
+- [Persian homepage](https://amin-hosseini.ir/fa/): Persian-language academic profile.
 - [About](https://amin-hosseini.ir/about/): Academic background and biography.
 - [Research agenda](https://amin-hosseini.ir/research-interests/): Prior work and future directions.
 - [Publications](https://amin-hosseini.ir/publications/): Bibliographic records.
@@ -31,4 +35,12 @@ Amin Hosseini holds an MSc in Industrial Engineering (University of Isfahan, 202
 
 ## Research software
 - [RESCO Studio](https://amin-hosseini.ir/tools/resco/about/): Browser-based optimization and reproducibility guide.
-- [Launch RESCO Studio](https://amin-hosseini.ir/tools/resco/): Scientific workbench.
+- [Launch RESCO Studio v2.0.4](https://amin-hosseini.ir/tools/resco/v2.0.4/): Current public workbench as of this revision.
+- [RESCO Studio version DOI](https://doi.org/10.5281/zenodo.25009899): Archived software and citation record.
+
+## Research monitoring
+- [Global Research Radar](https://amin-hosseini.ir/research-radar/): Automatically updated third-party research literature; it is not a list of Amin Hosseini’s publications.
+- [Radar data](https://amin-hosseini.ir/assets/radar.json): Machine-readable research feed with source metadata.
+
+## Contact
+- [Contact and research collaboration](https://amin-hosseini.ir/contact/): Public academic contact details.

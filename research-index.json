@@ -20,7 +20,8 @@
     ],
     "sameAs": [
       "https://scholar.google.com/citations?user=_Oo2D6oAAAAJ&hl=en",
-      "https://www.linkedin.com/in/amin-hosseini1997"
+      "https://www.linkedin.com/in/amin-hosseini1997",
+      "https://orcid.org/0009-0006-7547-6611"
     ],
     "knowsAbout": [
       "Supply chain network design",
@@ -31,7 +32,13 @@
       "Industrial engineering",
       "Power BI",
       "Industrial data analysis"
-    ]
+    ],
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "ORCID",
+      "value": "0009-0006-7547-6611",
+      "url": "https://orcid.org/0009-0006-7547-6611"
+    }
   },
   "publication_records": [
     {
