@@ -43,7 +43,7 @@ Amin Hosseini holds an MSc in Industrial Engineering (University of Isfahan, 202
 - [Radar data](https://amin-hosseini.ir/assets/radar.json): Machine-readable research feed with source metadata.
 
 ## Contact
-- [Contact and research collaboration](https://amin-hosseini.ir/contact/): Public academic contact details.
+- [Contact and research collaboration](https://amin-hosseini.ir/contact/): Academic and professional contact details, research collaboration, funded doctoral opportunities, applied industrial optimization and research software enquiries. The browser-only draft composer does not submit or store enquiries.
 
 ## Industry and policy news
 - [Renewable Fuel Pulse](https://amin-hosseini.ir/research-radar/#fuel-pulse): External source-attributed renewable fuel headlines; rule-based topical reading notes, not new publications by Amin Hosseini or independent verification of claims.

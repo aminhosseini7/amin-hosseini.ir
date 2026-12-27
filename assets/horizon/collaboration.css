@@ -1,0 +1,57 @@
+/* Research collaboration: use the existing Sustainable Horizon design system. */
+.collaboration-main { max-width:1320px; }
+.collab-hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:center; gap:clamp(24px,4vw,60px); padding-block:clamp(24px,4vw,55px); border-bottom:1px solid var(--line); }
+.collab-hero .page-intro { border:0; padding:0; margin:0; }
+.collab-hero h1 { max-width:20ch; font-size:clamp(30px,3.6vw,53px); line-height:1.2; margin-block:8px 14px; }
+.collab-hero .lede { max-width:65ch; margin-block:10px 16px; }
+.collab-visual { margin:0; border:1px solid var(--line); border-radius:16px; background:var(--paper); overflow:hidden; }
+.collab-visual img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; }
+.collab-visual figcaption { padding:9px 14px; color:var(--muted); font-size:12px; }
+.collab-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-block:16px 0; }
+.collab-actions :is(.btn,button) { margin:0; min-height:44px; max-width:100%; text-align:center; white-space:normal; font:inherit; font-size:14px; font-weight:650; cursor:pointer; }
+.collab-actions .btn.primary { background:#11583e; color:#fff; border-color:#11583e; }
+.collab-section { padding-block:clamp(25px,3vw,40px); border-bottom:1px solid var(--line); }
+.collab-section h2,.collab-workspace h2 { margin:0 0 18px; font-size:clamp(23px,2.2vw,30px); }
+.collab-tracks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.collab-track { display:flex; flex-direction:column; min-width:0; border:1px solid var(--line); background:var(--paper); border-radius:14px; padding:clamp(16px,2vw,24px); border-block-start:3px solid var(--accent); }
+.collab-track h3,.collab-evidence h3,.collab-contact-grid h3 { margin:0 0 8px; font-size:clamp(17px,1.55vw,21px); }
+.collab-track p,.collab-evidence p { margin:0 0 14px; color:var(--muted); line-height:1.7; font-size:15px; }
+.collab-track a { margin-top:auto; font-weight:650; align-self:flex-start; min-height:36px; display:inline-flex; gap:6px; align-items:center; }
+.collab-workspace { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr); align-items:start; gap:clamp(18px,3vw,40px); padding-block:clamp(26px,4vw,48px); border-bottom:1px solid var(--line); }
+.collab-brief,.collab-evidence { min-width:0; scroll-margin:18px; }
+.collab-brief { border:1px solid var(--line); border-radius:16px; background:var(--paper); padding:clamp(16px,2.5vw,28px); }
+.collab-privacy { background:var(--soft); padding:13px 15px; border-inline-start:3px solid var(--accent); border-radius:8px; font-size:14px; line-height:1.65; margin-block:14px 20px; }
+#collab-form { display:grid; gap:9px; margin-top:16px; }
+#collab-form label,.collab-draft label { display:block; margin:5px 0; color:var(--ink); font-size:14px; font-weight:650; }
+#collab-form label span { color:var(--accent); }
+#collab-form :is(input,select,textarea),#draft-text { width:100%; min-width:0; min-height:44px; box-sizing:border-box; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--ink); padding:10px 12px; font:inherit; font-size:16px; }
+#collab-form textarea,#draft-text { resize:vertical; line-height:1.6; }
+.collab-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.collab-fields>div { min-width:0; }
+.collab-hint { font-size:13px; color:var(--muted); line-height:1.6; margin:0; }
+.collab-draft { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:20px; }
+.collab-draft h3 { font-size:19px; margin:0 0 10px; }
+#draft-text { margin-block:7px; background:var(--paper); overflow-wrap:anywhere; }
+#collab-status:not(:empty) { color:var(--accent); font-size:14px; margin-top:12px; overflow-wrap:anywhere; }
+.collab-evidence { padding:4px 0; }
+.collab-evidence-item { padding:16px 0; border-top:1px solid var(--line); }
+.collab-evidence-item p { margin-bottom:7px; }
+.collab-evidence-item a { font-weight:650; }
+.collab-contact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.collab-contact-grid>div { min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px; }
+.collab-contact-grid a { overflow-wrap:anywhere; }
+.collab-profile-heading { margin-top:22px; }
+.collaboration-main [hidden] { display:none!important; }
+.collaboration-main :is(a,button,input,select,textarea):focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+@media(max-width:780px) {
+  .collab-hero,.collab-workspace { grid-template-columns:1fr; }
+  .collab-hero h1 { max-width:none; }
+  .collab-visual img { aspect-ratio:16/8; }
+  .collab-evidence { padding-top:8px; }
+}
+@media(max-width:540px) {
+  .collab-tracks,.collab-fields,.collab-contact-grid { grid-template-columns:1fr; }
+  .collab-actions { gap:7px; }
+  .collab-track a { min-height:44px; }
+  .collab-brief { padding:14px; }
+}
