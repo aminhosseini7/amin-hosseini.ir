@@ -20,14 +20,41 @@
   </script>
 <link rel="stylesheet" href="/assets/horizon/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/horizon/software.css">
+<link rel="stylesheet" href="/assets/horizon/horizon-v51.css">
+<script defer src="/assets/site-v51.js"></script>
+<script defer src="/assets/horizon/horizon.js"></script>
 <meta property="og:image" content="https://amin-hosseini.ir/assets/horizon/studio.webp"><link rel="alternate" hreflang="x-default" href="https://amin-hosseini.ir/tools/resco/about/"/>
 </head>
-<body>
+<body class="resco-overview">
   <a class="skip" href="#main">رفتن به محتوا</a>
-  <header class="mast"><div class="wrap head">
-    <a class="brand" href="./"><img src="../../assets/mark.svg" width="38" height="38" alt=""><span dir="ltr">RESCO Studio</span></a>
-    <nav aria-label="پیوندهای صفحه"><a href="../../academy/fa/">آکادمی RESCO</a><a href="#methods">روش‌ها</a><a href="#cite">استناد</a><a href="../" lang="en">English</a></nav>
-  </div></header>
+  <header class="masthead">
+  <div class="mast-inner">
+    <a class="signature" href="/fa/"><img src="/assets/horizon/monogram.svg" alt="" width="48" height="38"><span>امین حسینی</span>
+      <small>مهندسی صنایع و انرژی پایدار</small></a>
+    <nav aria-label="ناوبری اصلی" class="main-links" id="nav"><a href="/fa/">خانه</a>
+<a href="/fa/about/">درباره من</a>
+<a href="/fa/research-interests/">پژوهش و آثار علمی</a>
+
+<a href="/fa/projects/">پروژه‌ها</a>
+<a aria-current="page" href="/tools/resco/about/fa/">RESCO Studio</a>
+<a href="/fa/research-radar/">رصدخانه علمی</a>
+<a href="/fa/contact/">تماس</a>
+</nav>
+    <div class="mast-actions">
+      <button id="open-search" type="button" aria-label="جست‌وجو در سایت" aria-haspopup="dialog"><svg class="glyph glyph-search" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/horizon/icons.svg#search"/></svg></button>
+      <button type="button" aria-label="حالت تاریک" aria-pressed="false" id="theme"><svg class="glyph glyph-sun" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/horizon/icons.svg#sun"/></svg><svg class="glyph glyph-moon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/horizon/icons.svg#moon"/></svg></button>
+      <a href="/tools/resco/about/" class="switch-lang" hreflang="en" aria-label="English" dir="ltr">EN / <b>FA</b></a>
+      <button type="button" class="nav-toggle" aria-controls="nav" aria-expanded="false" id="menu" aria-label="منو"><svg class="glyph glyph-menu" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/horizon/icons.svg#menu"/></svg><svg class="glyph glyph-close" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/horizon/icons.svg#close"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog id="lookup" aria-labelledby="search-title">
+  <form method="dialog"><h2 id="search-title">جست‌وجو در سایت</h2><button aria-label="بستن"><svg class="glyph glyph-close" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/horizon/icons.svg#close"/></svg></button></form>
+  <input type="search" aria-labelledby="search-title" id="query" autofocus placeholder="عنوان مقاله، پروژه یا صفحه">
+  <div id="suggestions"></div>
+  <a id="search-radar" href="/fa/research-radar/">جست‌وجو در رصدخانه علمی جهان<svg class="glyph glyph-arrow" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/horizon/icons.svg#arrow"/></svg></a>
+</dialog>
+  <nav class="resco-subnav" aria-label="پیوندهای صفحه"><div class="resco-subnav-inner"><a class="resco-subnav-title" href="/tools/resco/about/fa/" dir="ltr">RESCO Studio</a><div class="resco-subnav-links"><a href="../../academy/fa/">آکادمی RESCO</a><a href="#methods">روش‌ها</a><a href="#cite">استناد</a></div></div></nav>
   <main class="wrap" id="main">
     <nav class="crumb" aria-label="مسیر صفحه"><a href="/fa/">امین حسینی</a><span aria-hidden="true">/</span><span aria-current="page">RESCO Studio</span></nav>
     <section class="intro">
