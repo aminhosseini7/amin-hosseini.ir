@@ -13,9 +13,9 @@
 <link rel="stylesheet" href="/assets/horizon/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/horizon/horizon.css">
 <script defer src="/assets/horizon/horizon.js"></script>
-<script defer src="/assets/horizon/radar.js?v=3"></script>
+<script defer src="/assets/horizon/radar.js?v=4"></script>
 <link rel="stylesheet" href="/assets/horizon/pulse.css?v=2"><script defer src="/assets/horizon/pulse.js?v=2"></script>
-</head><body><a class="skip" href="#main">Skip to content</a><header class="masthead">
+<link rel="stylesheet" href="/assets/horizon/radar.css?v=1"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead">
   <div class="mast-inner">
     <a class="signature" href="/"><img src="/assets/horizon/monogram.svg" alt="" width="48" height="38"><span>Amin Hosseini</span>
       <small>Industrial Engineering &amp; Sustainable Energy</small></a>
@@ -50,16 +50,19 @@
     <nav class="intel-jump" aria-label="Radar sections"><a href="#academic-research">Academic Research</a><a href="#fuel-pulse">Renewable Fuel Pulse</a></nav>
     <div class="intel-grid">
     <section class="intel-panel intel-academic" id="academic-research" aria-labelledby="academic-heading">
-    <header class="intel-heading"><h2 id="academic-heading">Academic Research</h2><p>Curated journal papers from Crossref and OpenAlex</p></header>
-    <div class="radar-note"><p id="last-update"></p>
+    <header class="intel-heading"><h2 id="academic-heading">Academic Research</h2><p>Curated journal papers from Crossref, OpenAlex and Europe PMC</p></header>
+    <div class="radar-summary" id="radar-summary" hidden><div><strong id="radar-stat-total">—</strong><span>Papers in this archive</span></div><div><strong id="radar-stat-core">—</strong><span>Core research</span></div><div><strong id="radar-stat-verified">—</strong><span>DOIs registered in Crossref</span></div></div>
+<details class="radar-composition" id="radar-composition" hidden><summary>Archive composition</summary><p>Counts for the last six Gregorian publication months in this selected archive only; not a measure of worldwide research output.</p><div id="radar-months"></div><h3>Source search coverage</h3><ul id="radar-source-status"></ul></details>
+<div class="radar-note"><p id="last-update"></p>
     <details><summary>How articles are selected</summary>
-    <p>The daily search uses Crossref and OpenAlex. It favors recent work on renewable fuel supply networks. Topic labels come from the metadata. Dates follow the publication records. Core and related research are distinguished. This is a curated feed, not exhaustive coverage. Open the DOI for the publisher’s version.</p></details></div>
+    <p>Daily metadata searches use Crossref, OpenAlex and Europe PMC (supplementary bioenergy coverage). Rule-based ranking combines title-level supply-chain relevance, research methods and recency; it is not a journal quality or peer-review rating. Renewable pathways are labelled only when indicated in the title, not independently verified. Up to 360 papers from the previous 365 days are retained. Crossref DOI registration does not establish scientific validity. Follow the DOI for the publisher’s record.</p></details></div>
     <form id="radar-tools" hidden>
       <label>Search papers<input type="search" name="q" placeholder="Title, journal, author or DOI"></label>
       <label>Topic<select name="topic"><option value="">All topics</option></select></label>
       <label>Sort by<select name="sort"><option value="best">Relevance &amp; date</option><option value="date">Newest first</option></select></label>
-      <label>Research scope<select name="scope"><option value="">All research</option><option value="core">Fuel supply networks</option></select></label>
+      <label>Research scope<select name="scope"><option value="">All research</option><option value="core">Fuel supply networks</option><option value="related">Related research</option></select></label>
       <label class="open-only"><input name="open" type="checkbox">Open access</label>
+    <details class="radar-advanced"><summary>Advanced filters</summary><div class="radar-advanced-grid"><label>Supply-chain stage<select name="stage"><option value="">All stages</option></select></label><label>Research method<select name="method"><option value="">All methods</option></select></label><label>Metadata source<select name="source"><option value="">All sources</option></select></label><label>Publication period<select name="period"><option value="0">Entire archive</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="180">Last 180 days</option></select></label><label class="verified-only"><input name="verified" type="checkbox">Only Crossref-registered DOIs</label></div></details>
     </form>
     <div class="result-line"><p role="status" id="radar-state"></p>
       <button type="reset" id="reset-radar" form="radar-tools" hidden>Reset filters</button></div>

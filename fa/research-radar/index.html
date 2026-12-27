@@ -13,9 +13,9 @@
 <link rel="stylesheet" href="/assets/horizon/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/horizon/horizon.css">
 <script defer src="/assets/horizon/horizon.js"></script>
-<script defer src="/assets/horizon/radar.js?v=3"></script>
+<script defer src="/assets/horizon/radar.js?v=4"></script>
 <link rel="stylesheet" href="/assets/horizon/pulse.css?v=2"><script defer src="/assets/horizon/pulse.js?v=2"></script>
-</head><body><a class="skip" href="#main">رفتن به محتوا</a><header class="masthead">
+<link rel="stylesheet" href="/assets/horizon/radar.css?v=1"></head><body><a class="skip" href="#main">رفتن به محتوا</a><header class="masthead">
   <div class="mast-inner">
     <a class="signature" href="/fa/"><img src="/assets/horizon/monogram.svg" alt="" width="48" height="38"><span>امین حسینی</span>
       <small>مهندسی صنایع و انرژی پایدار</small></a>
@@ -50,16 +50,19 @@
     <nav class="intel-jump" aria-label="بخش‌های رصدخانه"><a href="#academic-research">مقاله‌های علمی</a><a href="#fuel-pulse">نبض سوخت‌های تجدیدپذیر</a></nav>
     <div class="intel-grid">
     <section class="intel-panel intel-academic" id="academic-research" aria-labelledby="academic-heading">
-    <header class="intel-heading"><h2 id="academic-heading">مقاله‌های علمی</h2><p>مقالات منتخب از Crossref و OpenAlex</p></header>
-    <div class="radar-note"><p id="last-update"></p>
+    <header class="intel-heading"><h2 id="academic-heading">مقاله‌های علمی</h2><p>مقاله‌های منتخب از Crossref، OpenAlex و Europe PMC</p></header>
+    <div class="radar-summary" id="radar-summary" hidden><div><strong id="radar-stat-total">—</strong><span>مقاله در این آرشیو</span></div><div><strong id="radar-stat-core">—</strong><span>محوری</span></div><div><strong id="radar-stat-verified">—</strong><span>DOI ثبت‌شده در Crossref</span></div></div>
+<details class="radar-composition" id="radar-composition" hidden><summary>ترکیب آرشیو علمی</summary><p>شمارش مقاله‌های موجود در آرشیو در شش ماه میلادی اخیر بر اساس تاریخ انتشار؛ نه نماینده کل تولید علمی جهان.</p><div id="radar-months"></div><h3>وضعیت جست‌وجوی منابع</h3><ul id="radar-source-status"></ul></details>
+<div class="radar-note"><p id="last-update"></p>
     <details><summary>شیوه انتخاب مقاله‌ها</summary>
-    <p>جست‌وجوی روزانه در Crossref و OpenAlex به پژوهش‌های جدید درباره شبکه تأمین سوخت‌های تجدیدپذیر اولویت می‌دهد. برچسب‌ها از اطلاعات مقاله استخراج می‌شوند. تاریخ‌ها بر اساس اطلاعات انتشار هستند. پژوهش‌های محوری و مرتبط تفکیک می‌شوند؛ فهرست گزینشی است و پوشش جامع همه مقالات را تضمین نمی‌کند. پیوند DOI نسخه ناشر را باز می‌کند.</p></details></div>
+    <p>جست‌وجوی روزانه فراداده‌های مقالات در Crossref، OpenAlex و Europe PMC (پوشش تکمیلی زیست‌انرژی). اولویت‌بندی قاعده‌محور با استفاده از ارتباط عنوان با زنجیره تأمین، روش پژوهش و تازگی مقاله انجام می‌شود؛ امتیاز کیفیت ژورنال یا تأیید همتاداوری نیست. مسیر تجدیدپذیر فقط در صورت اشاره در عنوان برچسب می‌خورد؛ این برچسب تأیید مستقل نیست. آرشیو حداکثر ۳۶۰ مقاله از ۳۶۵ روز گذشته را نگه می‌دارد. ثبت DOI در Crossref از اعتبار علمی مقاله متمایز است. برای متن اصلی از پیوند DOI استفاده کنید.</p></details></div>
     <form id="radar-tools" hidden>
       <label>جست‌وجوی مقاله<input type="search" name="q" placeholder="عنوان، مجله، نویسنده یا DOI"></label>
       <label>موضوع<select name="topic"><option value="">همه موضوعات</option></select></label>
       <label>چیدمان<select name="sort"><option value="best">ارتباط و تاریخ</option><option value="date">جدیدترین</option></select></label>
-      <label>دامنه پژوهش<select name="scope"><option value="">همه پژوهش‌ها</option><option value="core">شبکه تأمین سوخت</option></select></label>
+      <label>دامنه پژوهش<select name="scope"><option value="">همه پژوهش‌ها</option><option value="core">شبکه تأمین سوخت</option><option value="related">پژوهش‌های مرتبط</option></select></label>
       <label class="open-only"><input name="open" type="checkbox">دسترسی آزاد</label>
+    <details class="radar-advanced"><summary>فیلترهای پیشرفته</summary><div class="radar-advanced-grid"><label>مرحله زنجیره تأمین<select name="stage"><option value="">همه مراحل</option></select></label><label>روش پژوهش<select name="method"><option value="">همه روش‌ها</option></select></label><label>منبع فراداده<select name="source"><option value="">همه منابع</option></select></label><label>بازه انتشار<select name="period"><option value="0">کل آرشیو</option><option value="30">۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option><option value="180">۱۸۰ روز اخیر</option></select></label><label class="verified-only"><input name="verified" type="checkbox">فقط DOI ثبت‌شده در Crossref</label></div></details>
     </form>
     <div class="result-line"><p role="status" id="radar-state"></p>
       <button type="reset" id="reset-radar" form="radar-tools" hidden>پاک کردن فیلترها</button></div>
