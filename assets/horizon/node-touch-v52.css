@@ -1,0 +1,16 @@
+@media (hover:none), (pointer:coarse) {
+  .process .stage[aria-expanded=true] .orb {
+    background:radial-gradient(ellipse at 50% 100%,#168763,#0b392a 62%,#1c4828);
+  }
+  .process .stage[aria-expanded=true] .orb:after {
+    box-shadow:0 9px 9px -5px #4ff6bd;
+    border-color:#8ffed4;
+  }
+  .process .stage[aria-expanded=false] + .explain {
+    display:none;
+  }
+  .process .stage[aria-expanded=true] + .explain {
+    display:block;
+    z-index:5;
+  }
+}
